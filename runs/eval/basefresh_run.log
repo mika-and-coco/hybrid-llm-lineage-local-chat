@@ -1,0 +1,13 @@
+['F01', '影響調査', 'impact', 'impact', 1, 1, 1, 1, 1, 1]
+['F02', '影響調査', 'impact', 'impact', 1, 1, 1, 1, 1, 1]
+['F03', '出どころ', 'origin', 'origin', 1, 3, 3, 3, 1, 1]
+['F04', '出どころ', 'origin', 'origin', 1, 1, 1, 1, 1, 1]
+['F05', '障害対応', 'job_trouble', 'job_trouble', 1, 2, 2, 1, 1, 0]
+['F06', '障害対応', 'job_trouble', 'job_trouble', 1, 1, 1, 1, 1, 1]
+['F07', '不備の照会', 'findings', 'findings', 1, 1, 1, 1, 1, 1]
+['F08', '不備の照会', 'findings', 'findings', 1, 1, 1, 1, 1, 1]
+['F09', '引き継ぎ', 'handover', 'handover', 1, 4, 4, 4, 1, 1]
+['F10', '引き継ぎ', 'handover', 'handover', 1, 4, 3, 3, 0, 0]
+['F11', 'PR の判断', 'pr_review', 'pr_review', 1, 2, 2, 2, 1, 1]
+['F12', 'PR の判断', 'pr_review', 'pr_review', 1, 4, 4, 4, 1, 1]
+12 問: 道具が合った 12／検索で全部そろった 11／答えで全部そろった 10／名前の単位 検索 24・答え 23／期待 25 → basefresh_20261209_170612.csv

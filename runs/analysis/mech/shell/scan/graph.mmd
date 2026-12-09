@@ -1,0 +1,36 @@
+flowchart LR
+    n0["archive_recv.sh"]:::entry
+    n1["batch.env"]
+    n0 -.->|読込| n1
+    n2["day_end.sh"]:::entry
+    n2 -.->|読込| n1
+    n3["notify.sh"]
+    n2 --> n3
+    n4["day_start.sh"]:::entry
+    n4 -.->|読込| n1
+    n5["run_plsql.sh"]
+    n4 --> n5
+    n6["gather_stats.sh"]:::entry
+    n6 -.->|読込| n1
+    n7["load_acc.sh"]:::entry
+    n7 -.->|読込| n1
+    n8["load_cif.sh"]:::entry
+    n8 -.->|読込| n1
+    n9["load_loan.sh"]:::entry
+    n9 -.->|読込| n1
+    n10["load_sin.sh"]:::entry
+    n10 -.->|読込| n1
+    n10 --> n5
+    n11["month_check.sh"]:::entry
+    n11 -.->|読込| n1
+    n3 -.->|読込| n1
+    n12["purge_log.sh"]:::entry
+    n12 -.->|読込| n1
+    n13["recv_wait.sh"]:::entry
+    n13 -.->|読込| n1
+    n5 -.->|読込| n1
+    n14["send_file.sh"]:::entry
+    n14 -.->|読込| n1
+    n15["send_verify.sh"]:::entry
+    n15 -.->|読込| n1
+    classDef entry stroke-width:3px

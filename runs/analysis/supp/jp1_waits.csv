@@ -1,0 +1,3 @@
+﻿種類,元,先,定義ファイル,行,意味
+待ち合わせ（eun）,/CDWH/CDWH_MONTH_END/JN_M01_MONTH_START,/CDWH/CDWH_DAILY/JN_D11_END,02_cdwh_month_end.ajs,24,左のユニットは、右のユニットの終了を待ってから始まる
+シェルからの起動（ajsentry）,/cdwh/bin/month_check.sh,/CDWH/CDWH_MONTH_END,month_check.sh,31,左のシェルが、右のジョブネットを即時実行で登録する

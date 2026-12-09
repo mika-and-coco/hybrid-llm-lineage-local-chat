@@ -1,0 +1,143 @@
+/* JP1/AJS3 ユニット定義（ajsprint で出力した控え） */
+/* ルートジョブネット /CDWH/CDWH_MONTH_END  月次 月末処理（月末判定から起動） */
+unit=CDWH_MONTH_END,,cdwhadm,;
+{
+	ty=n;
+	cm="月次 月末処理（月末判定から起動）";
+	el=JN_M01_MONTH_START,n,+80 +48;
+	el=JN_M03_MRT_MONTHLY,n,+240 +48;
+	el=R_JN_M01_MONTH_START,rj,+80 +432;
+	el=R_JN_M03_MRT_MONTHLY,rj,+240 +432;
+	sd=0,ud;
+	rg=3;
+	ex="cdwh-bat01";
+	ar=(f=JN_M01_MONTH_START,t=JN_M03_MRT_MONTHLY);
+	ar=(f=JN_M01_MONTH_START,t=R_JN_M01_MONTH_START);
+	ar=(f=JN_M03_MRT_MONTHLY,t=R_JN_M03_MRT_MONTHLY);
+	unit=JN_M01_MONTH_START,,cdwhadm,;
+	{
+		ty=n;
+		cm="月次開始（月末残高・保全）";
+		el=M01_010,j,+80 +48;
+		el=M01_020,j,+240 +48;
+		ar=(f=M01_010,t=M01_020);
+		eun=/CDWH/CDWH_DAILY/JN_D11_END;
+		unit=M01_010,,cdwhadm,;
+		{
+			ty=j;
+			cm="貸出月末残高";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_LOAN_MONTH_END";
+			env="JOB_ID=M01_010";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M01_020,,cdwhadm,;
+		{
+			ty=j;
+			cm="保全配分";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_COLLATERAL_ALLOC";
+			env="JOB_ID=M01_020";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+	}
+	unit=JN_M03_MRT_MONTHLY,,cdwhadm,;
+	{
+		ty=n;
+		cm="月次集計";
+		el=M03_010,j,+80 +48;
+		el=M03_020,j,+80 +144;
+		el=M03_030,j,+80 +240;
+		el=M03_040,j,+80 +336;
+		el=M03_050,j,+80 +432;
+		unit=M03_010,,cdwhadm,;
+		{
+			ty=j;
+			cm="延滞集計";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_DELINQ_SUMMARY_M";
+			env="JOB_ID=M03_010";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M03_020,,cdwhadm,;
+		{
+			ty=j;
+			cm="ポートフォリオ";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_LOAN_PORTFOLIO_M";
+			env="JOB_ID=M03_020";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M03_030,,cdwhadm,;
+		{
+			ty=j;
+			cm="業種別与信";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_INDUSTRY_EXPOSURE";
+			env="JOB_ID=M03_030";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M03_040,,cdwhadm,;
+		{
+			ty=j;
+			cm="大口与信";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_LARGE_EXPOSURE";
+			env="JOB_ID=M03_040";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M03_050,,cdwhadm,;
+		{
+			ty=j;
+			cm="店別KPI";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_BRANCH_KPI";
+			env="JOB_ID=M03_050";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+	}
+	unit=R_JN_M01_MONTH_START,,cdwhadm,;
+	{
+		ty=rj;
+		cm="異常通知";
+		sc="/cdwh/bin/notify.sh";
+		prm="JN_M01_MONTH_START";
+		un="cdwhbat";
+	}
+	unit=R_JN_M03_MRT_MONTHLY,,cdwhadm,;
+	{
+		ty=rj;
+		cm="異常通知";
+		sc="/cdwh/bin/notify.sh";
+		prm="JN_M03_MRT_MONTHLY";
+		un="cdwhbat";
+	}
+}

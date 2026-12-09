@@ -1,0 +1,111 @@
+dataset,logical_name,logical_mark,kind,role,evidence,note
+MST_PRODUCT,"融資商品マスタ",事実,table,input,ddl/01_mst.sql:29-40,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_INDUSTRY,"業種コードマスタ",事実,table,input,ddl/01_mst.sql:52-61,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_DELINQ_CLASS,"延滞区分マスタ",事実,table,input,ddl/01_mst.sql:71-79,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_OBLIGOR_CLASS,"債務者区分マスタ",事実,table,input,ddl/01_mst.sql:88-95,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_PROVISION_RATE,"引当率マスタ",事実,table,input,ddl/01_mst.sql:103-112,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_CALENDAR,"営業日カレンダー",事実,table,input,ddl/01_mst.sql:121-130,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_CODE,"汎用コードマスタ",事実,table,input,ddl/01_mst.sql:140-148,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_REPORT_ITEM,"報告項目マスタ",事実,table,input,ddl/01_mst.sql:157-166,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_COLLATERAL_TYPE,"担保種類マスタ",事実,table,input,ddl/01_mst.sql:176-183,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+MST_BRANCH,"店舗マスタ",事実,table,input,ddl/01_mst.sql:8-18,"主管部署が画面で保守（保守の手続きは入力に無い）。初期値は plsql/00_param.sql"
+CTL_PARAM,"パラメータ",事実,table,input,ddl/02_ctl.sql:119-126,"初期値は plsql/00_param.sql。運用ロールに INSERT・UPDATE がある"
+STG_SIN_RATING_EXT,"自己査定結果（外部表）",事実,table,input,ddl/03_stg.sql:303-327,"外部表。/cdwh/recv/sin_rating.csv（DIR_CDWH_RECV）を読む口"
+sin_rating.csv,"自己査定結果",事実,file,input,shell/load_sin.sh:31,"/cdwh/recv/sin/ に審査システムから HULFT（CDWHR12）で届く。シフト JIS、見出しつき CSV。レイアウトの資料は無い（外部表 STG_SIN_RATING_EXT の定義に列がある）。load_sin.sh が /cdwh/recv/sin_rating.csv に写す"
+CTL_PROC_DATE,"処理日付管理",事実,table,intermediate,ddl/02_ctl.sql:8-17,"処理の制御に使う値（処理日・対象月）"
+STG_CIF_CUSTOMER,"顧客基本（受信）",事実,table,intermediate,ddl/03_stg.sql:8-25,
+STG_CIF_ADDRESS,"顧客住所・連絡先（受信）",事実,table,intermediate,ddl/03_stg.sql:44-57,
+STG_CIF_GROUP,"与信グループ（受信）",事実,table,intermediate,ddl/03_stg.sql:72-81,
+STG_LN_CONTRACT,"貸出契約（受信）",事実,table,intermediate,ddl/03_stg.sql:92-109,
+STG_LN_BALANCE,"貸出残高（受信）",事実,table,intermediate,ddl/03_stg.sql:128-137,
+STG_LN_REPAY_SCHED,"返済予定（受信）",事実,table,intermediate,ddl/03_stg.sql:148-157,
+STG_LN_REPAY_RESULT,"返済実績（受信）",事実,table,intermediate,ddl/03_stg.sql:168-179,
+STG_LN_COLLATERAL,"担保（受信）",事実,table,intermediate,ddl/03_stg.sql:192-204,
+STG_LN_GUARANTEE,"保証（受信）",事実,table,intermediate,ddl/03_stg.sql:218-230,
+STG_ACC_BALANCE,"預金残高（受信）",事実,table,intermediate,ddl/03_stg.sql:244-255,
+STG_ACC_TXN,"入出金明細（受信）",事実,table,intermediate,ddl/03_stg.sql:268-280,
+STG_SIN_RATING,"自己査定結果（取込）",事実,table,intermediate,ddl/03_stg.sql:329-340,
+DWH_CREDIT_GROUP,"与信グループ（履歴）",事実,table,intermediate,ddl/04_dwh.sql:88-100,
+DWH_REPAY_RESULT,"返済実績",事実,table,intermediate,ddl/04_dwh.sql:241-257,
+DWH_REPAY_SCHEDULE,"返済予定",事実,table,intermediate,ddl/04_dwh.sql:209-224,
+DWH_COLLATERAL,"担保",事実,table,intermediate,ddl/04_dwh.sql:341-357,
+DWH_GUARANTEE,"保証",事実,table,intermediate,ddl/04_dwh.sql:374-389,
+DWH_LOAN_BALANCE_WK,"貸出残高（交換用作業表）",事実,table,intermediate,ddl/04_dwh.sql:184-196,
+DWH_DEPOSIT_BALANCE,"預金残高日次",事実,table,intermediate,ddl/04_dwh.sql:406-421,
+DWH_DELINQ_HISTORY,"延滞履歴",事実,table,intermediate,ddl/04_dwh.sql:316-328,
+DWH_LOAN_MONTH_END,"貸出月末残高",事実,table,intermediate,ddl/04_dwh.sql:501-523,
+DWH_COLLATERAL_ALLOC,"保全配分（月次）",事実,table,intermediate,ddl/04_dwh.sql:545-559,
+DWH_OBLIGOR_RATING,"債務者区分（月次）",事実,table,intermediate,ddl/04_dwh.sql:469-486,
+DWH_CUST_KEY_MAP,"顧客キー対応表",事実,table,intermediate,ddl/04_dwh.sql:572-577,
+MRT_PROVISION_BASE_M,"引当基礎集計",事実,table,intermediate,ddl/05_mrt.sql:97-113,
+MRT_CUSTOMER_EXPOSURE,"顧客別与信残高",事実,table,intermediate,ddl/05_mrt.sql:232-245,
+MRT_COLLECTION_LIST,"督促対象",事実,table,intermediate,ddl/05_mrt.sql:259-275,
+/cdwh/recv/sin_rating.csv,,,file,intermediate,shell/load_sin.sh:47,"自己査定結果の写し。load_sin.sh が /cdwh/recv/sin/sin_rating.csv を cp -p で写し、外部表 STG_SIN_RATING_EXT が読む"
+/cdwh/work/<処理日>/<名前>.ctl,,,file,intermediate,shell/load_cif.sh:60;shell/load_loan.sh:62;shell/load_acc.sh:62,"SQL*Loader の制御ファイルの写し（11 本）。もとの /cdwh/ctl/<名前>.ctl は渡されていない。sed で処理日を埋め、sqlldr が読む"
+delinq_daily_list_<処理日>.csv,"延滞先日報ファイル",推測,file,output,plsql/pkg_file_export.sql:116-136;plsql/pkg_file_export.sql:319-321,"送り先 /cdwh/send（HULFT CDWHS01）"
+延滞先一覧_<処理日>.csv,"延滞先一覧",推測,file,output,plsql/pkg_file_export.sql:116-136;plsql/pkg_file_export.sql:323-324,"共有フォルダ /mnt/share/eigyo/cdwh。delinq_daily_list_<処理日>.csv と同じ内容"
+collection_notice_<処理日>.csv,"督促リストファイル",推測,file,output,plsql/pkg_file_export.sql:141-161;plsql/pkg_file_export.sql:326-328,"送り先 /cdwh/send（HULFT CDWHS02）"
+risk_loan_<対象月>.csv,"リスク管理債権ファイル",推測,file,output,plsql/pkg_file_export.sql:166-183;plsql/pkg_file_export.sql:332-334,"送り先 /cdwh/send（HULFT CDWHS03）"
+self_assess_<対象月>.csv,"自己査定集計ファイル",推測,file,output,plsql/pkg_file_export.sql:188-205;plsql/pkg_file_export.sql:336-338,"送り先 /cdwh/send（HULFT CDWHS04）"
+large_exposure_<対象月>.csv,"大口信用供与等ファイル",推測,file,output,plsql/pkg_file_export.sql:210-227;plsql/pkg_file_export.sql:340-342,"送り先 /cdwh/send（HULFT CDWHS05）"
+industry_loan_<対象月>.csv,"業種別貸出金ファイル",推測,file,output,plsql/pkg_file_export.sql:232-248;plsql/pkg_file_export.sql:344-346,"送り先 /cdwh/send（HULFT CDWHS06）"
+provision_<対象月>.csv,"引当金算定基礎ファイル",推測,file,output,plsql/pkg_file_export.sql:253-270;plsql/pkg_file_export.sql:348-350,"送り先 /cdwh/send（HULFT CDWHS07）"
+mgmt_monthly_<対象月>.csv,"経営会議月報ファイル",推測,file,output,plsql/pkg_file_export.sql:275-292;plsql/pkg_file_export.sql:354-356,"送り先 /cdwh/send（HULFT CDWHS08）"
+DWH_CUSTOMER,"顧客（履歴）",事実,table,output,ddl/04_dwh.sql:8-30,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+DWH_CUSTOMER_CONTACT,"顧客連絡先",事実,table,output,ddl/04_dwh.sql:55-71,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+DWH_LOAN_CONTRACT,"貸出契約",事実,table,output,ddl/04_dwh.sql:114-135,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+DWH_LOAN_BALANCE_DAILY,"貸出残高日次",事実,table,output,ddl/04_dwh.sql:157-171,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+DWH_DELINQUENCY_DAILY,"延滞状況日次",事実,table,output,ddl/04_dwh.sql:275-296,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+DWH_DEPOSIT_TXN,"入出金明細",事実,table,output,ddl/04_dwh.sql:436-453,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_DELINQ_SUMMARY_D,"延滞集計日次",事実,table,output,ddl/05_mrt.sql:8-24,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_DELINQ_SUMMARY_M,"延滞集計月次",事実,table,output,ddl/05_mrt.sql:39-53,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_LOAN_PORTFOLIO_M,"貸出ポートフォリオ月次",事実,table,output,ddl/05_mrt.sql:68-82,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_OBLIGOR_MIGRATION_M,"債務者区分遷移",事実,table,output,ddl/05_mrt.sql:128-139,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_INDUSTRY_EXPOSURE_M,"業種別与信月次",事実,table,output,ddl/05_mrt.sql:151-163,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_LARGE_EXPOSURE_M,"大口与信月次",事実,table,output,ddl/05_mrt.sql:176-189,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_BRANCH_KPI_M,"店別KPI月次",事実,table,output,ddl/05_mrt.sql:203-217,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+MRT_CUSTOMER_MSK,"分析用顧客（マスク済み）",事実,table,output,ddl/05_mrt.sql:292-308,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_DELINQ_DAILY_LIST,"延滞先日報",事実,table,output,ddl/06_rpt.sql:8-27,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_COLLECTION_NOTICE,"督促リスト",事実,table,output,ddl/06_rpt.sql:47-66,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_RISK_LOAN_M,"リスク管理債権（当局向け）",事実,table,output,ddl/06_rpt.sql:86-100,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_SELF_ASSESS_M,"自己査定集計（当局向け）",事実,table,output,ddl/06_rpt.sql:115-128,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_LARGE_EXPOSURE_M,"大口信用供与等（当局向け）",事実,table,output,ddl/06_rpt.sql:142-155,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_PROVISION_M,"引当金算定基礎",事実,table,output,ddl/06_rpt.sql:169-181,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_INDUSTRY_LOAN_M,"業種別貸出金（当局向け）",事実,table,output,ddl/06_rpt.sql:194-205,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+RPT_MGMT_MONTHLY,"経営会議月報",事実,table,output,ddl/06_rpt.sql:217-229,"設計書の区分は【不明】（最終的な出力か中間か決められない）"
+cif_customer.dat,"顧客基本ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/cif/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+cif_address.dat,"顧客住所・連絡先ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/cif/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+cif_group.dat,"与信グループファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/cif/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_contract.dat,"貸出契約ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_balance.dat,"貸出残高ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_repay_sched.dat,"返済予定ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_repay_result.dat,"返済実績ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_collateral.dat,"担保ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+ln_guarantee.dat,"保証ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/loan/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+acc_balance.dat,"預金残高ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/acc/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+acc_txn.dat,"入出金明細ファイル",推測,file,output,shell/archive_recv.sh:37-46,"入口（2.1）でもある。/cdwh/recv/acc/ に HULFT で届く受信ファイル。入口への書き戻し（archive_recv.sh が gzip で /cdwh/archive/<処理日>/ に退避し、元を rm -f）。レイアウトも SQL*Loader の制御ファイルも渡されていない"
+cif_customer.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/cif/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+cif_address.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/cif/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+cif_group.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/cif/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_contract.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_balance.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_repay_sched.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_repay_result.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_collateral.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+ln_guarantee.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/loan/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+acc_balance.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/acc/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+acc_txn.end,,,file,output,shell/archive_recv.sh:47-51,"入口（2.1）でもある。/cdwh/recv/acc/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（archive_recv.sh が rm -f で削除）"
+sin_rating.end,,,file,output,shell/load_sin.sh:79-82,"入口（2.1）でもある。/cdwh/recv/sin/ の受信完了フラグ（HULFT の集信後ジョブが touch で作る空のファイル）。入口への書き戻し（load_sin.sh が rm -f で削除）"
+CTL_JOB_RUN,"実行管理",事実,table,ops_output,ddl/02_ctl.sql:27-39,
+CTL_ERROR_LOG,"エラーログ",事実,table,ops_output,ddl/02_ctl.sql:95-106,
+CTL_FILE_RECV,"受信ファイル管理",事実,table,ops_output,ddl/02_ctl.sql:53-63,
+CTL_FILE_SEND,"送信ファイル管理",事実,table,ops_output,ddl/02_ctl.sql:74-84,
+cdwh_<処理日>.log,,,file,ops_output,plsql/pkg_ctl_common.sql:233-243,"エラーログファイル。/cdwh/log（DIR_CDWH_LOG）に PKG_CTL_COMMON.LOG_ERROR が UTL_FILE で追記（'a'）。タブ区切り、見出し行なし"
+<プログラムID>_<YYYYMMDD_HHMMSS>.log,,,file,ops_output,shell/run_plsql.sh:59;shell/run_plsql.sh:63-74,"プログラム実行ログ。/cdwh/log に run_plsql.sh が sqlplus の標準出力と標準エラーを > で書く（DBMS_OUTPUT の行と ORA-・SP2- の文）"
+shell_<YYYYMMDD>.log,,,file,ops_output,shell/batch.env:68-75,"シェルのログ。/cdwh/log に batch.env の log_msg が >> で追記。同じ行を標準出力（JP1 が受け取る）にも出す。ファイル名の日付は OS の当日で処理日ではない"
+<名前>_<処理日>.log,,,file,ops_output,shell/load_cif.sh:61-63;shell/load_loan.sh:63-65;shell/load_acc.sh:63-65,"SQL*Loader のログ。/cdwh/log に sqlldr が書く。中身は SQL*Loader が決め、制御ファイルが渡されていない。上書きか追記かは不明"
+<名前>_<処理日>.bad,,,file,ops_output,shell/load_cif.sh:61-63;shell/load_loan.sh:63-65;shell/load_acc.sh:63-65,"SQL*Loader の不良ファイル。/cdwh/log に sqlldr が書く。中身は SQL*Loader が決め、制御ファイルが渡されていない。上書きか追記かは不明"
+sin_rating.log,,,file,ops_output,ddl/03_stg.sql:320,"外部表 STG_SIN_RATING_EXT のログ（DIR_CDWH_LOG）。PRC_STG_SIN_RATING_LOAD が外部表を読むときに Oracle が書く。上書きか追記かは不明"
+sin_rating.bad,,,file,ops_output,ddl/03_stg.sql:319,"外部表 STG_SIN_RATING_EXT の不良ファイル（DIR_CDWH_LOG）。PRC_STG_SIN_RATING_LOAD が外部表を読むときに Oracle が書く。上書きか追記かは不明"
+opsmsg の記録先,,,unknown,ops_output,shell/notify.sh:43,"運用監視への通知（opsmsg send）。opsmsg コマンドの中身と送り先が渡されていない"
+logger の記録先,,,unknown,ops_output,shell/notify.sh:45,"syslog（logger -t cdwh-notify -p user.err）。運用監視への通知に失敗したときだけ。logger と syslog の設定が渡されていない"

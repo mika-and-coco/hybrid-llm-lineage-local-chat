@@ -1,0 +1,81 @@
+﻿実行shell,パラメータ,ユニット,種類,実行ユーザー,実行ホスト,環境変数の名前,サブシステム,取り出し元,定義ファイル,行
+/cdwh/bin/day_start.sh,,/CDWH_DAILY/JN_D01_START/D01_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,64
+/cdwh/bin/recv_wait.sh,CIF,/CDWH_DAILY/JN_D02_RECV_CIF/D02_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,92
+/cdwh/bin/load_cif.sh,,/CDWH_DAILY/JN_D02_RECV_CIF/D02_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,105
+/cdwh/bin/run_plsql.sh,PKG_FILE_RECV_CHECK CIF,/CDWH_DAILY/JN_D02_RECV_CIF/D02_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,117
+/cdwh/bin/recv_wait.sh,LOAN,/CDWH_DAILY/JN_D03_RECV_LOAN/D03_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,146
+/cdwh/bin/load_loan.sh,,/CDWH_DAILY/JN_D03_RECV_LOAN/D03_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,159
+/cdwh/bin/run_plsql.sh,PKG_FILE_RECV_CHECK LOAN,/CDWH_DAILY/JN_D03_RECV_LOAN/D03_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,171
+/cdwh/bin/recv_wait.sh,ACC,/CDWH_DAILY/JN_D04_RECV_ACC/D04_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,200
+/cdwh/bin/load_acc.sh,,/CDWH_DAILY/JN_D04_RECV_ACC/D04_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,213
+/cdwh/bin/run_plsql.sh,PKG_FILE_RECV_CHECK ACC,/CDWH_DAILY/JN_D04_RECV_ACC/D04_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,225
+/cdwh/bin/run_plsql.sh,PKG_DWH_CUSTOMER,/CDWH_DAILY/JN_D05_DWH_CUST/D05_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,248
+/cdwh/bin/run_plsql.sh,PRC_DWH_CUSTOMER_CONTACT,/CDWH_DAILY/JN_D05_DWH_CUST/D05_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,261
+/cdwh/bin/run_plsql.sh,PRC_DWH_CREDIT_GROUP,/CDWH_DAILY/JN_D05_DWH_CUST/D05_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,274
+/cdwh/bin/run_plsql.sh,PKG_DWH_LOAN_CONTRACT,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,303
+/cdwh/bin/run_plsql.sh,PRC_DWH_LOAN_BALANCE,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,316
+/cdwh/bin/run_plsql.sh,PRC_DWH_REPAY_RESULT,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,329
+/cdwh/bin/run_plsql.sh,PRC_DWH_REPAY_SCHEDULE,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_040,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,342
+/cdwh/bin/run_plsql.sh,PRC_DWH_COLLATERAL,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_050,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,355
+/cdwh/bin/run_plsql.sh,PRC_DWH_GUARANTEE,/CDWH_DAILY/JN_D06_DWH_LOAN/D06_060,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,368
+/cdwh/bin/run_plsql.sh,PRC_DWH_DEPOSIT_BALANCE,/CDWH_DAILY/JN_D07_DWH_ACC/D07_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,388
+/cdwh/bin/run_plsql.sh,PRC_DWH_DEPOSIT_TXN,/CDWH_DAILY/JN_D07_DWH_ACC/D07_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,401
+/cdwh/bin/run_plsql.sh,PKG_DELINQ_CALC,/CDWH_DAILY/JN_D08_DELINQ/D08_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,422
+/cdwh/bin/run_plsql.sh,PRC_DELINQ_HISTORY,/CDWH_DAILY/JN_D08_DELINQ/D08_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,435
+/cdwh/bin/run_plsql.sh,PRC_MRT_DELINQ_SUMMARY_D,/CDWH_DAILY/JN_D09_MRT_DAILY/D09_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,458
+/cdwh/bin/run_plsql.sh,PRC_MRT_CUSTOMER_EXPOSURE,/CDWH_DAILY/JN_D09_MRT_DAILY/D09_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,471
+/cdwh/bin/run_plsql.sh,PRC_MRT_COLLECTION_LIST,/CDWH_DAILY/JN_D09_MRT_DAILY/D09_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,484
+/cdwh/bin/run_plsql.sh,PRC_MRT_ANALYTICS_MASK,/CDWH_DAILY/JN_D09_MRT_DAILY/D09_040,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,497
+/cdwh/bin/run_plsql.sh,PRC_RPT_DELINQ_DAILY_LIST,/CDWH_DAILY/JN_D10_RPT_DAILY/D10_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,524
+/cdwh/bin/run_plsql.sh,PRC_RPT_COLLECTION_NOTICE,/CDWH_DAILY/JN_D10_RPT_DAILY/D10_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,537
+/cdwh/bin/run_plsql.sh,PKG_FILE_EXPORT DAILY,/CDWH_DAILY/JN_D10_RPT_DAILY/D10_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,550
+/cdwh/bin/send_verify.sh,DAILY,/CDWH_DAILY/JN_D10_RPT_DAILY/D10_040,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,563
+/cdwh/bin/send_file.sh,DAILY,/CDWH_DAILY/JN_D10_RPT_DAILY/D10_050,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,576
+/cdwh/bin/month_check.sh,,/CDWH_DAILY/JN_D11_END/D11_010,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,605
+/cdwh/bin/gather_stats.sh,,/CDWH_DAILY/JN_D11_END/D11_020,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,617
+/cdwh/bin/archive_recv.sh,,/CDWH_DAILY/JN_D11_END/D11_030,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,629
+/cdwh/bin/purge_log.sh,,/CDWH_DAILY/JN_D11_END/D11_040,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,641
+/cdwh/bin/day_end.sh,,/CDWH_DAILY/JN_D11_END/D11_050,j,cdwhbat,,JOB_ID,CDWH,sc,01_cdwh_daily.ajs,653
+/cdwh/bin/notify.sh,JN_D01_START,/CDWH_DAILY/R_JN_D01_START,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,666
+/cdwh/bin/notify.sh,JN_D02_RECV_CIF,/CDWH_DAILY/R_JN_D02_RECV_CIF,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,674
+/cdwh/bin/notify.sh,JN_D03_RECV_LOAN,/CDWH_DAILY/R_JN_D03_RECV_LOAN,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,682
+/cdwh/bin/notify.sh,JN_D04_RECV_ACC,/CDWH_DAILY/R_JN_D04_RECV_ACC,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,690
+/cdwh/bin/notify.sh,JN_D05_DWH_CUST,/CDWH_DAILY/R_JN_D05_DWH_CUST,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,698
+/cdwh/bin/notify.sh,JN_D06_DWH_LOAN,/CDWH_DAILY/R_JN_D06_DWH_LOAN,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,706
+/cdwh/bin/notify.sh,JN_D07_DWH_ACC,/CDWH_DAILY/R_JN_D07_DWH_ACC,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,714
+/cdwh/bin/notify.sh,JN_D08_DELINQ,/CDWH_DAILY/R_JN_D08_DELINQ,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,722
+/cdwh/bin/notify.sh,JN_D09_MRT_DAILY,/CDWH_DAILY/R_JN_D09_MRT_DAILY,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,730
+/cdwh/bin/notify.sh,JN_D10_RPT_DAILY,/CDWH_DAILY/R_JN_D10_RPT_DAILY,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,738
+/cdwh/bin/notify.sh,JN_D11_END,/CDWH_DAILY/R_JN_D11_END,rj,cdwhbat,,,CDWH,sc,01_cdwh_daily.ajs,746
+/cdwh/bin/run_plsql.sh,PRC_LOAN_MONTH_END,/CDWH_MONTH_END/JN_M01_MONTH_START/M01_010,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,25
+/cdwh/bin/run_plsql.sh,PRC_COLLATERAL_ALLOC,/CDWH_MONTH_END/JN_M01_MONTH_START/M01_020,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,38
+/cdwh/bin/run_plsql.sh,PRC_MRT_DELINQ_SUMMARY_M,/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_010,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,61
+/cdwh/bin/run_plsql.sh,PRC_MRT_LOAN_PORTFOLIO_M,/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_020,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,74
+/cdwh/bin/run_plsql.sh,PRC_MRT_INDUSTRY_EXPOSURE,/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_030,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,87
+/cdwh/bin/run_plsql.sh,PRC_MRT_LARGE_EXPOSURE,/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_040,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,100
+/cdwh/bin/run_plsql.sh,PRC_MRT_BRANCH_KPI,/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_050,j,cdwhbat,,JOB_ID,CDWH,sc,02_cdwh_month_end.ajs,113
+/cdwh/bin/notify.sh,JN_M01_MONTH_START,/CDWH_MONTH_END/R_JN_M01_MONTH_START,rj,cdwhbat,,,CDWH,sc,02_cdwh_month_end.ajs,127
+/cdwh/bin/notify.sh,JN_M03_MRT_MONTHLY,/CDWH_MONTH_END/R_JN_M03_MRT_MONTHLY,rj,cdwhbat,,,CDWH,sc,02_cdwh_month_end.ajs,135
+/cdwh/bin/recv_wait.sh,SIN,/CDWH_MONTH_RPT/JN_M02_RATING/M02_010,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,37
+/cdwh/bin/load_sin.sh,,/CDWH_MONTH_RPT/JN_M02_RATING/M02_020,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,50
+/cdwh/bin/run_plsql.sh,PKG_FILE_RECV_CHECK SIN,/CDWH_MONTH_RPT/JN_M02_RATING/M02_030,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,62
+/cdwh/bin/run_plsql.sh,PKG_OBLIGOR_RATING,/CDWH_MONTH_RPT/JN_M02_RATING/M02_040,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,75
+/cdwh/bin/run_plsql.sh,PKG_MRT_PROVISION_BASE,/CDWH_MONTH_RPT/JN_M02_RATING/M02_050,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,88
+/cdwh/bin/run_plsql.sh,PRC_MRT_OBLIGOR_MIGRATION,/CDWH_MONTH_RPT/JN_M02_RATING/M02_060,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,101
+/cdwh/bin/run_plsql.sh,PKG_RPT_RISK_LOAN,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_010,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,139
+/cdwh/bin/run_plsql.sh,PRC_RPT_SELF_ASSESS,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_020,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,152
+/cdwh/bin/run_plsql.sh,PRC_RPT_LARGE_EXPOSURE,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_030,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,165
+/cdwh/bin/run_plsql.sh,PRC_RPT_INDUSTRY_LOAN,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_040,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,178
+/cdwh/bin/run_plsql.sh,PRC_RPT_PROVISION,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_050,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,191
+/cdwh/bin/run_plsql.sh,PKG_FILE_EXPORT MONTHLY_REG,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_060,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,204
+/cdwh/bin/send_verify.sh,MONTHLY_REG,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_070,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,217
+/cdwh/bin/send_file.sh,MONTHLY_REG,/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_080,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,230
+/cdwh/bin/run_plsql.sh,PRC_RPT_MGMT_MONTHLY,/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_010,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,253
+/cdwh/bin/run_plsql.sh,PKG_FILE_EXPORT MONTHLY_MGMT,/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_020,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,266
+/cdwh/bin/send_file.sh,MONTHLY_MGMT,/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_030,j,cdwhbat,,JOB_ID,CDWH,sc,03_cdwh_month_rpt.ajs,279
+/cdwh/bin/notify.sh,JN_M02_RATING,/CDWH_MONTH_RPT/R_JN_M02_RATING,rj,cdwhbat,,,CDWH,sc,03_cdwh_month_rpt.ajs,293
+/cdwh/bin/notify.sh,JN_M04_RPT_REG,/CDWH_MONTH_RPT/R_JN_M04_RPT_REG,rj,cdwhbat,,,CDWH,sc,03_cdwh_month_rpt.ajs,301
+/cdwh/bin/notify.sh,JN_M05_RPT_MGMT,/CDWH_MONTH_RPT/R_JN_M05_RPT_MGMT,rj,cdwhbat,,,CDWH,sc,03_cdwh_month_rpt.ajs,309
+/cdwh/bin/run_plsql.sh,PRC_PURGE_HISTORY,/CDWH_MONTH_PURGE/JN_M06_PURGE/M06_010,j,cdwhbat,,JOB_ID,CDWH,sc,04_cdwh_month_purge.ajs,22
+/cdwh/bin/gather_stats.sh,,/CDWH_MONTH_PURGE/JN_M06_PURGE/M06_020,j,cdwhbat,,JOB_ID,CDWH,sc,04_cdwh_month_purge.ajs,35
+/cdwh/bin/notify.sh,JN_M06_PURGE,/CDWH_MONTH_PURGE/R_JN_M06_PURGE,rj,cdwhbat,,,CDWH,sc,04_cdwh_month_purge.ajs,48

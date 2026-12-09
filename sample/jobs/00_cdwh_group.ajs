@@ -1,0 +1,10 @@
+/* JP1/AJS3 ユニット定義（ajsprint で出力した控え） */
+/* ジョブグループ /CDWH  ルートジョブネットはこの下に定義する */
+unit=CDWH,,cdwhadm,;
+{
+	ty=g;
+	cm="情報系DWH 融資・延滞管理と当局向け報告";
+	cl=sa;
+	cl=su;
+	stt=06:00;
+}

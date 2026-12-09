@@ -1,0 +1,19 @@
+step,target,model,tokens_reported,tool_uses,duration_sec,started,note
+inventory,CDWH,opus,171462,95,1109,2026-12-08 10:46,担当の完了通知の値。担当が中で使ったサブエージェントの分が入っているかは未確認
+package,4 PKG_DWH_CUSTOMER,opus,265024,40,628,2026-12-08 11:10,
+package,1 PKG_CTL_COMMON,opus,244597,44,685,2026-12-08 11:10,
+package,2 PKG_PARTITION_UTIL,opus,281674,43,709,2026-12-08 11:10,
+package,5 PKG_DWH_LOAN_CONTRACT,opus,301355,45,824,2026-12-08 11:10,
+package,3 PKG_FILE_RECV_CHECK,opus,321650,61,857,2026-12-08 11:10,
+package,6 DWH_DEPOSIT,opus,293838,41,679,2026-12-08 11:21,
+package,7 PKG_DELINQ_CALC,opus,260260,40,623,2026-12-08 11:23,
+package,9 RPT_DAILY,opus,235460,27,552,2026-12-08 11:27,
+package,8 MRT_DAILY,opus,287000,53,696,2026-12-08 11:25,
+package,10 PKG_FILE_EXPORT,opus,338509,51,958,2026-12-08 11:29,
+package,15 RPT_MGMT_MONTHLY,opus,225325,49,504,2026-12-08 11:37,
+package,11 LOAN_MONTH_END,opus,275076,40,658,2026-12-08 11:31,
+package,13 MRT_MONTHLY,opus,283837,32,737,2026-12-08 11:34,
+package,12 PKG_OBLIGOR_RATING,opus,288658,44,753,2026-12-08 11:34,
+package,14 PKG_RPT_RISK_LOAN,opus,295038,49,816,2026-12-08 11:36,
+overall,CDWH,opus,140088,86,1825,2026-12-08 11:43,担当本人の分だけと見られる。担当が中で使ったサブエージェント（データフロー 8 組＋基本設計 1）の分は別に数える
+lineage,CDWH,opus,,,1100,2026-12-08 12:14,担当の報告の時刻（12:14:04〜12:32:24）。内訳は ai_usage_detail.csv

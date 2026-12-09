@@ -1,0 +1,58 @@
+program_id,種類,ファイル名,日本語名,周期,説明
+PKG_CTL_COMMON,package,sample/plsql/pkg_ctl_common.sql,実行管理共通,共通,処理日の取得、パラメータの取得、実行の開始・終了・異常の記録、エラーログの記録。全プログラムが使う。
+PKG_PARTITION_UTIL,package,sample/plsql/pkg_partition_util.sql,パーティション操作共通,共通,パーティションの確保・切り捨て・交換を行う。表名やパーティションは引数で受け取る。
+PRC_SET_PROC_DATE,procedure,sample/plsql/prc_set_proc_date.sql,処理日付更新,日次,営業日カレンダーから次の処理日を求めて処理日付管理を進める。
+PKG_FILE_RECV_CHECK,package,sample/plsql/pkg_file_recv_check.sql,受信ファイル件数照合,日次・月次,取込シェルが記録したトレーラ件数と STG の取込件数を照合する。
+PRC_STG_SIN_RATING_LOAD,procedure,sample/plsql/prc_stg_sin_rating_load.sql,自己査定結果取込,月次,外部表から自己査定結果を検査して STG に取り込む。
+PKG_DWH_CUSTOMER,package,sample/plsql/pkg_dwh_customer.sql,顧客統合（履歴）,日次,顧客基本を有効期間つきの履歴に反映する（変わった顧客だけ新しい版を作る）。
+PRC_DWH_CUSTOMER_CONTACT,procedure,sample/plsql/prc_dwh_customer_contact.sql,顧客連絡先統合,日次,住所・連絡先を最新状態に反映し、都道府県コードを付ける。
+PRC_DWH_CREDIT_GROUP,procedure,sample/plsql/prc_dwh_credit_group.sql,与信グループ統合,日次,与信グループの構成を有効期間つきで反映する。
+PKG_DWH_LOAN_CONTRACT,package,sample/plsql/pkg_dwh_loan_contract.sql,貸出契約統合,日次,貸出契約を店ごとに MERGE で最新状態に反映する。
+PRC_DWH_LOAN_BALANCE,procedure,sample/plsql/prc_dwh_loan_balance.sql,貸出残高日次反映,日次,作業表に当日分の残高を作り、日次表のパーティションと交換する。
+PRC_DWH_REPAY_RESULT,procedure,sample/plsql/prc_dwh_repay_result.sql,返済実績蓄積,日次,当日分の返済実績を蓄積する。
+PRC_DWH_REPAY_SCHEDULE,procedure,sample/plsql/prc_dwh_repay_schedule.sql,返済予定反映・未収額計算,日次,返済予定を反映し、返済実績の合計から入金済額・未収額・完済フラグを求める。
+PRC_DWH_COLLATERAL,procedure,sample/plsql/prc_dwh_collateral.sql,担保統合,日次,担保を最新状態に反映する。
+PRC_DWH_GUARANTEE,procedure,sample/plsql/prc_dwh_guarantee.sql,保証統合,日次,保証を最新状態に反映する。
+PRC_DWH_DEPOSIT_BALANCE,procedure,sample/plsql/prc_dwh_deposit_balance.sql,預金残高日次反映,日次,当日分の預金残高を日次表に入れる。
+PRC_DWH_DEPOSIT_TXN,procedure,sample/plsql/prc_dwh_deposit_txn.sql,入出金明細蓄積,日次,当日分の入出金明細を蓄積する。金額が数値にならない行は除外して記録する。
+PKG_DELINQ_CALC,package,sample/plsql/pkg_delinq_calc.sql,延滞日数・延滞区分計算,日次,返済予定の未収から、貸出ごとの延滞日数・延滞月数・延滞区分・三月以上延滞フラグを求める。
+PRC_DELINQ_HISTORY,procedure,sample/plsql/prc_delinq_history.sql,延滞履歴更新,日次,当日の延滞状況から、延滞の発生・継続・解消を履歴に反映する。
+PKG_OBLIGOR_RATING,package,sample/plsql/pkg_obligor_rating.sql,債務者区分判定,月次,自己査定結果に、延滞・条件緩和の補正をかけて月末基準の債務者区分を決める。
+PRC_LOAN_MONTH_END,procedure,sample/plsql/prc_loan_month_end.sql,貸出月末残高確定,月次,月末営業日の残高・延滞・顧客属性を貸出ごとに 1 行にまとめて確定する。
+PRC_COLLATERAL_ALLOC,procedure,sample/plsql/prc_collateral_alloc.sql,保全配分,月次,担保の処分可能見込額と保証会社保証を、貸出の月末残高に順に充当する。
+PRC_MRT_DELINQ_SUMMARY_D,procedure,sample/plsql/prc_mrt_delinq_summary_d.sql,延滞集計（日次）,日次,当日の延滞状況を店・商品・延滞区分で集計する。
+PRC_MRT_DELINQ_SUMMARY_M,procedure,sample/plsql/prc_mrt_delinq_summary_m.sql,延滞集計（月次）,月次,月末の延滞状況と当月の延滞発生・解消件数を集計する。
+PRC_MRT_LOAN_PORTFOLIO_M,procedure,sample/plsql/prc_mrt_loan_portfolio_m.sql,貸出ポートフォリオ集計,月次,月末残高を店・商品・法人個人別に集計し、残高加重平均金利と新規実行額を求める。
+PKG_MRT_PROVISION_BASE,package,sample/plsql/pkg_mrt_provision_base.sql,引当基礎集計,月次,債務者ごとに債権額・保全額・未保全額を集計し、引当率を掛けて引当額を求める。
+PRC_MRT_OBLIGOR_MIGRATION,procedure,sample/plsql/prc_mrt_obligor_migration.sql,債務者区分遷移集計,月次,前月と当月の債務者区分の組み合わせごとに先数と残高を数える。
+PRC_MRT_INDUSTRY_EXPOSURE,procedure,sample/plsql/prc_mrt_industry_exposure.sql,業種別与信集計,月次,月末残高を報告用業種区分・法人個人別に集計する。
+PRC_MRT_LARGE_EXPOSURE,procedure,sample/plsql/prc_mrt_large_exposure.sql,大口与信集計,月次,与信グループごとに月末の貸出残高を合計し、保証会社保証を控除して与信額と自己資本比を求める。
+PRC_MRT_BRANCH_KPI,procedure,sample/plsql/prc_mrt_branch_kpi.sql,店別KPI集計,月次,店ごとの貸出残高・延滞率・新規実行額・預金残高を集計する。
+PRC_MRT_CUSTOMER_EXPOSURE,procedure,sample/plsql/prc_mrt_customer_exposure.sql,顧客別与信残高集計,日次,当日の顧客ごとの貸出残高・預金残高・最大延滞日数を作る。
+PRC_MRT_COLLECTION_LIST,procedure,sample/plsql/prc_mrt_collection_list.sql,督促対象抽出,日次,延滞状況から督促対象を抽出し、督促段階と引落口座の残高を付ける。
+PRC_MRT_ANALYTICS_MASK,procedure,sample/plsql/prc_mrt_analytics_mask.sql,分析用顧客の作成（マスク）,日次,分析担当向けに、顧客番号を仮名キーに置き換え属性を丸めた顧客表を作り直す。
+PRC_RPT_DELINQ_DAILY_LIST,procedure,sample/plsql/prc_rpt_delinq_daily_list.sql,延滞先日報作成,日次,延滞状況に顧客名・連絡先・商品名を付けて営業店向けの延滞先日報を作る。
+PRC_RPT_COLLECTION_NOTICE,procedure,sample/plsql/prc_rpt_collection_notice.sql,督促リスト作成,日次,督促対象に氏名・連絡先・住所を付けて営業店システム向けの督促リストを作る。
+PKG_RPT_RISK_LOAN,package,sample/plsql/pkg_rpt_risk_loan.sql,リスク管理債権作成,月次,月末の貸出を債務者区分と延滞・条件緩和で開示債権区分に分け、法人個人別に合計する。
+PRC_RPT_SELF_ASSESS,procedure,sample/plsql/prc_rpt_self_assess.sql,自己査定集計作成,月次,引当基礎集計を債務者区分ごとにまとめる。
+PRC_RPT_LARGE_EXPOSURE,procedure,sample/plsql/prc_rpt_large_exposure.sql,大口信用供与等作成,月次,大口与信のうち基準以上のグループを抜き出し、グループ名と上限超過フラグを付ける。
+PRC_RPT_PROVISION,procedure,sample/plsql/prc_rpt_provision.sql,引当金算定基礎作成,月次,引当基礎集計を債務者区分ごとにまとめ、適用した引当率を付ける。
+PRC_RPT_INDUSTRY_LOAN,procedure,sample/plsql/prc_rpt_industry_loan.sql,業種別貸出金作成,月次,業種別与信を報告用業種区分ごとにまとめ、百万円単位にする。
+PRC_RPT_MGMT_MONTHLY,procedure,sample/plsql/prc_rpt_mgmt_monthly.sql,経営会議月報作成,月次,主要指標の当月値を求め、前月・前年同月の値と並べる。
+PKG_FILE_EXPORT,package,sample/plsql/pkg_file_export.sql,ファイル書き出し,日次・月次,帳票・報告の表を CSV に書き出し、送信ファイル管理に登録する。
+PRC_PURGE_HISTORY,procedure,sample/plsql/prc_purge_history.sql,保存期間切れ削除,月次,パラメータに登録された表について、保存期間を過ぎたパーティションを切り捨てる。
+SH_DAY_START,shell,sample/shell/day_start.sh,日次開始,日次,処理日を進め、当日の作業フォルダを作る。
+SH_RECV_WAIT,shell,sample/shell/recv_wait.sh,受信待ち,日次・月次,群ごとの受信完了フラグファイルがそろうまで待つ。
+SH_LOAD_CIF,shell,sample/shell/load_cif.sh,顧客ファイル取込,日次,顧客管理の 3 ファイルを SQL*Loader で STG に取り込み、トレーラ件数を記録する。
+SH_LOAD_LOAN,shell,sample/shell/load_loan.sh,融資ファイル取込,日次,融資システムの 6 ファイルを SQL*Loader で STG に取り込み、トレーラ件数を記録する。
+SH_LOAD_ACC,shell,sample/shell/load_acc.sh,勘定系ファイル取込,日次,勘定系の 2 ファイルを SQL*Loader で STG に取り込み、トレーラ件数を記録する。
+SH_LOAD_SIN,shell,sample/shell/load_sin.sh,自己査定ファイル取込,月次,自己査定結果ファイルを外部表の場所に置き、取込プロシージャを呼ぶ。
+SH_RUN_PLSQL,shell,sample/shell/run_plsql.sh,PL/SQL 実行,日次・月次,ジョブから PL/SQL のプログラムを呼ぶ共通のシェル。終了コードを JP1/AJS3 に返す。
+SH_SEND_FILE,shell,sample/shell/send_file.sh,ファイル送信,日次・月次,送信ファイル管理で未送信のファイルを、HULFT で配信する。
+SH_SEND_VERIFY,shell,sample/shell/send_verify.sh,送信ファイル確認,日次・月次,書き出したファイルの行数を送信ファイル管理の件数と照合する。
+SH_ARCHIVE_RECV,shell,sample/shell/archive_recv.sh,受信ファイル退避,日次,取り込み済みの受信ファイルを圧縮して退避し、古い退避を消す。
+SH_PURGE_LOG,shell,sample/shell/purge_log.sh,ログ削除,日次,保存期間を過ぎたログファイルを消す。
+SH_GATHER_STATS,shell,sample/shell/gather_stats.sh,統計情報取得,日次・月次,CDWH スキーマの古くなった統計情報を取り直す。
+SH_MONTH_CHECK,shell,sample/shell/month_check.sh,月末判定,日次,処理日が月末営業日なら月次ジョブネットを起動する。
+SH_DAY_END,shell,sample/shell/day_end.sh,日次終了,日次,当日の実行管理がすべて正常か確かめ、終了を通知する。
+SH_NOTIFY,shell,sample/shell/notify.sh,異常通知,日次・月次,ジョブの異常を運用監視に通知する（ネストジョブネットのリカバリージョブとして呼ばれる）。

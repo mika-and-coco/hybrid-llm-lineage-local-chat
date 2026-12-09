@@ -1,0 +1,118 @@
+﻿resolved,class,how,raw,usage,file,line
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,archive_recv.sh,20
+/cdwh/archive/$(get_proc_date | tr -d '[:space:]'),業務領域,未解決,${CDWH_ARCHIVE}/${PROC_DATE},ARC_DIR,archive_recv.sh,30
+/*.dat,業務領域,直書き,/*.dat,for,archive_recv.sh,38
+/cdwh/recv/${SUB},業務領域,未解決,${CDWH_RECV}/${SUB},for,archive_recv.sh,38
+"/cdwh/archive/$(get_proc_date | tr -d '[:space:]')/$(basename ""${F}"").gz",業務領域,未解決,"${ARC_DIR}/$(basename ""${F}"").gz",if,archive_recv.sh,40
+/*.end,業務領域,直書き,/*.end,for,archive_recv.sh,48
+/cdwh/recv/${SUB},業務領域,未解決,${CDWH_RECV}/${SUB},for,archive_recv.sh,48
+/cdwh/archive,業務領域,変数展開,${CDWH_ARCHIVE},done,archive_recv.sh,65
+/u01/app/oracle/product/19.0.0/client_1,業務領域,直書き,/u01/app/oracle/product/19.0.0/client_1,変数定義,batch.env,17
+/cdwh/etc/network,業務領域,直書き,/cdwh/etc/network,変数定義,batch.env,18
+/cdwh/bin,業務領域,直書き,/cdwh/bin,パスの並び,batch.env,20
+/usr/local/bin,OSコマンド,直書き,/usr/local/bin,パスの並び,batch.env,20
+/usr/bin,OSコマンド,直書き,/usr/bin,パスの並び,batch.env,20
+/bin,OSコマンド,直書き,/bin,パスの並び,batch.env,20
+/u01/app/oracle/product/19.0.0/client_1/bin,業務領域,変数展開,${ORACLE_HOME}/bin,変数定義,batch.env,20
+/u01/app/oracle/product/19.0.0/client_1/lib,業務領域,変数展開,${ORACLE_HOME}/lib,変数定義,batch.env,21
+/cdwh/etc/wallet,業務領域,直書き,/cdwh/etc/wallet,変数定義,batch.env,24
+/@CDWHP,業務領域,変数展開,/@${CDWH_TNS},export,batch.env,30
+/@CDWHP_OWN,業務領域,直書き,/@CDWHP_OWN,export,batch.env,31
+/cdwh,業務領域,直書き,/cdwh,変数定義,batch.env,34
+/cdwh/bin,業務領域,直書き,/cdwh/bin,変数定義,batch.env,35
+/cdwh/etc,業務領域,直書き,/cdwh/etc,変数定義,batch.env,36
+/cdwh/ctl,業務領域,直書き,/cdwh/ctl,変数定義,batch.env,37
+/cdwh/recv,業務領域,直書き,/cdwh/recv,変数定義,batch.env,38
+/cdwh/send,業務領域,直書き,/cdwh/send,変数定義,batch.env,39
+/cdwh/log,業務領域,直書き,/cdwh/log,変数定義,batch.env,40
+/cdwh/work,業務領域,直書き,/cdwh/work,変数定義,batch.env,41
+/cdwh/archive,業務領域,直書き,/cdwh/archive,変数定義,batch.env,42
+/opt/opsmsg/bin/opsmsg,導入製品,直書き,/opt/opsmsg/bin/opsmsg,変数定義,batch.env,58
+/dev/null,デバイス等,直書き,/dev/null,出力,batch.env,74
+/cdwh/log/shell_$(date '+%Y%m%d').log,業務領域,未解決,${CDWH_LOG}/shell_$(date '+%Y%m%d').log,echo,batch.env,74
+/@CDWHP,業務領域,変数展開,${CDWH_CONN},sqlplus,batch.env,82
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,day_end.sh,16
+/cdwh/bin/notify.sh,業務領域,変数展開,${CDWH_BIN}/notify.sh,${CDWH_BIN}/notify.sh,day_end.sh,22
+/cdwh/bin/notify.sh,業務領域,変数展開,${CDWH_BIN}/notify.sh,${CDWH_BIN}/notify.sh,day_end.sh,31
+/cdwh/bin/notify.sh,業務領域,変数展開,${CDWH_BIN}/notify.sh,${CDWH_BIN}/notify.sh,day_end.sh,44
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,day_start.sh,15
+/cdwh/bin/run_plsql.sh,業務領域,変数展開,${CDWH_BIN}/run_plsql.sh,${CDWH_BIN}/run_plsql.sh,day_start.sh,20
+/cdwh/work/$(get_proc_date | tr -d '[:space:]'),業務領域,未解決,${CDWH_WORK}/${PROC_DATE},WORK_DIR,day_start.sh,36
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,gather_stats.sh,17
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,load_acc.sh,23
+/cdwh/recv/acc,業務領域,変数展開,${CDWH_RECV}/acc,RECV_DIR,load_acc.sh,28
+/cdwh/work/$(get_proc_date | tr -d '[:space:]'),業務領域,未解決,${CDWH_WORK}/${PROC_DATE},WORK_DIR,load_acc.sh,36
+/cdwh/recv/acc/$1.dat,業務領域,未解決,${RECV_DIR}/${base}.dat,local,load_acc.sh,43
+/cdwh/work/$(get_proc_date | tr -d '[:space:]')/$1.ctl,業務領域,未解決,${WORK_DIR}/${base}.ctl,local,load_acc.sh,44
+/cdwh/ctl/$1.ctl,業務領域,未解決,${CDWH_CTL}/${base}.ctl,sed,load_acc.sh,62
+/@CDWHP_OWN,業務領域,変数展開,${CDWH_CONN_OWN},sqlldr,load_acc.sh,63
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log,load_acc.sh,64
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').bad,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.bad,log,load_acc.sh,64
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log_msg,load_acc.sh,68
+/dev/null,デバイス等,直書き,/dev/null,出力,load_acc.sh,84
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,load_cif.sh,22
+/cdwh/recv/cif,業務領域,変数展開,${CDWH_RECV}/cif,RECV_DIR,load_cif.sh,26
+/cdwh/work/$(get_proc_date | tr -d '[:space:]'),業務領域,未解決,${CDWH_WORK}/${PROC_DATE},WORK_DIR,load_cif.sh,34
+/cdwh/recv/cif/$1.dat,業務領域,未解決,${RECV_DIR}/${base}.dat,local,load_cif.sh,41
+/cdwh/work/$(get_proc_date | tr -d '[:space:]')/$1.ctl,業務領域,未解決,${WORK_DIR}/${base}.ctl,local,load_cif.sh,42
+/cdwh/ctl/$1.ctl,業務領域,未解決,${CDWH_CTL}/${base}.ctl,sed,load_cif.sh,60
+/@CDWHP_OWN,業務領域,変数展開,${CDWH_CONN_OWN},sqlldr,load_cif.sh,61
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log,load_cif.sh,62
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').bad,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.bad,log,load_cif.sh,62
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log_msg,load_cif.sh,66
+/dev/null,デバイス等,直書き,/dev/null,出力,load_cif.sh,82
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,load_loan.sh,23
+/cdwh/recv/loan,業務領域,変数展開,${CDWH_RECV}/loan,RECV_DIR,load_loan.sh,28
+/cdwh/work/$(get_proc_date | tr -d '[:space:]'),業務領域,未解決,${CDWH_WORK}/${PROC_DATE},WORK_DIR,load_loan.sh,36
+/cdwh/recv/loan/$1.dat,業務領域,未解決,${RECV_DIR}/${base}.dat,local,load_loan.sh,43
+/cdwh/work/$(get_proc_date | tr -d '[:space:]')/$1.ctl,業務領域,未解決,${WORK_DIR}/${base}.ctl,local,load_loan.sh,44
+/cdwh/ctl/$1.ctl,業務領域,未解決,${CDWH_CTL}/${base}.ctl,sed,load_loan.sh,62
+/@CDWHP_OWN,業務領域,変数展開,${CDWH_CONN_OWN},sqlldr,load_loan.sh,63
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log,load_loan.sh,64
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').bad,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.bad,log,load_loan.sh,64
+/cdwh/log/$1_$(get_proc_date | tr -d '[:space:]').log,業務領域,未解決,${CDWH_LOG}/${base}_${PROC_DATE}.log,log_msg,load_loan.sh,68
+/dev/null,デバイス等,直書き,/dev/null,出力,load_loan.sh,84
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,load_sin.sh,21
+/cdwh/recv/sin/sin_rating.csv,業務領域,変数展開,${CDWH_RECV}/sin/sin_rating.csv,SRC_FILE,load_sin.sh,31
+/cdwh/recv/sin/sin_rating.end,業務領域,変数展開,${CDWH_RECV}/sin/sin_rating.end,END_FLAG,load_sin.sh,32
+/cdwh/recv/sin_rating.csv,業務領域,変数展開,${CDWH_RECV}/sin_rating.csv,EXT_FILE,load_sin.sh,33
+/cdwh/recv/sin/sin_rating.csv,業務領域,変数展開,${SRC_FILE},if,load_sin.sh,36
+/cdwh/recv/sin/sin_rating.csv,業務領域,変数展開,${SRC_FILE},相手先側の可能性,load_sin.sh,37
+/cdwh/recv/sin/sin_rating.csv,業務領域,変数展開,${SRC_FILE},if,load_sin.sh,47
+/cdwh/recv/sin_rating.csv,業務領域,変数展開,${EXT_FILE},if,load_sin.sh,47
+/cdwh/recv/sin_rating.csv,業務領域,変数展開,${EXT_FILE},相手先側の可能性,load_sin.sh,48
+/dev/null,デバイス等,直書き,/dev/null,出力,load_sin.sh,65
+/cdwh/bin/run_plsql.sh,業務領域,変数展開,${CDWH_BIN}/run_plsql.sh,${CDWH_BIN}/run_plsql.sh,load_sin.sh,72
+/cdwh/recv/sin/sin_rating.end,業務領域,変数展開,${END_FLAG},if,load_sin.sh,80
+/cdwh/recv/sin/sin_rating.end,業務領域,変数展開,${END_FLAG},相手先側の可能性,load_sin.sh,81
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,month_check.sh,17
+/CDWH/CDWH_MONTH_END,業務領域,直書き,/CDWH/CDWH_MONTH_END,変数定義,month_check.sh,19
+/CDWH/CDWH_MONTH_END,業務領域,変数展開,${MONTH_END_UNIT},log_msg,month_check.sh,30
+/CDWH/CDWH_MONTH_END,業務領域,変数展開,${MONTH_END_UNIT},${AJSENTRY_CMD},month_check.sh,31
+/CDWH/CDWH_MONTH_END,業務領域,変数展開,${MONTH_END_UNIT},log_msg,month_check.sh,34
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,notify.sh,24
+/opt/opsmsg/bin/opsmsg,導入製品,変数展開,${OPSMSG_CMD},if,notify.sh,43
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,purge_log.sh,15
+/cdwh/log,業務領域,変数展開,${CDWH_LOG},if,purge_log.sh,18
+/cdwh/log,業務領域,変数展開,${CDWH_LOG},相手先側の可能性,purge_log.sh,19
+/cdwh/log,業務領域,変数展開,${CDWH_LOG},find,purge_log.sh,25
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,recv_wait.sh,23
+/cdwh/recv/cif,業務領域,変数展開,${CDWH_RECV}/cif,CIF,recv_wait.sh,29
+/cdwh/recv/loan,業務領域,変数展開,${CDWH_RECV}/loan,LOAN,recv_wait.sh,30
+/cdwh/recv/acc,業務領域,変数展開,${CDWH_RECV}/acc,ACC,recv_wait.sh,31
+/cdwh/recv/sin,業務領域,変数展開,${CDWH_RECV}/sin,SIN,recv_wait.sh,32
+/dev/null,デバイス等,直書き,/dev/null,出力,recv_wait.sh,47
+"$(find ""${RECV_DIR}"" -maxdepth 1 -type f -name '*.end' 2>/dev/null | wc -l)/${EXPECT}",変数依存(未解決),未解決,${FOUND}/${EXPECT},log_msg,recv_wait.sh,49
+"$(find ""${RECV_DIR}"" -maxdepth 1 -type f -name '*.end' 2>/dev/null | wc -l)/${EXPECT}",変数依存(未解決),未解決,${FOUND}/${EXPECT},log_msg,recv_wait.sh,53
+/dev/null,デバイス等,直書き,/dev/null,出力,recv_wait.sh,54
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,run_plsql.sh,21
+/cdwh/log/$1_$(date '+%Y%m%d_%H%M%S').log,業務領域,未解決,${CDWH_LOG}/${PROGRAM_ID}_$(date '+%Y%m%d_%H%M%S').log,LOG_FILE,run_plsql.sh,59
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,send_file.sh,24
+/cdwh/send/done,業務領域,変数展開,${CDWH_SEND}/done,DONE_DIR,send_file.sh,31
+/cdwh/send/done,業務領域,変数展開,${DONE_DIR},mkdir,send_file.sh,32
+/cdwh/send/done,業務領域,変数展開,${DONE_DIR},相手先側の可能性,send_file.sh,32
+/cdwh/send/${FNAME},業務領域,未解決,${CDWH_SEND}/${FNAME},${UTLSEND_CMD},send_file.sh,77
+/cdwh/send/${FNAME},業務領域,未解決,${CDWH_SEND}/${FNAME},if,send_file.sh,83
+/dev/null,デバイス等,直書き,/dev/null,出力,send_file.sh,93
+/cdwh/etc/batch.env,業務領域,直書き,/cdwh/etc/batch.env,.,send_verify.sh,16
+/cdwh/send/${FNAME},業務領域,未解決,${CDWH_SEND}/${FNAME},FPATH,send_verify.sh,46

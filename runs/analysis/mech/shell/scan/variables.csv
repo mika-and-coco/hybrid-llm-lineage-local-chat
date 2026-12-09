@@ -1,0 +1,159 @@
+﻿name,value,secret,file,line
+PROG_NAME,archive_recv.sh,False,archive_recv.sh,19
+RC,0,False,archive_recv.sh,22
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,archive_recv.sh,25
+ARC_DIR,${CDWH_ARCHIVE}/${PROC_DATE},False,archive_recv.sh,30
+CNT,0,False,archive_recv.sh,36
+CNT,$((CNT + 1)),False,archive_recv.sh,41
+RC,4,False,archive_recv.sh,44
+RC,4,False,archive_recv.sh,63
+ORACLE_HOME,/u01/app/oracle/product/19.0.0/client_1,False,batch.env,17
+TNS_ADMIN,/cdwh/etc/network,False,batch.env,18
+NLS_LANG,JAPANESE_JAPAN.AL32UTF8,False,batch.env,19
+PATH,${ORACLE_HOME}/bin:/cdwh/bin:/usr/local/bin:/usr/bin:/bin,False,batch.env,20
+LD_LIBRARY_PATH,${ORACLE_HOME}/lib,False,batch.env,21
+CDWH_WALLET,/cdwh/etc/wallet,False,batch.env,24
+CDWH_TNS,CDWHP,False,batch.env,29
+CDWH_CONN,/@${CDWH_TNS},False,batch.env,30
+CDWH_CONN_OWN,/@CDWHP_OWN,False,batch.env,31
+CDWH_HOME,/cdwh,False,batch.env,34
+CDWH_BIN,/cdwh/bin,False,batch.env,35
+CDWH_ETC,/cdwh/etc,False,batch.env,36
+CDWH_CTL,/cdwh/ctl,False,batch.env,37
+CDWH_RECV,/cdwh/recv,False,batch.env,38
+CDWH_SEND,/cdwh/send,False,batch.env,39
+CDWH_LOG,/cdwh/log,False,batch.env,40
+CDWH_WORK,/cdwh/work,False,batch.env,41
+CDWH_ARCHIVE,/cdwh/archive,False,batch.env,42
+RECV_TIMEOUT_MIN,180,False,batch.env,46
+RECV_POLL_SEC,60,False,batch.env,47
+ARCHIVE_KEEP_DAYS,31,False,batch.env,49
+LOG_KEEP_DAYS,90,False,batch.env,50
+AJSENTRY_CMD,${AJSENTRY_CMD:-ajsentry},False,batch.env,56
+UTLSEND_CMD,${UTLSEND_CMD:-utlsend},False,batch.env,57
+OPSMSG_CMD,/opt/opsmsg/bin/opsmsg,False,batch.env,58
+UTLSEND_WAIT_SEC,1800,False,batch.env,60
+lvl,$1,False,batch.env,69
+line,$(date '+%Y-%m-%d %H:%M:%S') [${lvl}] ${PROG_NAME:-batch} $*,False,batch.env,72
+PROG_NAME,day_end.sh,False,day_end.sh,15
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,day_end.sh,19
+NG_CNT,"$(run_sql ""SELECT COUNT(*) FROM CTL_JOB_RUN",False,day_end.sh,27
+PROG_NAME,day_start.sh,False,day_start.sh,14
+RC,$?,False,day_start.sh,21
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,day_start.sh,28
+WORK_DIR,${CDWH_WORK}/${PROC_DATE},False,day_start.sh,36
+PROG_NAME,gather_stats.sh,False,gather_stats.sh,16
+SECONDS,0,False,gather_stats.sh,20
+OUT,"$(SQL_CONN=""${CDWH_CONN_OWN}"" run_sql ""BEGIN",False,gather_stats.sh,23
+RC,$?,False,gather_stats.sh,27
+PROG_NAME,load_acc.sh,False,load_acc.sh,22
+FILES,acc_balance:ACC_BALANCE acc_txn:ACC_TXN,False,load_acc.sh,27
+RECV_DIR,${CDWH_RECV}/acc,False,load_acc.sh,28
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,load_acc.sh,31
+WORK_DIR,${CDWH_WORK}/${PROC_DATE},False,load_acc.sh,36
+base,$1,False,load_acc.sh,42
+data,${RECV_DIR}/${base}.dat,False,load_acc.sh,43
+ctl,${WORK_DIR}/${base}.ctl,False,load_acc.sh,44
+trailer,"$(tail -1 ""${data}"" | tr -d '\r')",False,load_acc.sh,53
+cnt,${BASH_REMATCH[1]},False,load_acc.sh,58
+cnt,$((10#${cnt})),False,load_acc.sh,59
+log,${CDWH_LOG}/${base}_${PROC_DATE}.log,False,load_acc.sh,64
+errors,0,False,load_acc.sh,65
+rc,$?,False,load_acc.sh,66
+recv_ts,"$(date -r ""${data}"" '+%Y%m%d%H%M%S')",False,load_acc.sh,73
+PROG_NAME,load_cif.sh,False,load_cif.sh,21
+FILES,cif_customer:CIF_CUSTOMER cif_address:CIF_ADDRESS cif_group:CIF_GROUP,False,load_cif.sh,25
+RECV_DIR,${CDWH_RECV}/cif,False,load_cif.sh,26
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,load_cif.sh,29
+WORK_DIR,${CDWH_WORK}/${PROC_DATE},False,load_cif.sh,34
+base,$1,False,load_cif.sh,40
+data,${RECV_DIR}/${base}.dat,False,load_cif.sh,41
+ctl,${WORK_DIR}/${base}.ctl,False,load_cif.sh,42
+trailer,"$(tail -1 ""${data}"" | tr -d '\r')",False,load_cif.sh,51
+cnt,${BASH_REMATCH[1]},False,load_cif.sh,56
+cnt,$((10#${cnt})),False,load_cif.sh,57
+log,${CDWH_LOG}/${base}_${PROC_DATE}.log,False,load_cif.sh,62
+errors,0,False,load_cif.sh,63
+rc,$?,False,load_cif.sh,64
+recv_ts,"$(date -r ""${data}"" '+%Y%m%d%H%M%S')",False,load_cif.sh,71
+PROG_NAME,load_loan.sh,False,load_loan.sh,22
+FILES,ln_contract:LN_CONTRACT ln_balance:LN_BALANCE ln_repay_sched:LN_REPAY_SCHED,False,load_loan.sh,26
+RECV_DIR,${CDWH_RECV}/loan,False,load_loan.sh,28
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,load_loan.sh,31
+WORK_DIR,${CDWH_WORK}/${PROC_DATE},False,load_loan.sh,36
+base,$1,False,load_loan.sh,42
+data,${RECV_DIR}/${base}.dat,False,load_loan.sh,43
+ctl,${WORK_DIR}/${base}.ctl,False,load_loan.sh,44
+trailer,"$(tail -1 ""${data}"" | tr -d '\r')",False,load_loan.sh,53
+cnt,${BASH_REMATCH[1]},False,load_loan.sh,58
+cnt,$((10#${cnt})),False,load_loan.sh,59
+log,${CDWH_LOG}/${base}_${PROC_DATE}.log,False,load_loan.sh,64
+errors,0,False,load_loan.sh,65
+rc,$?,False,load_loan.sh,66
+recv_ts,"$(date -r ""${data}"" '+%Y%m%d%H%M%S')",False,load_loan.sh,73
+PROG_NAME,load_sin.sh,False,load_sin.sh,20
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,load_sin.sh,24
+PROC_MONTH,$(get_proc_month | tr -d '[:space:]'),False,load_sin.sh,25
+SRC_FILE,${CDWH_RECV}/sin/sin_rating.csv,False,load_sin.sh,31
+END_FLAG,${CDWH_RECV}/sin/sin_rating.end,False,load_sin.sh,32
+EXT_FILE,${CDWH_RECV}/sin_rating.csv,False,load_sin.sh,33
+LINES,"$(wc -l < ""${SRC_FILE}"")",False,load_sin.sh,42
+CNT,$(( LINES - 1 )),False,load_sin.sh,43
+CNT,0,False,load_sin.sh,45
+RECV_TS,"$(date -r ""${SRC_FILE}"" '+%Y%m%d%H%M%S')",False,load_sin.sh,54
+RC,$?,False,load_sin.sh,73
+PROG_NAME,month_check.sh,False,month_check.sh,16
+MONTH_END_UNIT,/CDWH/CDWH_MONTH_END,False,month_check.sh,19
+FLG,"$(run_sql ""SELECT MONTH_END_FLG FROM CTL_PROC_DATE WHERE SYSTEM_ID = 'CDWH';"" | tr -d '[:space:]')",False,month_check.sh,22
+RC,$?,False,month_check.sh,32
+PROG_NAME,notify.sh,False,notify.sh,23
+JOBNET,${1:-UNKNOWN},False,notify.sh,26
+JOB,${2:--},False,notify.sh,27
+JOB_RC,${3:--},False,notify.sh,28
+ROOT_NET,${AJSNETNAME:--},False,notify.sh,29
+PRE_ST,${AJSPRE_ST:--},False,notify.sh,30
+MSG,CDWH ジョブ異常 ROOT=${ROOT_NET} JOBNET=${JOBNET} JOB=${JOB} RC=${JOB_RC} PRE_ST=${PRE_ST} HOST=$(hostname -s),False,notify.sh,39
+PROG_NAME,purge_log.sh,False,purge_log.sh,14
+CNT,"$(find ""${CDWH_LOG}"" -type f -mtime +""${LOG_KEEP_DAYS}"" | wc -l)",False,purge_log.sh,22
+PROG_NAME,recv_wait.sh,False,recv_wait.sh,22
+GROUP,${1:-},False,recv_wait.sh,25
+LIMIT_SEC,$(( RECV_TIMEOUT_MIN * 60 )),False,recv_wait.sh,43
+SECONDS,0,False,recv_wait.sh,45
+FOUND,"$(find ""${RECV_DIR}"" -maxdepth 1 -type f -name '*.end' 2>/dev/null | wc -l)",False,recv_wait.sh,47
+PROG_NAME,run_plsql.sh,False,run_plsql.sh,20
+CONNECT_STR,CDWH_BATCH/Cdwh#2024@CDWHP,False,run_plsql.sh,24
+PROGRAM_ID,$1,False,run_plsql.sh,31
+JOB_ID_VAL,${JOB_ID:-MANUAL},False,run_plsql.sh,33
+SQ,',False,run_plsql.sh,48
+CALL_ARGS,'${JOB_ID_VAL}',False,run_plsql.sh,49
+CALL_ARGS,"${CALL_ARGS}, '${ARG//${SQ}/${SQ}${SQ}}'",False,run_plsql.sh,51
+CALL_STMT,${PROGRAM_ID}.RUN(${CALL_ARGS}),False,run_plsql.sh,54
+CALL_STMT,${PROGRAM_ID}(${CALL_ARGS}),False,run_plsql.sh,56
+LOG_FILE,${CDWH_LOG}/${PROGRAM_ID}_$(date '+%Y%m%d_%H%M%S').log,False,run_plsql.sh,59
+RC,$?,False,run_plsql.sh,75
+ERR_LINE,"$(grep -m1 -E 'ORA-[0-9]{5}' ""${LOG_FILE}"")",False,run_plsql.sh,89
+PROG_NAME,send_file.sh,False,send_file.sh,23
+KIND,${1:-},False,send_file.sh,26
+DONE_DIR,${CDWH_SEND}/done,False,send_file.sh,31
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,send_file.sh,51
+FILE_LIST,"$(run_sql ""SELECT FILE_NAME FROM CTL_FILE_SEND",False,send_file.sh,56
+SENT,0,False,send_file.sh,64
+FAILED,0,False,send_file.sh,65
+FILE_ID,"$(file_id_of ""${FNAME}"")",False,send_file.sh,68
+FAILED,$((FAILED + 1)),False,send_file.sh,73
+XRC,$?,False,send_file.sh,78
+STATUS,1,False,send_file.sh,80
+SENT,$((SENT + 1)),False,send_file.sh,81
+STATUS,9,False,send_file.sh,87
+FAILED,$((FAILED + 1)),False,send_file.sh,88
+PROG_NAME,send_verify.sh,False,send_verify.sh,15
+KIND,${1:-},False,send_verify.sh,18
+PROC_DATE,$(get_proc_date | tr -d '[:space:]'),False,send_verify.sh,27
+ROWS,"$(run_sql ""SELECT FILE_NAME || ' ' || NVL(RECORD_CNT, -1) FROM CTL_FILE_SEND",False,send_verify.sh,32
+CHECKED,0,False,send_verify.sh,40
+NG,0,False,send_verify.sh,41
+CHECKED,$((CHECKED + 1)),False,send_verify.sh,45
+FPATH,${CDWH_SEND}/${FNAME},False,send_verify.sh,46
+NG,$((NG + 1)),False,send_verify.sh,49
+FILE_CNT,"$(( $(wc -l < ""${FPATH}"") - 1 ))",False,send_verify.sh,52
+NG,$((NG + 1)),False,send_verify.sh,57

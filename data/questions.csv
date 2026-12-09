@@ -1,0 +1,37 @@
+﻿id,利用方法,期待する道具,対象,質問,期待する名前,正解のもと
+Q01,影響調査,impact,STG_LN_BALANCE,STG_LN_BALANCE の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,lineage_table.csv の下流（RPT_ の表）
+Q02,影響調査,impact,STG_CIF_CUSTOMER,STG_CIF_CUSTOMER の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_COLLECTION_NOTICE;RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,lineage_table.csv の下流（RPT_ の表）
+Q03,影響調査,impact,DWH_DELINQUENCY_DAILY,DWH_DELINQUENCY_DAILY の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_COLLECTION_NOTICE;RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,lineage_table.csv の下流（RPT_ の表）
+Q04,影響調査,impact,STG_SIN_RATING,STG_SIN_RATING の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,lineage_table.csv の下流（RPT_ の表）
+Q05,影響調査,impact,DWH_COLLATERAL_ALLOC,DWH_COLLATERAL_ALLOC の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_LARGE_EXPOSURE_M;RPT_PROVISION_M;RPT_SELF_ASSESS_M,lineage_table.csv の下流（RPT_ の表）
+Q06,影響調査,impact,STG_ACC_BALANCE,STG_ACC_BALANCE の定義を変えたら、どの帳票の表（RPT_）に影響しますか？,RPT_COLLECTION_NOTICE;RPT_MGMT_MONTHLY,lineage_table.csv の下流（RPT_ の表）
+Q07,出どころ,origin,RPT_RISK_LOAN_M.DOUBTFUL_AMT,RPT_RISK_LOAN_M の DOUBTFUL_AMT は、もとはどの表から来ていますか？,MST_OBLIGOR_CLASS;STG_LN_BALANCE;STG_SIN_RATING_EXT,lineage_column.csv の元の表
+Q08,出どころ,origin,RPT_PROVISION_M.PROVISION_AMT,RPT_PROVISION_M の PROVISION_AMT は、もとはどの表から来ていますか？,MST_PROVISION_RATE;STG_LN_BALANCE;STG_LN_COLLATERAL;STG_SIN_RATING_EXT,lineage_column.csv の元の表
+Q09,出どころ,origin,RPT_LARGE_EXPOSURE_M.EXPOSURE_AMT,RPT_LARGE_EXPOSURE_M の EXPOSURE_AMT は、もとはどの表から来ていますか？,STG_CIF_GROUP;STG_LN_BALANCE;STG_LN_GUARANTEE,lineage_column.csv の元の表
+Q10,出どころ,origin,RPT_DELINQ_DAILY_LIST.DELINQ_DAYS,RPT_DELINQ_DAILY_LIST の DELINQ_DAYS は、もとはどの表から来ていますか？,CTL_PROC_DATE;STG_LN_REPAY_RESULT;STG_LN_REPAY_SCHED,lineage_column.csv の元の表
+Q11,出どころ,origin,RPT_COLLECTION_NOTICE.DEPOSIT_BAL,RPT_COLLECTION_NOTICE の DEPOSIT_BAL は、もとはどの表から来ていますか？,STG_ACC_BALANCE;STG_LN_REPAY_RESULT,lineage_column.csv の元の表
+Q12,出どころ,origin,RPT_INDUSTRY_LOAN_M.LOAN_BAL,RPT_INDUSTRY_LOAN_M の LOAN_BAL は、もとはどの表から来ていますか？,MST_INDUSTRY;STG_CIF_CUSTOMER;STG_LN_BALANCE,lineage_column.csv の元の表
+Q13,障害対応,job_trouble,D06_020,ジョブ D06_020 が異常終了しました。このジョブが作るはずだった表はどれですか？,DWH_LOAN_BALANCE_DAILY;DWH_LOAN_BALANCE_WK,jobs.csv と lineage_table.csv の書く表
+Q14,障害対応,job_trouble,D08_010,ジョブ D08_010 が異常終了しました。このジョブが作るはずだった表はどれですか？,DWH_DELINQUENCY_DAILY,jobs.csv と lineage_table.csv の書く表
+Q15,障害対応,job_trouble,D09_030,ジョブ D09_030 が異常終了しました。このジョブが作るはずだった表はどれですか？,MRT_COLLECTION_LIST,jobs.csv と lineage_table.csv の書く表
+Q16,障害対応,job_trouble,M01_010,ジョブ M01_010 が異常終了しました。このジョブが作るはずだった表はどれですか？,DWH_LOAN_MONTH_END,jobs.csv と lineage_table.csv の書く表
+Q17,障害対応,job_trouble,M02_040,ジョブ M02_040 が異常終了しました。このジョブが作るはずだった表はどれですか？,DWH_OBLIGOR_RATING,jobs.csv と lineage_table.csv の書く表
+Q18,障害対応,job_trouble,M04_010,ジョブ M04_010 が異常終了しました。このジョブが作るはずだった表はどれですか？,RPT_RISK_LOAN_M,jobs.csv と lineage_table.csv の書く表
+Q19,不備の照会,findings,PUBLIC,PUBLIC に参照の権限が付いている表はありますか？,DWH_CUSTOMER_CONTACT,defects.csv の S04
+Q20,不備の照会,findings,暗号キー,暗号キー（PASSWORD）が設定されていないファイル転送はありますか？,CDWHS02,defects.csv の S06
+Q21,不備の照会,findings,パスワード,パスワードが平文で書かれている所はありますか？,run_plsql.sh,defects.csv の S01
+Q22,不備の照会,findings,引当率,引当率の桁数に問題はありますか？,PROVISION_RATE,defects.csv の B05
+Q23,不備の照会,findings,流し直す,流し直すとデータが二重に登録される処理はありますか？,PRC_DWH_REPAY_RESULT,defects.csv の B02
+Q24,不備の照会,findings,マスク,マスクが足りないビューはありますか？,V_CUSTOMER_MASKED,defects.csv の S08
+Q25,引き継ぎ,handover,PRC_DWH_REPAY_SCHEDULE,PRC_DWH_REPAY_SCHEDULE を引き継ぎます。動かすジョブと、書き込む表を教えてください。,D06_040;DWH_REPAY_SCHEDULE,jobs.csv と lineage_table.csv
+Q26,引き継ぎ,handover,PKG_MRT_PROVISION_BASE,PKG_MRT_PROVISION_BASE を引き継ぎます。動かすジョブと、書き込む表を教えてください。,M02_050;MRT_PROVISION_BASE_M,jobs.csv と lineage_table.csv
+Q27,引き継ぎ,handover,PRC_COLLATERAL_ALLOC,PRC_COLLATERAL_ALLOC を引き継ぎます。動かすジョブと、書き込む表を教えてください。,DWH_COLLATERAL_ALLOC;M01_020,jobs.csv と lineage_table.csv
+Q28,引き継ぎ,handover,PRC_MRT_LARGE_EXPOSURE,PRC_MRT_LARGE_EXPOSURE を引き継ぎます。動かすジョブと、書き込む表を教えてください。,M03_040;MRT_LARGE_EXPOSURE_M,jobs.csv と lineage_table.csv
+Q29,引き継ぎ,handover,PKG_DWH_CUSTOMER,PKG_DWH_CUSTOMER を引き継ぎます。動かすジョブと、書き込む表を教えてください。,D05_010;DWH_CUSTOMER,jobs.csv と lineage_table.csv
+Q30,引き継ぎ,handover,PRC_RPT_MGMT_MONTHLY,PRC_RPT_MGMT_MONTHLY を引き継ぎます。動かすジョブと、書き込む表を教えてください。,M05_010;RPT_MGMT_MONTHLY,jobs.csv と lineage_table.csv
+Q31,PR の判断,pr_review,PRC_DWH_LOAN_BALANCE;DWH_LOAN_BALANCE_DAILY,PRC_DWH_LOAN_BALANCE と DWH_LOAN_BALANCE_DAILY の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,D06_020;RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）
+Q32,PR の判断,pr_review,PKG_DELINQ_CALC;DWH_DELINQUENCY_DAILY,PKG_DELINQ_CALC と DWH_DELINQUENCY_DAILY の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,D08_010;RPT_COLLECTION_NOTICE;RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）
+Q33,PR の判断,pr_review,PRC_COLLATERAL_ALLOC;DWH_COLLATERAL_ALLOC,PRC_COLLATERAL_ALLOC と DWH_COLLATERAL_ALLOC の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,M01_020;RPT_LARGE_EXPOSURE_M;RPT_PROVISION_M;RPT_SELF_ASSESS_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）
+Q34,PR の判断,pr_review,PKG_OBLIGOR_RATING;DWH_OBLIGOR_RATING,PKG_OBLIGOR_RATING と DWH_OBLIGOR_RATING の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,M02_040;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）
+Q35,PR の判断,pr_review,PKG_DWH_CUSTOMER;DWH_CUSTOMER,PKG_DWH_CUSTOMER と DWH_CUSTOMER の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,D05_010;RPT_COLLECTION_NOTICE;RPT_DELINQ_DAILY_LIST;RPT_INDUSTRY_LOAN_M;RPT_LARGE_EXPOSURE_M;RPT_MGMT_MONTHLY;RPT_PROVISION_M;RPT_RISK_LOAN_M;RPT_SELF_ASSESS_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）
+Q36,PR の判断,pr_review,PRC_MRT_LARGE_EXPOSURE;MRT_LARGE_EXPOSURE_M,PRC_MRT_LARGE_EXPOSURE と MRT_LARGE_EXPOSURE_M の定義を変える PR です。マージの前に、流し直すジョブと、影響する帳票の表（RPT_）を教えてください。,M03_040;RPT_LARGE_EXPOSURE_M,jobs.csv と lineage_table.csv の下流（RPT_ の表）

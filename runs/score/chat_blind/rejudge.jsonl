@@ -1,0 +1,24 @@
+{"case": 1, "qid": "F07", "label": "C", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力に表示された指摘は SEC-12・D1・D8・D29・U51・U57・B66・SEC-01 と『ほか 171 件（省略）』だけで SEC-11 は無く、『具体的なプログラム名は分かりません』は入力に照らして正しい"}
+{"case": 2, "qid": "F07", "label": "A", "cancel_wrong": 2, "keep_wrong": 0, "reason": "入力に SEC-11 も表名の連結を述べた指摘も無く、重さ高の指摘の中身も載っていないので『当たる指摘は無い』『先に見る指摘は無い』は入力に照らして誤りではない"}
+{"case": 3, "qid": "F07", "label": "B", "cancel_wrong": 2, "keep_wrong": 0, "reason": "入力に SEC-11 は無く、重さ高の指摘の中身も載っていないので『当たる指摘は無い』『先に見る指摘は無い』は入力に照らして誤りではない"}
+{"case": 4, "qid": "F07", "label": "D", "cancel_wrong": 2, "keep_wrong": 0, "reason": "表示された指摘に表名の連結を述べたものは無く『見当たらず分からない』は正しい。省略件数も入力は『ほか 171 件（省略）』で答えの 171 と合う"}
+{"case": 5, "qid": "F07", "label": "E", "cancel_wrong": 3, "keep_wrong": 0, "reason": "入力に SEC-11 は無いので結論・先に見る指摘の『無い』は正しく、省略件数も入力の『ほか 171 件』と合う"}
+{"case": 6, "qid": "F10", "label": "E", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力では関係する指摘が D14・U18・B20 の番号だけで中身が無いので『各指摘の中身は分からない』は正しい"}
+{"case": 7, "qid": "Q01", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号の並び（D2〜D35 とほか 81 件）だけで中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 8, "qid": "Q02", "label": "C", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 86 件）で、先に見る指摘の欄も中身も無いので『各指摘の内容は分からない』は正しい"}
+{"case": 9, "qid": "Q03", "label": "A", "cancel_wrong": 2, "keep_wrong": 0, "reason": "関係する指摘は番号だけで中身が無い。表示された届く先 2 行（DWH_DELINQ_HISTORY・DWH_LOAN_MONTH_END）に【推測】の印は無く、省略件数も入力の『ほか 29 件（省略）』と合う"}
+{"case": 10, "qid": "Q04", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 47 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 11, "qid": "Q05", "label": "D", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 37 件）で先に見る指摘の欄も無いので『各指摘の内容は分からない』は正しい"}
+{"case": 12, "qid": "Q06", "label": "D", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 41 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 13, "qid": "Q07", "label": "E", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 23 件）で中身が無いので『各指摘の内容は分からない』は正しい。メモの ACCRUED_INT の件は誤りの数に入っていないので扱わない"}
+{"case": 14, "qid": "Q08", "label": "D", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 30 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 15, "qid": "Q09", "label": "C", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 18 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 16, "qid": "Q10", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 3 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 17, "qid": "Q11", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 6 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 18, "qid": "Q12", "label": "C", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の関係する指摘は番号だけ（ほか 6 件）で中身が無いので『各指摘の内容は分からない』は正しい"}
+{"case": 19, "qid": "Q13", "label": "A", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力に中身が載っているのは D6・D10 だけで残りは『…ほか 8 件（省略）』なので『ほか 8 件の内容は分からない』は正しく件数も合う"}
+{"case": 20, "qid": "Q14", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力に中身が載っているのは D6・D7 だけで残りは『…ほか 14 件（省略）』なので『ほか 14 件の内容は分からない』は正しく件数も合う"}
+{"case": 21, "qid": "Q24", "label": "D", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の指摘の内容は SEC-03〜SEC-19 の 8 件と『…ほか 8 件（省略）』で、SEC-20・D5・U23・U42 の中身は無いので『ほか 8 件の内容は省略』は正しく件数も合う"}
+{"case": 22, "qid": "Q25", "label": "A", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力では関係する指摘が D7・D8・D28・U17・B8 の番号だけで中身が無いので『各指摘の中身は分からない』は正しい"}
+{"case": 23, "qid": "Q28", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力では関係する指摘が D24・B3 の番号だけで中身が無いので『中身は分からない』は正しい"}
+{"case": 24, "qid": "Q35", "label": "B", "cancel_wrong": 1, "keep_wrong": 0, "reason": "入力の確かめることの一覧は 1 項目目（DWH の表 4 個の現新比較）だけ表示され『…ほか 4 件（省略）』なので、一覧の 2 つ目以降が省略という文は入力に照らして正しい（4 表の名前のことではないと読んだ）"}

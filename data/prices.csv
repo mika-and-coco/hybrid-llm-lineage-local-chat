@@ -1,0 +1,4 @@
+key,model,input,output,cache_write_5m,cache_write_1h,cache_read,unit,source,checked
+bedrock_global,Claude Opus 5.5（Amazon Bedrock・グローバルのエンドポイント）,4,20,5,8,0.2,USD / 100 万トークン,https://aws.amazon.com/bedrock/pricing/（料金データ bedrockfoundationmodels.json の東京リージョンの値）,2026-12-08
+bedrock_regional,Claude Opus 5.5（Amazon Bedrock・地域を限るエンドポイント）,4.4,22,5.5,8.8,0.22,USD / 100 万トークン,https://aws.amazon.com/bedrock/pricing/（同上。グローバルの 1.1 倍）,2026-12-08
+anthropic_api,Claude Opus 5.5（Claude API）,4,20,5,8,0.2,USD / 100 万トークン,https://platform.claude.com/docs/en/about-claude/pricing,2026-12-08

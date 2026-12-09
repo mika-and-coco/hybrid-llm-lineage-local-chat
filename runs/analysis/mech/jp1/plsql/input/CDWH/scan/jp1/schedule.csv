@@ -1,0 +1,9 @@
+﻿ユニット,種類,ルール番号,開始日,開始時刻,処理サイクル,読み替え,定義ファイル,行
+/CDWH_DAILY,n,1,en,19:30,"(1,d)",実行登録した日を実行日にする、19:30 に開始、1 日ごと,jobnet/CDWH_DAILY.txt,27
+/CDWH_DAILY/JN_D02_RECV_CIF,n,1,en,20:30,"(1,d)",実行登録した日を実行日にする、20:30 に開始、1 日ごと,jobnet/CDWH_DAILY.txt,82
+/CDWH_DAILY/JN_D03_RECV_LOAN,n,1,en,21:00,"(1,d)",実行登録した日を実行日にする、21:00 に開始、1 日ごと,jobnet/CDWH_DAILY.txt,136
+/CDWH_DAILY/JN_D04_RECV_ACC,n,1,en,21:30,"(1,d)",実行登録した日を実行日にする、21:30 に開始、1 日ごと,jobnet/CDWH_DAILY.txt,190
+/CDWH_MONTH_END,n,0,ud,,,スケジュールを定義しない,jobnet/CDWH_MONTH_END.txt,9
+/CDWH_MONTH_RPT,n,1,*3,18:00,"(1,m)",18:00 に開始、1 月ごと,jobnet/CDWH_MONTH_RPT.txt,11
+/CDWH_MONTH_RPT/JN_M04_RPT_REG,n,1,*3,21:00,"(1,m)",21:00 に開始、1 月ごと,jobnet/CDWH_MONTH_RPT.txt,125
+/CDWH_MONTH_PURGE,n,1,*5,22:00,"(1,m)",22:00 に開始、1 月ごと,jobnet/CDWH_MONTH_PURGE.txt,7

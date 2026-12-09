@@ -1,0 +1,26 @@
+﻿kind,detail,file,line,entries,note
+引数が起動ごとに違う,$1,recv_wait.sh,,recv_wait.sh,候補: ACC / CIF / LOAN / SIN
+引数が起動ごとに違う,$1,run_plsql.sh,,day_start.sh / load_sin.sh,候補: PKG_DELINQ_CALC / PKG_DWH_CUSTOMER / PKG_DWH_LOAN_CONTRACT / PKG_FILE_EXPORT / PKG_FILE_RECV_CHECK / PKG_MRT_PROVISION_BASE / PKG_OBLIGOR_RATING / PKG_RPT_RISK_LOAN / PRC_COLLATERAL_ALLOC / PRC_DELINQ_HISTORY / PRC_DWH_COLLATERAL / PRC_DWH_CREDIT_GROUP / PRC_DWH_CUSTOMER_CONTACT / PRC_DWH_DEPOSIT_BALANCE / PRC_DWH_DEPOSIT_TXN / PRC_DWH_GUARANTEE / PRC_DWH_LOAN_BALANCE / PRC_DWH_REPAY_RESULT / PRC_DWH_REPAY_SCHEDULE / PRC_LOAN_MONTH_END / PRC_MRT_ANALYTICS_MASK / PRC_MRT_BRANCH_KPI / PRC_MRT_COLLECTION_LIST / PRC_MRT_CUSTOMER_EXPOSURE / PRC_MRT_DELINQ_SUMMARY_D / PRC_MRT_DELINQ_SUMMARY_M / PRC_MRT_INDUSTRY_EXPOSURE / PRC_MRT_LARGE_EXPOSURE / PRC_MRT_LOAN_PORTFOLIO_M / PRC_MRT_OBLIGOR_MIGRATION / PRC_PURGE_HISTORY / PRC_RPT_COLLECTION_NOTICE / PRC_RPT_DELINQ_DAILY_LIST / PRC_RPT_INDUSTRY_LOAN / PRC_RPT_LARGE_EXPOSURE / PRC_RPT_MGMT_MONTHLY / PRC_RPT_PROVISION / PRC_RPT_SELF_ASSESS
+引数が起動ごとに違う,$2,run_plsql.sh,,day_start.sh / load_sin.sh,候補: ACC / CIF / DAILY / LOAN / MONTHLY_MGMT / MONTHLY_REG / SIN / （なし）
+引数が起動ごとに違う,$1,send_verify.sh,,send_verify.sh,候補: DAILY / MONTHLY_REG
+引数が起動ごとに違う,$1,send_file.sh,,send_file.sh,候補: DAILY / MONTHLY_MGMT / MONTHLY_REG
+引数が起動ごとに違う,$1,notify.sh,,day_end.sh,候補: JN_D01_START / JN_D02_RECV_CIF / JN_D03_RECV_LOAN / JN_D04_RECV_ACC / JN_D05_DWH_CUST / JN_D06_DWH_LOAN / JN_D07_DWH_ACC / JN_D08_DELINQ / JN_D09_MRT_DAILY / JN_D10_RPT_DAILY / JN_D11_END / JN_M01_MONTH_START / JN_M02_RATING / JN_M03_MRT_MONTHLY / JN_M04_RPT_REG / JN_M05_RPT_MGMT / JN_M06_PURGE
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,batch.env,88,archive_recv.sh / day_end.sh / day_start.sh / gather_stats.sh / load_acc.sh / load_cif.sh / load_loan.sh / load_sin.sh / month_check.sh / purge_log.sh / recv_wait.sh / send_file.sh / send_verify.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,load_acc.sh,83,load_acc.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,load_cif.sh,81,load_cif.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,load_loan.sh,83,load_loan.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,load_sin.sh,64,load_sin.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,month_check.sh,31,month_check.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,run_plsql.sh,70,day_start.sh / load_sin.sh,実際に何が動くかを起動する側で確かめる
+実行するものが変数で決まる,実行するものが変数で決まる（要目視）,send_file.sh,77,send_file.sh,実際に何が動くかを起動する側で確かめる
+定義が無い変数,AJSNETNAME,notify.sh,29,day_end.sh,1 か所で使用。ジョブ側や起動する側で設定されている可能性
+定義が無い変数,AJSPRE_ST,notify.sh,30,day_end.sh,1 か所で使用。ジョブ側や起動する側で設定されている可能性
+定義が無い変数,BASH_REMATCH,load_acc.sh,58,load_acc.sh,1 か所で使用。ジョブ側や起動する側で設定されている可能性
+定義が無い変数,BASH_REMATCH,load_cif.sh,56,load_cif.sh,1 か所で使用。ジョブ側や起動する側で設定されている可能性
+定義が無い変数,BASH_REMATCH,load_loan.sh,58,load_loan.sh,1 か所で使用。ジョブ側や起動する側で設定されている可能性
+外から渡せる変数,AJSENTRY_CMD,batch.env,56,archive_recv.sh / day_end.sh / day_start.sh / gather_stats.sh / load_acc.sh / load_cif.sh / load_loan.sh / load_sin.sh / month_check.sh / purge_log.sh / recv_wait.sh / send_file.sh / send_verify.sh,既定値つき。起動する側で値を渡しているかを確かめる
+外から渡せる変数,UTLSEND_CMD,batch.env,57,archive_recv.sh / day_end.sh / day_start.sh / gather_stats.sh / load_acc.sh / load_cif.sh / load_loan.sh / load_sin.sh / month_check.sh / purge_log.sh / recv_wait.sh / send_file.sh / send_verify.sh,既定値つき。起動する側で値を渡しているかを確かめる
+外から渡せる変数,AJSNETNAME,notify.sh,29,day_end.sh,既定値つき。起動する側で値を渡しているかを確かめる
+外から渡せる変数,AJSPRE_ST,notify.sh,30,day_end.sh,既定値つき。起動する側で値を渡しているかを確かめる
+値が場合によって変わる変数,RECV_DIR,recv_wait.sh,49,recv_wait.sh,候補: ${CDWH_RECV}/acc / ${CDWH_RECV}/cif / ${CDWH_RECV}/loan
+シェルの種類が推定,sh?,batch.env,,archive_recv.sh / day_end.sh / day_start.sh / gather_stats.sh / load_acc.sh / load_cif.sh / load_loan.sh / load_sin.sh / month_check.sh / purge_log.sh / recv_wait.sh / send_file.sh / send_verify.sh,1 行目の指定も拡張子も無い。起動する側で確かめる

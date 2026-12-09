@@ -1,0 +1,9 @@
+﻿ユニット,種類,ルール番号,開始日,開始時刻,処理サイクル,読み替え,定義ファイル,行
+/CDWH_DAILY,n,1,en,19:30,"(1,d)",実行登録した日を実行日にする、19:30 に開始、1 日ごと,01_cdwh_daily.ajs,29
+/CDWH_DAILY/JN_D02_RECV_CIF,n,1,en,20:30,"(1,d)",実行登録した日を実行日にする、20:30 に開始、1 日ごと,01_cdwh_daily.ajs,84
+/CDWH_DAILY/JN_D03_RECV_LOAN,n,1,en,21:00,"(1,d)",実行登録した日を実行日にする、21:00 に開始、1 日ごと,01_cdwh_daily.ajs,138
+/CDWH_DAILY/JN_D04_RECV_ACC,n,1,en,21:30,"(1,d)",実行登録した日を実行日にする、21:30 に開始、1 日ごと,01_cdwh_daily.ajs,192
+/CDWH_MONTH_END,n,0,ud,,,スケジュールを定義しない,02_cdwh_month_end.ajs,11
+/CDWH_MONTH_RPT,n,1,*3,18:00,"(1,m)",18:00 に開始、1 月ごと,03_cdwh_month_rpt.ajs,13
+/CDWH_MONTH_RPT/JN_M04_RPT_REG,n,1,*3,21:00,"(1,m)",21:00 に開始、1 月ごと,03_cdwh_month_rpt.ajs,127
+/CDWH_MONTH_PURGE,n,1,*5,22:00,"(1,m)",22:00 に開始、1 月ごと,04_cdwh_month_purge.ajs,9

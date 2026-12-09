@@ -1,0 +1,13 @@
+﻿id,利用方法,期待する道具,対象,質問,期待する名前,正解のもと
+F01,影響調査,impact,MST_INDUSTRY,来月、MST_INDUSTRY の業種コードの桁を広げる予定です。当局向けの報告や月報に響くものはありますか,RPT_INDUSTRY_LOAN_M,lineage_table.csv の下流（RPT_ の表）
+F02,影響調査,impact,DWH_CREDIT_GROUP,DWH_CREDIT_GROUP に列を 1 つ足したいと言われました。帳票側で直しが要りそうなところを洗い出してもらえますか,RPT_LARGE_EXPOSURE_M,lineage_table.csv の下流（RPT_ の表）
+F03,出どころ,origin,RPT_SELF_ASSESS_M.SECURED_AMT,監査から RPT_SELF_ASSESS_M の SECURED_AMT の根拠を聞かれています。この金額はどのデータを元に計算していますか,MST_COLLATERAL_TYPE;STG_LN_COLLATERAL;STG_LN_GUARANTEE,lineage_column.csv の RPT_SELF_ASSESS_M.SECURED_AMT の元の表
+F04,出どころ,origin,RPT_DELINQ_DAILY_LIST.TEL_NO,営業店から、RPT_DELINQ_DAILY_LIST の TEL_NO が古い番号のままだと言われました。この電話番号はどこから持ってきていますか,STG_CIF_ADDRESS,lineage_column.csv の RPT_DELINQ_DAILY_LIST.TEL_NO の元の表
+F05,障害対応,job_trouble,D09_020,今朝見たら D09_020 が赤くなっていました。中身が古いままになっている表と、止まって待っている後ろのジョブを知りたいです,D09_040;MRT_CUSTOMER_EXPOSURE,jobs.csv で D09_020 のプログラムが lineage_table.csv で書く表＋jobs.csv で D09_020 を先行ジョブに持つジョブ
+F06,障害対応,job_trouble,D06_050,D06_050 がタイムアウトで落ちました。流し直す前に、途中まで書かれているかもしれない表を確認しておきたいです,DWH_COLLATERAL,jobs.csv で D06_050 のプログラムが lineage_table.csv で書く表
+F07,不備の照会,findings,動的SQL,表名を文字列でつないで SQL を組み立てている所があると聞きました。どのプログラムか分かりますか,PKG_PARTITION_UTIL,defects.csv の S03（ファイル→programs.csv の program_id）
+F08,不備の照会,findings,例外,エラーが起きても何も記録せずに先へ進んでしまう処理はありませんか。件数が合わない原因を探しています,PKG_DWH_LOAN_CONTRACT,defects.csv の B07（ファイル→programs.csv の program_id）
+F09,引き継ぎ,handover,PRC_MRT_OBLIGOR_MIGRATION,来週から PRC_MRT_OBLIGOR_MIGRATION の担当になりました。前任がもういないので、何を読んで何を作っているのか、どのジョブで動いているのかをまとめてほしいです,DWH_LOAN_MONTH_END;DWH_OBLIGOR_RATING;M02_060;MRT_OBLIGOR_MIGRATION_M,jobs.csv のジョブ＋lineage_table.csv の読む表と書く表
+F10,引き継ぎ,handover,PRC_DELINQ_HISTORY,PRC_DELINQ_HISTORY を引き取ることになりました。入力と出力、それに夜間のどのジョブから呼ばれているかを教えてください,D08_020;DWH_DELINQUENCY_DAILY;DWH_DELINQ_HISTORY;DWH_LOAN_CONTRACT,jobs.csv のジョブ＋lineage_table.csv の読む表と書く表
+F11,PR の判断,pr_review,PRC_MRT_BRANCH_KPI;MRT_BRANCH_KPI_M,PRC_MRT_BRANCH_KPI の店の集計のしかたを変えて、MRT_BRANCH_KPI_M に列を足すプルリクエストが来ました。レビューで見ておくべき流し直しのジョブと、影響が出る帳票はどれですか,M03_050;RPT_MGMT_MONTHLY,jobs.csv のジョブ＋lineage_table.csv の下流（RPT_ の表）
+F12,PR の判断,pr_review,PRC_DWH_GUARANTEE;DWH_GUARANTEE,PRC_DWH_GUARANTEE と DWH_GUARANTEE の保証金額の扱いを変える PR をマージしてよいか迷っています。どのジョブを流し直して、どの帳票の数字を見比べればいいですか,D06_060;RPT_LARGE_EXPOSURE_M;RPT_PROVISION_M;RPT_SELF_ASSESS_M,jobs.csv のジョブ＋lineage_table.csv の下流（RPT_ の表）

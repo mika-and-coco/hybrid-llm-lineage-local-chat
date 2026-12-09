@@ -1,0 +1,92 @@
+# HULFT8 for UNIX/Linux 管理情報（配信管理情報）
+# 管理情報バッチ登録コマンドで登録する: utliupdt -f /cdwh/hulft/hulft_snd.prm -r
+# 暗号キー（PASSWORD）は鍵管理担当が保管し、登録の手順で @KEY_<ファイルID>@ を実際のキーに置き換える
+# 送るファイルは日付つきのため、send_file.sh が utlsend の -file で実際のファイル名を渡す
+# （システム動作環境設定の動的パラメータ指定 dynparam=1）
+
+SNDFILE=CDWHS01
+FILENAME=/cdwh/send/delinq_daily_list.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GBRNAPP01
+PASSWORD=@KEY_CDWHS01@
+COMMENT=営業店システム delinq_daily_list（日次）
+END
+
+SNDFILE=CDWHS02
+FILENAME=/cdwh/send/collection_notice.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GBRNAPP02
+COMMENT=営業店システム collection_notice（日次）
+END
+
+SNDFILE=CDWHS03
+FILENAME=/cdwh/send/risk_loan.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GREGAPP01
+PASSWORD=@KEY_CDWHS03@
+COMMENT=当局報告システム risk_loan（月次）
+END
+
+SNDFILE=CDWHS04
+FILENAME=/cdwh/send/self_assess.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GREGAPP01
+PASSWORD=@KEY_CDWHS04@
+COMMENT=当局報告システム self_assess（月次）
+END
+
+SNDFILE=CDWHS05
+FILENAME=/cdwh/send/large_exposure.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GREGAPP01
+PASSWORD=@KEY_CDWHS05@
+COMMENT=当局報告システム large_exposure（月次）
+END
+
+SNDFILE=CDWHS06
+FILENAME=/cdwh/send/industry_loan.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GREGAPP01
+PASSWORD=@KEY_CDWHS06@
+COMMENT=当局報告システム industry_loan（月次）
+END
+
+SNDFILE=CDWHS07
+FILENAME=/cdwh/send/provision.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GRISKAPP01
+PASSWORD=@KEY_CDWHS07@
+COMMENT=リスク管理システム provision（月次）
+END
+
+SNDFILE=CDWHS08
+FILENAME=/cdwh/send/mgmt_monthly.csv
+COMP=3
+TRANSTYPE=TEXT
+KJCHNGE=N
+CLEAR=K
+GRPID=GMGMTAPP01
+PASSWORD=@KEY_CDWHS08@
+COMMENT=経営管理システム mgmt_monthly（月次）
+END

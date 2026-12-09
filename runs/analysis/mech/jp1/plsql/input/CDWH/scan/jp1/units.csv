@@ -1,0 +1,102 @@
+﻿ユニット,種類,コメント,サブシステム,sc,te,prm,実行ユーザー,実行ホスト,環境変数の名前,定義ファイル,行,先行,後続,読み替えていないパラメーター
+/CDWH_DAILY,n,日次バッチ 融資・延滞管理,CDWH,,,,,cdwh-bat01,,jobnet/CDWH_DAILY.txt,1,,,el sh rg
+/CDWH_DAILY/JN_D01_START,n,日次開始,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,57,,JN_D02_RECV_CIF JN_D03_RECV_LOAN JN_D04_RECV_ACC R_JN_D01_START,el
+/CDWH_DAILY/JN_D01_START/D01_010,j,処理日更新,CDWH,/cdwh/bin/day_start.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,62,,,etm
+/CDWH_DAILY/JN_D02_RECV_CIF,n,顧客ファイル受信・取込,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,75,JN_D01_START,JN_D05_DWH_CUST R_JN_D02_RECV_CIF,el ln sh de
+/CDWH_DAILY/JN_D02_RECV_CIF/D02_010,j,受信待ち,CDWH,/cdwh/bin/recv_wait.sh,,CIF,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,90,,D02_020,etm
+/CDWH_DAILY/JN_D02_RECV_CIF/D02_020,j,取込,CDWH,/cdwh/bin/load_cif.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,103,D02_010,D02_030,etm
+/CDWH_DAILY/JN_D02_RECV_CIF/D02_030,j,件数照合,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_RECV_CHECK CIF,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,115,D02_020,,etm
+/CDWH_DAILY/JN_D03_RECV_LOAN,n,融資ファイル受信・取込,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,129,JN_D01_START,JN_D06_DWH_LOAN R_JN_D03_RECV_LOAN,el ln sh de
+/CDWH_DAILY/JN_D03_RECV_LOAN/D03_010,j,受信待ち,CDWH,/cdwh/bin/recv_wait.sh,,LOAN,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,144,,D03_020,etm
+/CDWH_DAILY/JN_D03_RECV_LOAN/D03_020,j,取込,CDWH,/cdwh/bin/load_loan.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,157,D03_010,D03_030,etm
+/CDWH_DAILY/JN_D03_RECV_LOAN/D03_030,j,件数照合,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_RECV_CHECK LOAN,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,169,D03_020,,etm
+/CDWH_DAILY/JN_D04_RECV_ACC,n,勘定系ファイル受信・取込,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,183,JN_D01_START,JN_D07_DWH_ACC R_JN_D04_RECV_ACC,el ln sh de
+/CDWH_DAILY/JN_D04_RECV_ACC/D04_010,j,受信待ち,CDWH,/cdwh/bin/recv_wait.sh,,ACC,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,198,,D04_020,etm
+/CDWH_DAILY/JN_D04_RECV_ACC/D04_020,j,取込,CDWH,/cdwh/bin/load_acc.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,211,D04_010,D04_030,etm
+/CDWH_DAILY/JN_D04_RECV_ACC/D04_030,j,件数照合,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_RECV_CHECK ACC,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,223,D04_020,,etm
+/CDWH_DAILY/JN_D05_DWH_CUST,n,顧客統合,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,237,JN_D02_RECV_CIF,JN_D06_DWH_LOAN JN_D07_DWH_ACC R_JN_D05_DWH_CUST,el
+/CDWH_DAILY/JN_D05_DWH_CUST/D05_010,j,顧客履歴,CDWH,/cdwh/bin/run_plsql.sh,,PKG_DWH_CUSTOMER,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,246,,D05_020 D05_030,etm
+/CDWH_DAILY/JN_D05_DWH_CUST/D05_020,j,顧客連絡先,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_CUSTOMER_CONTACT,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,259,D05_010,,etm
+/CDWH_DAILY/JN_D05_DWH_CUST/D05_030,j,与信グループ,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_CREDIT_GROUP,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,272,D05_010,,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN,n,融資統合,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,286,JN_D03_RECV_LOAN JN_D05_DWH_CUST,JN_D08_DELINQ R_JN_D06_DWH_LOAN,el
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_010,j,貸出契約,CDWH,/cdwh/bin/run_plsql.sh,,PKG_DWH_LOAN_CONTRACT,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,301,,D06_020 D06_030 D06_050 D06_060,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_020,j,貸出残高,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_LOAN_BALANCE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,314,D06_010,,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_030,j,返済実績,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_REPAY_RESULT,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,327,D06_010,D06_040,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_040,j,返済予定・未収,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_REPAY_SCHEDULE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,340,D06_030,,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_050,j,担保,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_COLLATERAL,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,353,D06_010,,etm
+/CDWH_DAILY/JN_D06_DWH_LOAN/D06_060,j,保証,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_GUARANTEE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,366,D06_010,,etm
+/CDWH_DAILY/JN_D07_DWH_ACC,n,預金統合,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,380,JN_D04_RECV_ACC JN_D05_DWH_CUST,JN_D08_DELINQ R_JN_D07_DWH_ACC,el
+/CDWH_DAILY/JN_D07_DWH_ACC/D07_010,j,預金残高,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_DEPOSIT_BALANCE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,386,,,etm
+/CDWH_DAILY/JN_D07_DWH_ACC/D07_020,j,入出金明細,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DWH_DEPOSIT_TXN,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,399,,,etm
+/CDWH_DAILY/JN_D08_DELINQ,n,延滞計算,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,413,JN_D06_DWH_LOAN JN_D07_DWH_ACC,JN_D09_MRT_DAILY R_JN_D08_DELINQ,el
+/CDWH_DAILY/JN_D08_DELINQ/D08_010,j,延滞日数・区分,CDWH,/cdwh/bin/run_plsql.sh,,PKG_DELINQ_CALC,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,420,,D08_020,etm
+/CDWH_DAILY/JN_D08_DELINQ/D08_020,j,延滞履歴,CDWH,/cdwh/bin/run_plsql.sh,,PRC_DELINQ_HISTORY,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,433,D08_010,,etm
+/CDWH_DAILY/JN_D09_MRT_DAILY,n,日次集計,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,447,JN_D08_DELINQ,JN_D10_RPT_DAILY R_JN_D09_MRT_DAILY,el
+/CDWH_DAILY/JN_D09_MRT_DAILY/D09_010,j,延滞集計,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_DELINQ_SUMMARY_D,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,456,,,etm
+/CDWH_DAILY/JN_D09_MRT_DAILY/D09_020,j,顧客別与信,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_CUSTOMER_EXPOSURE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,469,,D09_040,etm
+/CDWH_DAILY/JN_D09_MRT_DAILY/D09_030,j,督促対象,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_COLLECTION_LIST,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,482,,,etm
+/CDWH_DAILY/JN_D09_MRT_DAILY/D09_040,j,分析用顧客,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_ANALYTICS_MASK,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,495,D09_020,,etm
+/CDWH_DAILY/JN_D10_RPT_DAILY,n,日次帳票・送信,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,509,JN_D09_MRT_DAILY,JN_D11_END R_JN_D10_RPT_DAILY,el
+/CDWH_DAILY/JN_D10_RPT_DAILY/D10_010,j,延滞先日報,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_DELINQ_DAILY_LIST,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,522,,D10_030,etm
+/CDWH_DAILY/JN_D10_RPT_DAILY/D10_020,j,督促リスト,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_COLLECTION_NOTICE,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,535,,D10_030,etm
+/CDWH_DAILY/JN_D10_RPT_DAILY/D10_030,j,書き出し,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_EXPORT DAILY,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,548,D10_010 D10_020,D10_040,etm
+/CDWH_DAILY/JN_D10_RPT_DAILY/D10_040,j,件数確認,CDWH,/cdwh/bin/send_verify.sh,,DAILY,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,561,D10_030,D10_050,etm
+/CDWH_DAILY/JN_D10_RPT_DAILY/D10_050,j,送信,CDWH,/cdwh/bin/send_file.sh,,DAILY,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,574,D10_040,,etm
+/CDWH_DAILY/JN_D11_END,n,日次終了,CDWH,,,,,,,jobnet/CDWH_DAILY.txt,588,JN_D10_RPT_DAILY,R_JN_D11_END,el
+/CDWH_DAILY/JN_D11_END/D11_010,j,月末判定,CDWH,/cdwh/bin/month_check.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,603,,D11_020 D11_030 D11_040,etm
+/CDWH_DAILY/JN_D11_END/D11_020,j,統計情報,CDWH,/cdwh/bin/gather_stats.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,615,D11_010,D11_050,etm
+/CDWH_DAILY/JN_D11_END/D11_030,j,受信ファイル退避,CDWH,/cdwh/bin/archive_recv.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,627,D11_010,D11_050,etm
+/CDWH_DAILY/JN_D11_END/D11_040,j,ログ削除,CDWH,/cdwh/bin/purge_log.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,639,D11_010,D11_050,etm
+/CDWH_DAILY/JN_D11_END/D11_050,j,日次終了確認,CDWH,/cdwh/bin/day_end.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_DAILY.txt,651,D11_020 D11_030 D11_040,,etm
+/CDWH_DAILY/R_JN_D01_START,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D01_START,cdwhbat,,,jobnet/CDWH_DAILY.txt,664,JN_D01_START,,
+/CDWH_DAILY/R_JN_D02_RECV_CIF,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D02_RECV_CIF,cdwhbat,,,jobnet/CDWH_DAILY.txt,672,JN_D02_RECV_CIF,,
+/CDWH_DAILY/R_JN_D03_RECV_LOAN,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D03_RECV_LOAN,cdwhbat,,,jobnet/CDWH_DAILY.txt,680,JN_D03_RECV_LOAN,,
+/CDWH_DAILY/R_JN_D04_RECV_ACC,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D04_RECV_ACC,cdwhbat,,,jobnet/CDWH_DAILY.txt,688,JN_D04_RECV_ACC,,
+/CDWH_DAILY/R_JN_D05_DWH_CUST,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D05_DWH_CUST,cdwhbat,,,jobnet/CDWH_DAILY.txt,696,JN_D05_DWH_CUST,,
+/CDWH_DAILY/R_JN_D06_DWH_LOAN,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D06_DWH_LOAN,cdwhbat,,,jobnet/CDWH_DAILY.txt,704,JN_D06_DWH_LOAN,,
+/CDWH_DAILY/R_JN_D07_DWH_ACC,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D07_DWH_ACC,cdwhbat,,,jobnet/CDWH_DAILY.txt,712,JN_D07_DWH_ACC,,
+/CDWH_DAILY/R_JN_D08_DELINQ,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D08_DELINQ,cdwhbat,,,jobnet/CDWH_DAILY.txt,720,JN_D08_DELINQ,,
+/CDWH_DAILY/R_JN_D09_MRT_DAILY,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D09_MRT_DAILY,cdwhbat,,,jobnet/CDWH_DAILY.txt,728,JN_D09_MRT_DAILY,,
+/CDWH_DAILY/R_JN_D10_RPT_DAILY,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D10_RPT_DAILY,cdwhbat,,,jobnet/CDWH_DAILY.txt,736,JN_D10_RPT_DAILY,,
+/CDWH_DAILY/R_JN_D11_END,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_D11_END,cdwhbat,,,jobnet/CDWH_DAILY.txt,744,JN_D11_END,,
+/CDWH_MONTH_END,n,月次 月末処理（月末判定から起動）,CDWH,,,,,cdwh-bat01,,jobnet/CDWH_MONTH_END.txt,1,,,el rg
+/CDWH_MONTH_END/JN_M01_MONTH_START,n,月次開始（月末残高・保全）,CDWH,,,,,,,jobnet/CDWH_MONTH_END.txt,15,,JN_M03_MRT_MONTHLY R_JN_M01_MONTH_START,el eun
+/CDWH_MONTH_END/JN_M01_MONTH_START/M01_010,j,貸出月末残高,CDWH,/cdwh/bin/run_plsql.sh,,PRC_LOAN_MONTH_END,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,23,,M01_020,etm
+/CDWH_MONTH_END/JN_M01_MONTH_START/M01_020,j,保全配分,CDWH,/cdwh/bin/run_plsql.sh,,PRC_COLLATERAL_ALLOC,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,36,M01_010,,etm
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY,n,月次集計,CDWH,,,,,,,jobnet/CDWH_MONTH_END.txt,50,JN_M01_MONTH_START,R_JN_M03_MRT_MONTHLY,el
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_010,j,延滞集計,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_DELINQ_SUMMARY_M,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,59,,,etm
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_020,j,ポートフォリオ,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_LOAN_PORTFOLIO_M,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,72,,,etm
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_030,j,業種別与信,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_INDUSTRY_EXPOSURE,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,85,,,etm
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_040,j,大口与信,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_LARGE_EXPOSURE,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,98,,,etm
+/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_050,j,店別KPI,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_BRANCH_KPI,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_END.txt,111,,,etm
+/CDWH_MONTH_END/R_JN_M01_MONTH_START,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M01_MONTH_START,cdwhbat,,,jobnet/CDWH_MONTH_END.txt,125,JN_M01_MONTH_START,,
+/CDWH_MONTH_END/R_JN_M03_MRT_MONTHLY,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M03_MRT_MONTHLY,cdwhbat,,,jobnet/CDWH_MONTH_END.txt,133,JN_M03_MRT_MONTHLY,,
+/CDWH_MONTH_RPT,n,月次 当局向け報告・経営月報,CDWH,,,,,cdwh-bat01,,jobnet/CDWH_MONTH_RPT.txt,1,,,el rg
+/CDWH_MONTH_RPT/JN_M02_RATING,n,債務者区分・引当基礎,CDWH,,,,,,,jobnet/CDWH_MONTH_RPT.txt,20,,R_JN_M02_RATING,el
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_010,j,受信待ち,CDWH,/cdwh/bin/recv_wait.sh,,SIN,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,35,,M02_020,etm
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_020,j,自己査定取込,CDWH,/cdwh/bin/load_sin.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,48,M02_010,M02_030,etm
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_030,j,件数照合,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_RECV_CHECK SIN,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,60,M02_020,M02_040,etm
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_040,j,債務者区分,CDWH,/cdwh/bin/run_plsql.sh,,PKG_OBLIGOR_RATING,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,73,M02_030,M02_050 M02_060,etm
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_050,j,引当基礎,CDWH,/cdwh/bin/run_plsql.sh,,PKG_MRT_PROVISION_BASE,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,86,M02_040,,etm
+/CDWH_MONTH_RPT/JN_M02_RATING/M02_060,j,区分遷移,CDWH,/cdwh/bin/run_plsql.sh,,PRC_MRT_OBLIGOR_MIGRATION,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,99,M02_040,,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG,n,当局向け報告作成・送信,CDWH,,,,,,,jobnet/CDWH_MONTH_RPT.txt,113,,JN_M05_RPT_MGMT R_JN_M04_RPT_REG,el ln de
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_010,j,リスク管理債権,CDWH,/cdwh/bin/run_plsql.sh,,PKG_RPT_RISK_LOAN,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,137,,M04_060,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_020,j,自己査定集計,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_SELF_ASSESS,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,150,,M04_060,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_030,j,大口信用供与等,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_LARGE_EXPOSURE,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,163,,M04_060,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_040,j,業種別貸出金,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_INDUSTRY_LOAN,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,176,,M04_060,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_050,j,引当金算定基礎,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_PROVISION,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,189,,M04_060,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_060,j,書き出し,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_EXPORT MONTHLY_REG,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,202,M04_010 M04_020 M04_030 M04_040 M04_050,M04_070,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_070,j,件数確認,CDWH,/cdwh/bin/send_verify.sh,,MONTHLY_REG,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,215,M04_060,M04_080,etm
+/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_080,j,送信,CDWH,/cdwh/bin/send_file.sh,,MONTHLY_REG,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,228,M04_070,,etm
+/CDWH_MONTH_RPT/JN_M05_RPT_MGMT,n,経営月報作成・送信,CDWH,,,,,,,jobnet/CDWH_MONTH_RPT.txt,242,JN_M04_RPT_REG,R_JN_M05_RPT_MGMT,el
+/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_010,j,経営会議月報,CDWH,/cdwh/bin/run_plsql.sh,,PRC_RPT_MGMT_MONTHLY,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,251,,M05_020,etm
+/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_020,j,書き出し,CDWH,/cdwh/bin/run_plsql.sh,,PKG_FILE_EXPORT MONTHLY_MGMT,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,264,M05_010,M05_030,etm
+/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_030,j,送信,CDWH,/cdwh/bin/send_file.sh,,MONTHLY_MGMT,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_RPT.txt,277,M05_020,,etm
+/CDWH_MONTH_RPT/R_JN_M02_RATING,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M02_RATING,cdwhbat,,,jobnet/CDWH_MONTH_RPT.txt,291,JN_M02_RATING,,
+/CDWH_MONTH_RPT/R_JN_M04_RPT_REG,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M04_RPT_REG,cdwhbat,,,jobnet/CDWH_MONTH_RPT.txt,299,JN_M04_RPT_REG,,
+/CDWH_MONTH_RPT/R_JN_M05_RPT_MGMT,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M05_RPT_MGMT,cdwhbat,,,jobnet/CDWH_MONTH_RPT.txt,307,JN_M05_RPT_MGMT,,
+/CDWH_MONTH_PURGE,n,月次 保存期間切れ削除,CDWH,,,,,cdwh-bat01,,jobnet/CDWH_MONTH_PURGE.txt,1,,,el rg
+/CDWH_MONTH_PURGE/JN_M06_PURGE,n,保存期間切れ削除,CDWH,,,,,,,jobnet/CDWH_MONTH_PURGE.txt,13,,R_JN_M06_PURGE,el
+/CDWH_MONTH_PURGE/JN_M06_PURGE/M06_010,j,パーティション削除,CDWH,/cdwh/bin/run_plsql.sh,,PRC_PURGE_HISTORY,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_PURGE.txt,20,,M06_020,etm
+/CDWH_MONTH_PURGE/JN_M06_PURGE/M06_020,j,統計情報,CDWH,/cdwh/bin/gather_stats.sh,,,cdwhbat,,JOB_ID,jobnet/CDWH_MONTH_PURGE.txt,33,M06_010,,etm
+/CDWH_MONTH_PURGE/R_JN_M06_PURGE,rj,異常通知,CDWH,/cdwh/bin/notify.sh,,JN_M06_PURGE,cdwhbat,,,jobnet/CDWH_MONTH_PURGE.txt,46,JN_M06_PURGE,,

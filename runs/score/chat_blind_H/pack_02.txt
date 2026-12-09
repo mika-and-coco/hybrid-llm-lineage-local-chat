@@ -1,0 +1,2275 @@
+===== H02（影響調査）
+質問: 顧客管理側の住所・電話番号の持ち方が変わり、STG_CIF_ADDRESS の列も直すことになりました。営業店に毎日渡している帳票のうち、作り直しが要るのはどれでしょうか
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"値として届く先（層ごと）": {
+"DWH": [
+"DWH_CUSTOMER_CONTACT"
+],
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+],
+"ファイル": [
+"delinq_daily_list_<処理日>.csv",
+"延滞先一覧_<処理日>.csv",
+"collection_notice_<処理日>.csv"
+]
+},
+"条件として効く先（結合・絞り込みに使われ、その先へ流れる。層ごと）": {
+"DWH": [
+"DWH_CREDIT_GROUP",
+"DWH_CUSTOMER",
+"DWH_CUST_KEY_MAP",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC",
+"DWH_OBLIGOR_RATING"
+],
+"MRT": [
+"MRT_CUSTOMER_MSK",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_PROVISION_BASE_M",
+"MRT_OBLIGOR_MIGRATION_M",
+"MRT_DELINQ_SUMMARY_M",
+"MRT_LOAN_PORTFOLIO_M",
+"MRT_BRANCH_KPI_M"
+],
+"RPT": [
+"RPT_LARGE_EXPOSURE_M",
+"RPT_RISK_LOAN_M",
+"RPT_INDUSTRY_LOAN_M",
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_MGMT_MONTHLY"
+],
+"ファイル": [
+"large_exposure_<対象月>.csv",
+"risk_loan_<対象月>.csv",
+"industry_loan_<対象月>.csv",
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv",
+"mgmt_monthly_<対象月>.csv"
+]
+},
+"送信ファイルと送り先": [
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）",
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）",
+"mgmt_monthly_<対象月>.csv → 経営管理システム mgmt_monthly（月次）（CDWHS08）"
+]
+},
+"道具": "impact",
+"対象": "STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"対象の種類": "表",
+"まとめ": {
+"届く表・ファイル": 32,
+"うち値が流れる": 6,
+"うち条件だけで関わる": 26,
+"書き込むプログラム": 23,
+"ジョブ": 25,
+"送信ファイル": 8
+},
+"送信ファイルの根拠": [
+"CDWHS01: plsql/pkg_file_export.sql:116-136",
+"CDWHS02: plsql/pkg_file_export.sql:141-161",
+"CDWHS05: plsql/pkg_file_export.sql:210-227",
+"CDWHS03: plsql/pkg_file_export.sql:166-183",
+"CDWHS06: plsql/pkg_file_export.sql:232-248",
+"CDWHS04: plsql/pkg_file_export.sql:188-205",
+"CDWHS07: plsql/pkg_file_export.sql:253-270",
+"CDWHS08: plsql/pkg_file_export.sql:275-292"
+],
+"届く先（段・届き方・根拠）": [
+"段1・値: DWH_CUSTOMER_CONTACT（顧客連絡先） ← PRC_DWH_CUSTOMER_CONTACT【推測】（plsql/prc_dwh_customer_contact.sql:54） 列[ADDRESS1, ADDRESS2, ADDR_SEQ, CUST_NO, EMAIL, MOBILE_NO, TEL_NO, WORKPLACE_NAME, ほか 3 列]",
+"段1・条件: DWH_CREDIT_GROUP（与信グループ（履歴）） ← PRC_DWH_CREDIT_GROUP【推測】（jobnet/CDWH_DAILY.txt:36） 列[*]",
+"段1・条件: DWH_CUSTOMER（顧客（履歴）） ← PKG_DWH_CUSTOMER【推測】（jobnet/CDWH_DAILY.txt:36） 列[*]",
+"段2・値: RPT_COLLECTION_NOTICE（督促リスト） ← PRC_RPT_COLLECTION_NOTICE【推測】（plsql/prc_rpt_collection_notice.sql:62） 列[ADDRESS, TEL_NO, MOBILE_NO, CUST_NAME_KANA, CUST_NAME_KANJI, *]",
+"段2・値: RPT_DELINQ_DAILY_LIST（延滞先日報） ← PRC_RPT_DELINQ_DAILY_LIST【推測】（plsql/prc_rpt_delinq_daily_list.sql:67） 列[ADDRESS, TEL_NO, CUST_NAME_KANJI, *]",
+"段2・条件: DWH_CUST_KEY_MAP（顧客キー対応表） ← PRC_MRT_ANALYTICS_MASK（plsql/prc_mrt_analytics_mask.sql:55） 列[CUST_NO, CUST_KEY, *]",
+"段2・条件: DWH_LOAN_MONTH_END（貸出月末残高） ← PRC_LOAN_MONTH_END（plsql/prc_loan_month_end.sql:68） 列[INDUSTRY_CD, *]",
+"段2・条件: MRT_CUSTOMER_MSK（分析用顧客（マスク済み）） ← PRC_MRT_ANALYTICS_MASK【推測】（plsql/prc_mrt_analytics_mask.sql:100） 列[PREFECTURE_CD, AGE_BAND, CUST_KBN, GENDER_CD, INDUSTRY_CD, MAIN_BRANCH_CD, *, CUST_KEY, ほか 3 列]",
+"段2・条件: MRT_LARGE_EXPOSURE_M（大口与信月次） ← PRC_MRT_LARGE_EXPOSURE（plsql/prc_mrt_large_exposure.sql:53） 列[GROUP_CD, CUST_CNT, LOAN_BAL, GUARANTEE_BAL, EXPOSURE_AMT, CAPITAL_RATIO, *]",
+"段2・条件: RPT_LARGE_EXPOSURE_M（大口信用供与等（当局向け）） ← PRC_RPT_LARGE_EXPOSURE（plsql/prc_rpt_large_exposure.sql:40） 列[GROUP_NAME, GROUP_CD, BASE_MONTH, CAPITAL_RATIO, CUST_CNT, EXPOSURE_AMT, *, LIMIT_EXCEED_FLG]",
+"段3・値: collection_notice_<処理日>.csv（督促リストファイル） ← PKG_FILE_EXPORT【推測】（plsql/pkg_file_export.sql:155） 列[ADDRESS, BASE_DATE, BRANCH_CD, COLLECTION_STAGE, CUST_NAME_KANA, CUST_NAME_KANJI, DEPOSIT_BAL, LOAN_NO, ほか 6 列]",
+"段3・値: delinq_daily_list_<処理日>.csv（延滞先日報ファイル） ← PKG_FILE_EXPORT【推測】（plsql/pkg_file_export.sql:130） 列[ADDRESS, BASE_DATE, BRANCH_CD, CUST_NAME_KANJI, CUST_NO, DELINQ_CLASS, DELINQ_DAYS, LOAN_NO, ほか 6 列]",
+"段3・値: 延滞先一覧_<処理日>.csv（延滞先一覧） ← PKG_FILE_EXPORT【推測】（plsql/pkg_file_export.sql:130） 列[ADDRESS, BASE_DATE, BRANCH_CD, CUST_NAME_KANJI, CUST_NO, DELINQ_CLASS, DELINQ_DAYS, LOAN_NO, ほか 6 列]",
+"段3・条件: DWH_COLLATERAL_ALLOC（保全配分（月次）） ← PRC_COLLATERAL_ALLOC（plsql/prc_collateral_alloc.sql:59） 列[ALLOC_AMT, LOAN_NO, *]",
+"段3・条件: DWH_OBLIGOR_RATING（債務者区分（月次）） ← PKG_OBLIGOR_RATING（plsql/pkg_obligor_rating.sql:67） 列[CUST_NO, OBLIGOR_CLASS, *]",
+"段3・条件: MRT_BRANCH_KPI_M（店別KPI月次） ← PRC_MRT_BRANCH_KPI（plsql/prc_mrt_branch_kpi.sql:57） 列[BRANCH_CD, LOAN_BAL, LOAN_CNT, DELINQ_CNT, DELINQ_RATE, *]",
+"段3・条件: MRT_DELINQ_SUMMARY_M（延滞集計月次） ← PRC_MRT_DELINQ_SUMMARY_M（plsql/prc_mrt_delinq_summary_m.sql:63） 列[BRANCH_CD, DELINQ_CLASS, PRINCIPAL_BAL, PRODUCT_CD, LOAN_CNT, *]",
+"段3・条件: MRT_INDUSTRY_EXPOSURE_M（業種別与信月次） ← PRC_MRT_INDUSTRY_EXPOSURE【推測】（plsql/prc_mrt_industry_exposure.sql:19） 列[REPORT_INDUSTRY_CD, CUST_CNT, LOAN_CNT, *, CORP_INDIV_KBN, PRINCIPAL_BAL]",
+"段3・条件: MRT_LOAN_PORTFOLIO_M（貸出ポートフォリオ月次） ← PRC_MRT_LOAN_PORTFOLIO_M（plsql/prc_mrt_loan_portfolio_m.sql:49） 列[BRANCH_CD, CORP_INDIV_KBN, PRINCIPAL_BAL, AVG_RATE, PRODUCT_CD, LOAN_CNT, NEW_LOAN_AMT, *]",
+"段3・条件: MRT_OBLIGOR_MIGRATION_M（債務者区分遷移） ← PRC_MRT_OBLIGOR_MIGRATION（plsql/prc_mrt_obligor_migration.sql:70-77） 列[LOAN_BAL, FROM_CLASS, TO_CLASS, CUST_CNT, *]",
+"段3・条件: MRT_PROVISION_BASE_M（引当基礎集計） ← PKG_MRT_PROVISION_BASE（plsql/pkg_mrt_provision_base.sql:72） 列[LOAN_BAL, UNSECURED_AMT, PROVISION_AMT, SECURED_AMT, *, OBLIGOR_CLASS]",
+"段3・条件: RPT_RISK_LOAN_M（リスク管理債権（当局向け）） ← PKG_RPT_RISK_LOAN【推測】（plsql/pkg_rpt_risk_loan.sql:37） 列[BANKRUPT_ETC_AMT, DOUBTFUL_AMT, DELINQ_3M_AMT, RESTRUCT_AMT, NORMAL_AMT, TOTAL_AMT, CORP_INDIV_KBN, *]",
+"段3・条件: large_exposure_<対象月>.csv（大口信用供与等ファイル） ← PKG_FILE_EXPORT【推測】（plsql/pkg_file_export.sql:222） 列[GROUP_NAME, BASE_MONTH, CAPITAL_RATIO, CUST_CNT, EXPOSURE_AMT, GROUP_CD, LIMIT_EXCEED_FLG, *]",
+"段4・条件: RPT_INDUSTRY_LOAN_M（業種別貸出金（当局向け）） ← PRC_RPT_INDUSTRY_LOAN（plsql/prc_rpt_industry_loan.sql:63） 列[CUST_CNT, LOAN_BAL, REPORT_INDUSTRY_CD, *, INDUSTRY_NAME]",
+"段4・条件: RPT_MGMT_MONTHLY（経営会議月報） ← PRC_RPT_MGMT_MONTHLY（plsql/prc_rpt_mgmt_monthly.sql:87-92） 列[CURR_VALUE]",
+"…ほか 7 件"
+],
+"プログラムを動かすジョブ": [
+"D05_020（顧客連絡先）: PRC_DWH_CUSTOMER_CONTACT",
+"D05_030（与信グループ）: PRC_DWH_CREDIT_GROUP",
+"D05_010（顧客履歴）: PKG_DWH_CUSTOMER",
+"D10_020（督促リスト）: PRC_RPT_COLLECTION_NOTICE",
+"D10_010（延滞先日報）: PRC_RPT_DELINQ_DAILY_LIST",
+"D09_040（分析用顧客）: PRC_MRT_ANALYTICS_MASK",
+"M01_010（貸出月末残高）: PRC_LOAN_MONTH_END",
+"M03_040（大口与信）: PRC_MRT_LARGE_EXPOSURE",
+"M04_030（大口信用供与等）: PRC_RPT_LARGE_EXPOSURE",
+"D10_030（書き出し）: PKG_FILE_EXPORT",
+"M04_060（書き出し）: PKG_FILE_EXPORT",
+"M05_020（書き出し）: PKG_FILE_EXPORT",
+"M01_020（保全配分）: PRC_COLLATERAL_ALLOC",
+"M02_040（債務者区分）: PKG_OBLIGOR_RATING",
+"M03_050（店別KPI）: PRC_MRT_BRANCH_KPI",
+"M03_010（延滞集計）: PRC_MRT_DELINQ_SUMMARY_M",
+"M03_030（業種別与信）: PRC_MRT_INDUSTRY_EXPOSURE",
+"M03_020（ポートフォリオ）: PRC_MRT_LOAN_PORTFOLIO_M",
+"M02_060（区分遷移）: PRC_MRT_OBLIGOR_MIGRATION",
+"M02_050（引当基礎）: PKG_MRT_PROVISION_BASE",
+"…ほか 5 件"
+],
+"関係する指摘": [
+"D2",
+"D5",
+"D6",
+"D7",
+"D9",
+"D10",
+"D12",
+"D13",
+"D14",
+"D16",
+"D17",
+"D18",
+"D21",
+"D22",
+"D23",
+"D24",
+"D25",
+"D28",
+"D30",
+"D34",
+"…ほか 86 件"
+],
+"除いたもの": "ログなど運用の出力 5 件は数えていない",
+"説明": "段は対象から何段目か。届き方「値」は値がそのまま・加工されて流れる、「条件」は抽出・結合の条件として行の選び方に効く。",
+"道具が数えた事実（指摘の内訳・送信ファイル）": {
+"聞かれた帳票の表（RPT。全部）": {
+"値として届く": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+],
+"条件として効く": [
+"RPT_LARGE_EXPOSURE_M",
+"RPT_RISK_LOAN_M",
+"RPT_INDUSTRY_LOAN_M",
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_MGMT_MONTHLY"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 8,
+"うち当局向け": 4,
+"当局向けのファイルと送り先（全部）": [
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）"
+]
+},
+"印の付いた届く先": {
+"件数": 12,
+"名前と印（先頭 4 件）": [
+"DWH_CUSTOMER_CONTACT【推測】（値）",
+"DWH_CREDIT_GROUP【推測】（条件）",
+"DWH_CUSTOMER【推測】（条件）",
+"RPT_COLLECTION_NOTICE【推測】（値）"
+]
+},
+"関係する指摘の内訳": {
+"合計": 106,
+"不具合の可能性（D）": 21,
+"情報セキュリティ（SEC）": 1,
+"不明（U）": 33,
+"業務の意図（B）": 51
+},
+"先に見る指摘（不具合の可能性・重さ 高 の先頭 3 件）": [
+"D2（不具合の可能性）: 群 SIN の照合では、トレーラ件数がファイルの行数−1（全部の基準年月、除外した行を含む）（続きは指摘の本文）",
+"D5（不具合の可能性）: PKG_DWH_CUSTOMER.RUN は、属性の変化を 11 列で判定し、CUST_KBN（個人法人区分）を比べていない（比べる入口 src にも選んでいな（続きは指摘の本文）",
+"D6（不具合の可能性）: PKG_DWH_LOAN_CONTRACT.RUN は、店ごとの MERGE で起きたエラーを WHEN OTHERS THEN NULL で捨てて次の店へ進む（続きは指摘の本文）"
+],
+"先に見る指摘のほかの件数": 103
+}
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 顧客管理側の住所・電話番号の持ち方が変わり、STG_CIF_ADDRESS の列も直すことになりました。営業店に毎日渡している帳票のうち、作り直しが要るのはどれでしょうか
+
+使った道具: impact（対象 STG_CIF_ADDRESS）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"値として届く先（層ごと）": {
+"DWH": [
+"DWH_CUSTOMER_CONTACT"
+],
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+],
+"ファイル": [
+"delinq_daily_list_<処理日>.csv",
+"延滞先一覧_<処理日>.csv",
+"collection_notice_<処理日>.csv"
+]
+},
+"条件として効く先（結合・絞り込みに使われ、その先へ流れる。層ごと）": {
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_CREDIT_GROUP",
+"DWH_CUSTOMER",
+"DWH_CUST_KEY_MAP",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC"
+]
+},
+"MRT": {
+"件数": 8,
+"先頭": [
+"MRT_CUSTOMER_MSK",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_PROVISION_BASE_M",
+"MRT_OBLIGOR_MIGRATION_M"
+]
+},
+"RPT": {
+"件数": 6,
+"先頭": [
+"RPT_LARGE_EXPOSURE_M",
+"RPT_RISK_LOAN_M",
+"RPT_INDUSTRY_LOAN_M",
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M"
+]
+},
+"ファイル": {
+"件数": 6,
+"先頭": [
+"large_exposure_<対象月>.csv",
+"risk_loan_<対象月>.csv",
+"industry_loan_<対象月>.csv",
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv"
+]
+}
+},
+"送信ファイルと送り先": {
+"件数": 8,
+"先頭": [
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）"
+]
+}
+},
+"道具": "impact",
+"対象": "STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"対象の種類": "表",
+"まとめ": {
+"届く表・ファイル": 32,
+"うち値が流れる": 6,
+"うち条件だけで関わる": 26,
+"書き込むプログラム": 23,
+"ジョブ": 25,
+"送信ファイル": 8
+},
+"送信ファイルの根拠": [
+"CDWHS01: plsql/pkg_file_export.sql:116-136",
+"CDWHS02: plsql/pkg_file_export.sql:141-161",
+"CDWHS05: plsql/pkg_file_export.sql:210-227",
+"CDWHS03: plsql/pkg_file_export.sql:166-183",
+"CDWHS06: plsql/pkg_file_export.sql:232-248",
+"…ほか 3 件（省略）"
+],
+"届く先（段・届き方・根拠）": [
+"段1・値: DWH_CUSTOMER_CONTACT（顧客連絡先） ← PRC_DWH_CUSTOMER_CONTACT【推測】（plsql/prc_dwh_customer_contact.sql:54） 列[ADDRESS1, ADDRESS2, ADDR_SEQ, CUST_NO, EMAIL, MOBILE_NO, TEL_NO, WORKPLAC…",
+"段1・条件: DWH_CREDIT_GROUP（与信グループ（履歴）） ← PRC_DWH_CREDIT_GROUP【推測】（jobnet/CDWH_DAILY.txt:36） 列[*]",
+"…ほか 30 件（省略）"
+],
+"プログラムを動かすジョブ": [
+"D05_020（顧客連絡先）: PRC_DWH_CUSTOMER_CONTACT",
+"D05_030（与信グループ）: PRC_DWH_CREDIT_GROUP",
+"D05_010（顧客履歴）: PKG_DWH_CUSTOMER",
+"D10_020（督促リスト）: PRC_RPT_COLLECTION_NOTICE",
+"D10_010（延滞先日報）: PRC_RPT_DELINQ_DAILY_LIST",
+"…ほか 20 件（省略）"
+],
+"関係する指摘": [
+"D2",
+"D5",
+"D6",
+"D7",
+"D9",
+"D10",
+"D12",
+"D13",
+"D14",
+"D16",
+"D17",
+"D18",
+"D21",
+"D22",
+"D23",
+"D24",
+"D25",
+"D28",
+"D30",
+"D34",
+"…ほか 86 件"
+],
+"除いたもの": "ログなど運用の出力 5 件は数えていない",
+"説明": "段は対象から何段目か。届き方「値」は値がそのまま・加工されて流れる、「条件」は抽出・結合の条件として行の選び方に効く。"
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 顧客管理側の住所・電話番号の持ち方が変わり、STG_CIF_ADDRESS の列も直すことになりました。営業店に毎日渡している帳票のうち、作り直しが要るのはどれでしょうか
+
+使った道具: impact（対象 STG_CIF_ADDRESS）
+
+検索結果:
+{
+"スキルが足した事実（道具が数えたもの。数字と名前はここを正とする）": {
+"聞かれた帳票の表（RPT。全部）": {
+"値として届く": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+],
+"条件として効く": [
+"RPT_LARGE_EXPOSURE_M",
+"RPT_RISK_LOAN_M",
+"RPT_INDUSTRY_LOAN_M",
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_MGMT_MONTHLY"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 8,
+"うち当局向け": 4,
+"当局向けのファイルと送り先（全部）": [
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）"
+]
+},
+"印の付いた届く先": {
+"件数": 12,
+"名前と印（先頭 4 件）": [
+"DWH_CUSTOMER_CONTACT【推測】（値）",
+"DWH_CREDIT_GROUP【推測】（条件）",
+"DWH_CUSTOMER【推測】（条件）",
+"RPT_COLLECTION_NOTICE【推測】（値）"
+]
+},
+"関係する指摘の内訳": {
+"合計": 106,
+"不具合の可能性（D）": 21,
+"情報セキュリティ（SEC）": 1,
+"不明（U）": 33,
+"業務の意図（B）": 51
+},
+"先に見る指摘（不具合の可能性・重さ 高 の先頭 3 件）": [
+"D2（不具合の可能性）: 群 SIN の照合では、トレーラ件数がファイルの行数−1（全部の基準年月、除外した行を含む）（続きは指摘の本文）",
+"D5（不具合の可能性）: PKG_DWH_CUSTOMER.RUN は、属性の変化を 11 列で判定し、CUST_KBN（個人法人区分）を比べていない（比べる入口 src にも選んでいな（続きは指摘の本文）",
+"D6（不具合の可能性）: PKG_DWH_LOAN_CONTRACT.RUN は、店ごとの MERGE で起きたエラーを WHEN OTHERS THEN NULL で捨てて次の店へ進む（続きは指摘の本文）"
+],
+"先に見る指摘のほかの件数": 103
+},
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"値として届く先（層ごと）": {
+"DWH": [
+"DWH_CUSTOMER_CONTACT"
+],
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+],
+"ファイル": [
+"delinq_daily_list_<処理日>.csv",
+"延滞先一覧_<処理日>.csv",
+"collection_notice_<処理日>.csv"
+]
+},
+"条件として効く先（結合・絞り込みに使われ、その先へ流れる。層ごと）": {
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_CREDIT_GROUP",
+"DWH_CUSTOMER",
+"DWH_CUST_KEY_MAP",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC"
+]
+},
+"MRT": {
+"件数": 8,
+"先頭": [
+"MRT_CUSTOMER_MSK",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_PROVISION_BASE_M",
+"MRT_OBLIGOR_MIGRATION_M"
+]
+},
+"RPT": {
+"件数": 6,
+"先頭": [
+"RPT_LARGE_EXPOSURE_M",
+"RPT_RISK_LOAN_M",
+"RPT_INDUSTRY_LOAN_M",
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M"
+]
+},
+"ファイル": {
+"件数": 6,
+"先頭": [
+"large_exposure_<対象月>.csv",
+"risk_loan_<対象月>.csv",
+"industry_loan_<対象月>.csv",
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv"
+]
+}
+},
+"送信ファイルと送り先": {
+"件数": 8,
+"先頭": [
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"…ほか 3 件（省略）"
+]
+}
+},
+"道具": "impact",
+"対象": "STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"対象の種類": "表",
+"まとめ": {
+"届く表・ファイル": 32,
+"うち値が流れる": 6,
+"うち条件だけで関わる": 26,
+"書き込むプログラム": 23,
+"ジョブ": 25,
+"送信ファイル": 8
+},
+"送信ファイルの根拠": [
+"CDWHS01: plsql/pkg_file_export.sql:116-136",
+"CDWHS02: plsql/pkg_file_export.sql:141-161",
+"CDWHS05: plsql/pkg_file_export.sql:210-227",
+"…ほか 5 件（省略）"
+],
+"届く先（段・届き方・根拠）": [
+"…ほか 32 件（省略）"
+],
+"プログラムを動かすジョブ": [
+"D05_020（顧客連絡先）: PRC_DWH_CUSTOMER_CONTACT",
+"D05_030（与信グループ）: PRC_DWH_CREDIT_GROUP",
+"D05_010（顧客履歴）: PKG_DWH_CUSTOMER",
+"…ほか 22 件（省略）"
+],
+"除いたもの": "ログなど運用の出力 5 件は数えていない",
+"説明": "段は対象から何段目か。届き方「値」は値がそのまま・加工されて流れる、「条件」は抽出・結合の条件として行の選び方に効く。"
+}
+
+--- 答え A（渡した入力は 2）
+結論: 作り直しが要るのは、値として届く RPT_DELINQ_DAILY_LIST・RPT_COLLECTION_NOTICE（営業店へ日次で送る表）で、条件として効く RPT_LARGE_EXPOSURE_M・RPT_RISK_LOAN_M・RPT_INDUSTRY_LOAN_M ほかも行の選び方に影響します。
+影響の広さ: 届く表・ファイルは 32 件（値が流れる 6 件、条件だけで関わる 26 件）です。
+送り先: 送信ファイルは 8 件で、うち当局向けは 4 件です。large_exposure（CDWHS05）・risk_loan（CDWHS03）・industry_loan（CDWHS06）・self_assess（CDWHS04）の各 <対象月>.csv で、送り先は当局報告システムです。
+確かでない所: 印の付いた届く先は 12 件で、DWH_CUSTOMER_CONTACT【推測】（値）、DWH_CREDIT_GROUP【推測】（条件）、DWH_CUSTOMER【推測】（条件）、RPT_COLLECTION_NOTICE【推測】（値）などです。
+指摘: 関係する指摘は合計 106 件（不具合の可能性 21 件、情報セキュリティ 1 件、不明 33 件、業務の意図 51 件）です。先に見るのは D2（群 SIN の照合でのトレーラ件数の数え方）、D5（属性の変化の判定で CUST_KBN を比べていない）、D6（店ごとの MERGE のエラーを捨てて次の店へ進む）です。
+次に確かめること: 当局報告システムの受け手へ連絡し、【推測】の付いたつながりを人が確かめ、D2・D5・D6 を読んでください。
+
+--- 答え B（渡した入力は 1）
+営業店に毎日渡している帳票のうち、作り直しが必要なのは以下の2件です。
+・delinq_daily_list_<処理日>.csv（延滞先一覧）
+・collection_notice_<処理日>.csv（督促リスト）
+これらは「値」として流れる先ではなく、条件として関わる先（26件）に含まれています。
+なお、DWH_CUSTOMER_CONTACTには【推測】の印があり、注意が必要です。
+指摘事項として、不具合の可能性があるD2, D5, D6, D7, D9, D10, D12, D13, D14, D16, D17, D18, D21, D22, D23, D24, D25, D28, D30, D34など多数の指摘があります。
+
+--- 答え C（渡した入力は 1）
+- STG_CIF_ADDRESS から届く先は 32 件（値が流れる 6 件、条件だけで関わる 26 件）、書き込むプログラムは 23 本、ジョブは 25 本、送信ファイルは 8 本です。
+- 営業店へ毎日渡しているもので値が届くのは、RPT_DELINQ_DAILY_LIST（延滞先日報）→ delinq_daily_list（日次、CDWHS01）と、RPT_COLLECTION_NOTICE（督促リスト）→ collection_notice（日次、CDWHS02）の 2 本で、ジョブは D10_010・D10_020 です。
+- 値の届く先に 延滞先一覧_<処理日>.csv もありますが、その送り先は検索結果からは分かりません。
+- 当局向けの月次ファイル（large_exposure・risk_loan・industry_loan など）は条件として関わるだけで、住所・電話番号の値は流れません。
+- 関係する指摘は D2・D5・D6・D7 ほか多数（ほか 86 件）で、中身は検索結果からは分かりません。PRC_DWH_CUSTOMER_CONTACT と PRC_DWH_CREDIT_GROUP のつながりには【推測】の印があり、人が確かめる必要があります。
+
+--- 答え D（渡した入力は 2）
+結論: RPT_DELINQ_DAILY_LIST、RPT_COLLECTION_NOTICEが値として届く先、RPT_LARGE_EXPOSURE_M、RPT_RISK_LOAN_M、RPT_INDUSTRY_LOAN_M、RPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_MGMT_MONTHLYが条件として効く先です。
+影響の広さ: 届く表・ファイルは32件（値が流れる6件、条件だけで関わる26件）です。
+送り先: 送信ファイルは8件で、うち当局向けは4件です。large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）、risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）、industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）、self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）
+確かでない所: 印の付いた届く先は12件あり、DWH_CUSTOMER_CONTACT【推測】（値）、DWH_CREDIT_GROUP【推測】（条件）、DWH_CUSTOMER【推測】（条件）、RPT_COLLECTION_NOTICE【推測】（値）です。
+指摘: 関係する指摘は合計106件（不具合の可能性（D）21、情報セキュリティ（SEC）1、不明（U）33、業務の意図（B）51）です。先に見るのはD2（不具合の可能性）: 群 SIN の照合では、トレーラ件数がファイルの行数−1、D5（不具合の可能性）: PKG_DWH_CUSTOMER.RUN は、属性の変化を 11 列で判定し、D6（不具合の可能性）: PKG_DWH_LOAN_CONTRACT.RUN は、店ごとの MERGE で起きたエラーを NULL で捨てるです。
+次に確かめること: 印の付いたつながりを人が確かめること、先に見る指摘を読むこと
+
+===== H06（出どころ）
+質問: 自己査定の検証で、RPT_SELF_ASSESS_M の UNSECURED_AMT（未保全額）の計算元を説明する必要があります。どの受信データから来ていますか
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"受信ファイル（入口）": [
+"ln_balance.dat（貸出残高ファイル）（融資システム ln_balance（日次）、CDWHR05）",
+"ln_collateral.dat（担保ファイル）（融資システム ln_collateral（日次）、CDWHR08）",
+"ln_guarantee.dat（保証ファイル）（融資システム ln_guarantee（日次）、CDWHR09）"
+],
+"値の流れの元（層ごと）": {
+"STG": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE"
+],
+"DWH": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE",
+"DWH_LOAN_BALANCE_DAILY",
+"DWH_LOAN_BALANCE_WK"
+],
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"MST": [
+"MST_COLLATERAL_TYPE"
+],
+"ファイル": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat"
+]
+},
+"条件として関わる表（結合・絞り込み・区分の判定。その上流も入口まで。層ごと）": {
+"STG": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE",
+"STG_SIN_RATING",
+"STG_LN_CONTRACT",
+"STG_CIF_CUSTOMER",
+"STG_CIF_ADDRESS",
+"STG_CIF_GROUP",
+"STG_SIN_RATING_EXT",
+"STG_LN_REPAY_SCHED",
+"STG_LN_REPAY_RESULT"
+],
+"DWH": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_OBLIGOR_RATING",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE",
+"DWH_LOAN_BALANCE_DAILY",
+"DWH_LOAN_CONTRACT",
+"DWH_CUSTOMER",
+"DWH_LOAN_BALANCE_WK",
+"DWH_DELINQUENCY_DAILY",
+"DWH_REPAY_SCHEDULE",
+"DWH_REPAY_RESULT"
+],
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"CTL": [
+"CTL_PROC_DATE",
+"CTL_PARAM",
+"CTL_FILE_RECV"
+],
+"MST": [
+"MST_PROVISION_RATE",
+"MST_COLLATERAL_TYPE",
+"MST_PRODUCT",
+"MST_OBLIGOR_CLASS",
+"MST_BRANCH",
+"MST_DELINQ_CLASS"
+],
+"ファイル": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat",
+"ln_contract.dat",
+"cif_customer.dat",
+"/cdwh/recv/sin_rating.csv",
+"sin_rating.csv",
+"ln_repay_sched.dat",
+"ln_repay_result.dat"
+]
+},
+"条件の側の入口（受信ファイル）": [
+"cif_customer.dat（顧客基本ファイル）（顧客管理 cif_customer（日次）、CDWHR01）",
+"ln_contract.dat（貸出契約ファイル）（融資システム ln_contract（日次）、CDWHR04）",
+"ln_repay_result.dat（返済実績ファイル）（融資システム ln_repay_result（日次）、CDWHR07）",
+"ln_repay_sched.dat（返済予定ファイル）（融資システム ln_repay_sched（日次）、CDWHR06）",
+"sin_rating.csv（自己査定結果）（審査システム sin_rating（月次）、CDWHR12）"
+]
+},
+"道具": "origin",
+"対象": "RPT_SELF_ASSESS_M.UNSECURED_AMT",
+"対象の種類": "列",
+"経路（入口から対象まで。値の流れ）": "ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DWH_GUARANTEE・DWH_LOAN_MONTH_END・MST_COLLATERAL_TYPEほか1 → DWH_COLLATERAL_ALLOC → MRT_PROVISION_BASE_M → RPT_SELF_ASSESS_M",
+"まとめ": {
+"受信ファイル": 3,
+"通る表・ファイル": 14,
+"値の流れ（列）": 24,
+"条件として関わる表・ファイル（上流も含む。一覧と同じ数）": 42,
+"うち直接の条件の表": 18,
+"制御ファイルで補ったつながり": 5,
+"印のある所": [
+"【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY"
+]
+},
+"受信ファイル（入口）": [
+{
+"ファイル": "ln_balance.dat（貸出残高ファイル）",
+"受信のID": "CDWHR05",
+"送り元": "融資システム ln_balance（日次）",
+"根拠": "supp/hulft_transfers.csv:6（hulft_rcv.prm:69）"
+},
+{
+"ファイル": "ln_collateral.dat（担保ファイル）",
+"受信のID": "CDWHR08",
+"送り元": "融資システム ln_collateral（日次）",
+"根拠": "supp/hulft_transfers.csv:9（hulft_rcv.prm:117）"
+},
+{
+"ファイル": "ln_guarantee.dat（保証ファイル）",
+"受信のID": "CDWHR09",
+"送り元": "融資システム ln_guarantee（日次）",
+"根拠": "supp/hulft_transfers.csv:10（hulft_rcv.prm:133）"
+}
+],
+"上流の表（これより上が無い表）": [
+"MST_COLLATERAL_TYPE（担保種類マスタ）"
+],
+"値の流れ": [
+"段1: MRT_PROVISION_BASE_M.UNSECURED_AMT → RPT_SELF_ASSESS_M.UNSECURED_AMT ［PRC_RPT_SELF_ASSESS］（plsql/prc_rpt_self_assess.sql:65） 加工: 対象月（pb.BASE_MONTH = v_month）の引当基礎集計の UNSECUR…",
+"段2: DWH_COLLATERAL_ALLOC.ALLOC_AMT → MRT_PROVISION_BASE_M.UNSECURED_AMT ［PKG_MRT_PROVISION_BASE］（plsql/pkg_mrt_provision_base.sql:60-67） 加工: 貸出ごとに PRINCIPAL_BAL + ACCRUED_INT − NVL(貸出ごと…",
+"段2: DWH_LOAN_MONTH_END.ACCRUED_INT → MRT_PROVISION_BASE_M.UNSECURED_AMT ［PKG_MRT_PROVISION_BASE］（plsql/pkg_mrt_provision_base.sql:60-67） 加工: 貸出ごとに PRINCIPAL_BAL + ACCRUED_INT − NVL(貸出ごと…",
+"段2: DWH_LOAN_MONTH_END.PRINCIPAL_BAL → MRT_PROVISION_BASE_M.UNSECURED_AMT ［PKG_MRT_PROVISION_BASE］（plsql/pkg_mrt_provision_base.sql:60-67） 加工: 貸出ごとに PRINCIPAL_BAL + ACCRUED_INT − NVL(貸出ごと…",
+"…中略 15 件…",
+"段5: ln_guarantee.dat.GUARANTEE_AMT → STG_LN_GUARANTEE.GUARANTEE_AMT ［load_loan.sh］【補い】（supp/ctl_columns.csv:108（ln_guarantee.ctl:25）） 加工: 受信ファイル ln_guarantee.dat の 7 項目め（CHAR(15)）を、制…",
+"段5: STG_LN_BALANCE.ACCRUED_INT → DWH_LOAN_BALANCE_WK.ACCRUED_INT ［PRC_DWH_LOAN_BALANCE］（plsql/prc_dwh_loan_balance.sql:57） 加工: NVL(TO_NUMBER(ACCRUED_INT), 0)（書式なし）。NULL は …",
+"段5: STG_LN_BALANCE.PRINCIPAL_BAL → DWH_LOAN_BALANCE_WK.PRINCIPAL_BAL ［PRC_DWH_LOAN_BALANCE］（plsql/prc_dwh_loan_balance.sql:56） 加工: NVL(TO_NUMBER(PRINCIPAL_BAL), 0)（書式なし）。NULL …",
+"段6: ln_balance.dat.ACCRUED_INT → STG_LN_BALANCE.ACCRUED_INT ［load_loan.sh］【補い】（supp/ctl_columns.csv:68（ln_balance.ctl:23）） 加工: 受信ファイル ln_balance.dat の 5 項目め（CHAR(15)）を、制御フ…",
+"段6: ln_balance.dat.PRINCIPAL_BAL → STG_LN_BALANCE.PRINCIPAL_BAL ［load_loan.sh］【補い】（supp/ctl_columns.csv:67（ln_balance.ctl:22）） 加工: 受信ファイル ln_balance.dat の 4 項目め（CHAR(15)）を、制御フ…"
+],
+"値が列から来ないもの（定数・システム値など）": [],
+"条件として関わる列": [
+"MRT_PROVISION_BASE_M: BASE_MONTH, OBLIGOR_CLASS",
+"CTL_PROC_DATE: PROC_MONTH, SYSTEM_ID, MONTH_END_FLG, PROC_DATE",
+"RPT_SELF_ASSESS_M: BASE_MONTH",
+"DWH_COLLATERAL_ALLOC: BASE_MONTH, LOAN_NO",
+"DWH_LOAN_MONTH_END: LOAN_NO, BASE_MONTH, CUST_NO, PRINCIPAL_BAL, ACCRUED_INT",
+"DWH_OBLIGOR_RATING: BASE_MONTH, CUST_NO, OBLIGOR_CLASS",
+"…ほか 12 件"
+],
+"関係する指摘": [
+"D2",
+"D10",
+"D17",
+"D26",
+"D28",
+"U2",
+"U13",
+"U30",
+"U31",
+"U35",
+"U37",
+"U38",
+"…ほか 11 件"
+],
+"説明": "段は対象から上流へ何段目か。値の流れ＝値の元、条件＝行の選び方に効く列。補い＝解析では不明だった受信ファイル→STG_ を制御ファイルの定義で機械で補ったもの。",
+"道具が数えた事実（指摘の内訳・送信ファイル）": {
+"経路（切らずに全部。値の流れ）": "ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DWH_GUARANTEE・DWH_LOAN_MONTH_END・MST_COLLATERAL_TYPEほか1 → DWH_COLLATERAL_ALLOC → MRT_PROVISION_BASE_M → RPT_SELF_ASSESS_M",
+"関係する指摘の内訳": {
+"合計": 23,
+"不具合の可能性（D）": 5,
+"不明（U）": 8,
+"業務の意図（B）": 10
+},
+"先に見る指摘（不具合の可能性・重さ 高 の先頭 3 件）": [
+"D2（不具合の可能性）: 群 SIN の照合では、トレーラ件数がファイルの行数−1（全部の基準年月、除外した行を含む）（続きは指摘の本文）",
+"D10（不具合の可能性）: PKG_PARTITION_UTIL.EXCHANGE_FOR は、当日のパーティションが無いエラー（ORA-02149）を「パーティションなし（交換省略）」と（続きは指摘の本文）",
+"D17（不具合の可能性）: 前回分や対象月のパーティションを DDL（TRUNCATE。暗黙に確定する。product-behavior.md の「Oracle の SQL と PL/SQ（続きは指摘の本文）"
+],
+"先に見る指摘のほかの件数": 20
+}
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 自己査定の検証で、RPT_SELF_ASSESS_M の UNSECURED_AMT（未保全額）の計算元を説明する必要があります。どの受信データから来ていますか
+
+使った道具: origin（対象 RPT_SELF_ASSESS_M.UNSECURED_AMT）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"受信ファイル（入口）": [
+"ln_balance.dat（貸出残高ファイル）（融資システム ln_balance（日次）、CDWHR05）",
+"ln_collateral.dat（担保ファイル）（融資システム ln_collateral（日次）、CDWHR08）",
+"ln_guarantee.dat（保証ファイル）（融資システム ln_guarantee（日次）、CDWHR09）"
+],
+"値の流れの元（層ごと）": {
+"STG": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE"
+],
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE",
+"DWH_LOAN_BALANCE_DAILY"
+]
+},
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"MST": [
+"MST_COLLATERAL_TYPE"
+],
+"ファイル": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat"
+]
+},
+"条件として関わる表（結合・絞り込み・区分の判定。その上流も入口まで。層ごと）": {
+"STG": {
+"件数": 11,
+"先頭": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE",
+"STG_SIN_RATING",
+"STG_LN_CONTRACT"
+]
+},
+"DWH": {
+"件数": 12,
+"先頭": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_OBLIGOR_RATING",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE"
+]
+},
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"CTL": [
+"CTL_PROC_DATE",
+"CTL_PARAM",
+"CTL_FILE_RECV"
+],
+"MST": {
+"件数": 6,
+"先頭": [
+"MST_PROVISION_RATE",
+"MST_COLLATERAL_TYPE",
+"MST_PRODUCT",
+"MST_OBLIGOR_CLASS",
+"MST_BRANCH"
+]
+},
+"ファイル": {
+"件数": 9,
+"先頭": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat",
+"ln_contract.dat",
+"cif_customer.dat"
+]
+}
+},
+"条件の側の入口（受信ファイル）": [
+"cif_customer.dat（顧客基本ファイル）（顧客管理 cif_customer（日次）、CDWHR01）",
+"ln_contract.dat（貸出契約ファイル）（融資システム ln_contract（日次）、CDWHR04）",
+"…ほか 3 件（省略）"
+]
+},
+"道具": "origin",
+"対象": "RPT_SELF_ASSESS_M.UNSECURED_AMT",
+"対象の種類": "列",
+"経路（入口から対象まで。値の流れ）": "ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DW…",
+"まとめ": {
+"受信ファイル": 3,
+"通る表・ファイル": 14,
+"値の流れ（列）": 24,
+"条件として関わる表・ファイル（上流も含む。一覧と同じ数）": 42,
+"うち直接の条件の表": 18,
+"制御ファイルで補ったつながり": 5,
+"印のある所": [
+"【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY"
+]
+},
+"受信ファイル（入口）": [
+{
+"ファイル": "ln_balance.dat（貸出残高ファイル）",
+"受信のID": "CDWHR05",
+"送り元": "融資システム ln_balance（日次）",
+"根拠": "supp/hulft_transfers.csv:6（hulft_rcv.prm:69）"
+},
+"…ほか 2 件（省略）"
+],
+"上流の表（これより上が無い表）": [
+"MST_COLLATERAL_TYPE（担保種類マスタ）"
+],
+"値の流れ": [
+"…ほか 10 件（省略）"
+],
+"条件として関わる列": [
+"MRT_PROVISION_BASE_M: BASE_MONTH, OBLIGOR_CLASS",
+"CTL_PROC_DATE: PROC_MONTH, SYSTEM_ID, MONTH_END_FLG, PROC_DATE",
+"…ほか 16 件（省略）"
+],
+"関係する指摘": [
+"D2",
+"D10",
+"D17",
+"D26",
+"D28",
+"U2",
+"U13",
+"U30",
+"U31",
+"U35",
+"U37",
+"U38",
+"…ほか 11 件"
+],
+"説明": "段は対象から上流へ何段目か。値の流れ＝値の元、条件＝行の選び方に効く列。補い＝解析では不明だった受信ファイル→STG_ を制御ファイルの定義で機械で補ったもの。"
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 自己査定の検証で、RPT_SELF_ASSESS_M の UNSECURED_AMT（未保全額）の計算元を説明する必要があります。どの受信データから来ていますか
+
+使った道具: origin（対象 RPT_SELF_ASSESS_M.UNSECURED_AMT）
+
+検索結果:
+{
+"スキルが足した事実（道具が数えたもの。数字と名前はここを正とする）": {
+"経路（切らずに全部。値の流れ）": "ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DWH_GUARANTEE・DWH_LOAN_MONTH_END・MST_COLLATERAL_TYPEほか1 → DWH_COLLATERAL_ALLOC → MRT_PROVISION_BASE_M → RPT_SELF_ASSESS_M",
+"関係する指摘の内訳": {
+"合計": 23,
+"不具合の可能性（D）": 5,
+"不明（U）": 8,
+"業務の意図（B）": 10
+},
+"先に見る指摘（不具合の可能性・重さ 高 の先頭 3 件）": [
+"D2（不具合の可能性）: 群 SIN の照合では、トレーラ件数がファイルの行数−1（全部の基準年月、除外した行を含む）（続きは指摘の本文）",
+"D10（不具合の可能性）: PKG_PARTITION_UTIL.EXCHANGE_FOR は、当日のパーティションが無いエラー（ORA-02149）を「パーティションなし（交換省略）」と（続きは指摘の本文）",
+"D17（不具合の可能性）: 前回分や対象月のパーティションを DDL（TRUNCATE。暗黙に確定する。product-behavior.md の「Oracle の SQL と PL/SQ（続きは指摘の本文）"
+],
+"先に見る指摘のほかの件数": 20
+},
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"受信ファイル（入口）": [
+"ln_collateral.dat（担保ファイル）（融資システム ln_collateral（日次）、CDWHR08）",
+"ln_guarantee.dat（保証ファイル）（融資システム ln_guarantee（日次）、CDWHR09）",
+"…ほか 1 件（省略）"
+],
+"値の流れの元（層ごと）": {
+"STG": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE"
+],
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE",
+"DWH_LOAN_BALANCE_DAILY"
+]
+},
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"MST": [
+"MST_COLLATERAL_TYPE"
+],
+"ファイル": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat"
+]
+},
+"条件として関わる表（結合・絞り込み・区分の判定。その上流も入口まで。層ごと）": {
+"STG": {
+"件数": 11,
+"先頭": [
+"STG_LN_COLLATERAL",
+"STG_LN_GUARANTEE",
+"STG_LN_BALANCE",
+"STG_SIN_RATING",
+"STG_LN_CONTRACT"
+]
+},
+"DWH": {
+"件数": 12,
+"先頭": [
+"DWH_COLLATERAL_ALLOC",
+"DWH_LOAN_MONTH_END",
+"DWH_OBLIGOR_RATING",
+"DWH_COLLATERAL",
+"DWH_GUARANTEE"
+]
+},
+"MRT": [
+"MRT_PROVISION_BASE_M"
+],
+"CTL": [
+"CTL_PROC_DATE",
+"CTL_PARAM",
+"CTL_FILE_RECV"
+],
+"MST": {
+"件数": 6,
+"先頭": [
+"MST_PROVISION_RATE",
+"MST_COLLATERAL_TYPE",
+"MST_PRODUCT",
+"MST_OBLIGOR_CLASS",
+"MST_BRANCH"
+]
+},
+"ファイル": {
+"件数": 9,
+"先頭": [
+"ln_collateral.dat",
+"ln_guarantee.dat",
+"ln_balance.dat",
+"ln_contract.dat",
+"cif_customer.dat"
+]
+}
+},
+"条件の側の入口（受信ファイル）": [
+"cif_customer.dat（顧客基本ファイル）（顧客管理 cif_customer（日次）、CDWHR01）",
+"ln_contract.dat（貸出契約ファイル）（融資システム ln_contract（日次）、CDWHR04）",
+"…ほか 3 件（省略）"
+]
+},
+"道具": "origin",
+"対象": "RPT_SELF_ASSESS_M.UNSECURED_AMT",
+"対象の種類": "列",
+"経路（入口から対象まで。値の流れ）": "ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DW…",
+"まとめ": {
+"受信ファイル": 3,
+"通る表・ファイル": 14,
+"値の流れ（列）": 24,
+"条件として関わる表・ファイル（上流も含む。一覧と同じ数）": 42,
+"うち直接の条件の表": 18,
+"制御ファイルで補ったつながり": 5,
+"印のある所": [
+"【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY"
+]
+},
+"受信ファイル（入口）": [
+"…ほか 3 件（省略）"
+],
+"上流の表（これより上が無い表）": [
+"MST_COLLATERAL_TYPE（担保種類マスタ）"
+],
+"値の流れ": [
+"…ほか 10 件（省略）"
+],
+"条件として関わる列": [
+"MRT_PROVISION_BASE_M: BASE_MONTH, OBLIGOR_CLASS",
+"CTL_PROC_DATE: PROC_MONTH, SYSTEM_ID, MONTH_END_FLG, PROC_DATE",
+"…ほか 16 件（省略）"
+],
+"説明": "段は対象から上流へ何段目か。値の流れ＝値の元、条件＝行の選び方に効く列。補い＝解析では不明だった受信ファイル→STG_ を制御ファイルの定義で機械で補ったもの。"
+}
+
+--- 答え A（渡した入力は 1）
+- UNSECURED_AMT の値の元となる受信データは 3 本で、融資システムから日次で受信する ln_balance.dat（貸出残高、CDWHR05）・ln_collateral.dat（担保、CDWHR08）・ln_guarantee.dat（保証、CDWHR09）です。
+- 値は STG_LN_BALANCE・STG_LN_COLLATERAL・STG_LN_GUARANTEE から DWH_COLLATERAL・DWH_GUARANTEE・DWH_COLLATERAL_ALLOC・DWH_LOAN_MONTH_END などを経て、MRT_PROVISION_BASE_M を通って届きます（通る表・ファイル 14 件、値の流れの列 24 件）。マスタでは MST_COLLATERAL_TYPE が値の元に入っています。
+- 条件として関わる表・ファイルは 42 件（うち直接 18 件）で、MRT_PROVISION_BASE_M の OBLIGOR_CLASS などが効きます。
+- DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY に【推測】の印があり、制御ファイルで補ったつながりが 5 件あります。説明の前に人が確かめる所です。
+- 関係する指摘は D2・D10・D17・D26・D28 など（ほか 11 件）です。具体的な計算式は検索結果からは分かりません。
+
+--- 答え B（渡した入力は 2）
+結論: 値のもとはln_balance.dat（融資システム ln_balance（日次）、CDWHR05）です。
+経路: ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DWH_GUARANTEE・DWH_LOAN_MONTH_END・MST_COLLATERAL_TYPEほか1 → DWH_COLLATERAL_ALLOC → MRT_PROVISION_BASE_M → RPT_SELF_ASSESS_M
+条件として関わる表: 42件あります。STG_LN_COLLATERAL、STG_LN_GUARANTEE、STG_LN_BALANCEなどが、行の選び方や区分の判定に使われます。
+確かでない所: 【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY、制御ファイルで補ったつながりが5件あります。
+指摘: 関係する指摘は合計23件（不具合の可能性 5、不明 8、業務の意図 10）です。先に見るのはD2（群 SINの照合でトレーラ件数がファイル行数−1）、D10（パーティションが無いエラーをパーティションなしと判定）、D17（前回分や対象月のパーティションをDDLで確定）です。
+次に確かめること: 印のあるつながりを人が確かめること、条件として関わる表の一覧（下に表示）を見ること
+
+--- 答え C（渡した入力は 2）
+結論: 値のもとは ln_balance.dat（融資システム ln_balance（日次）、CDWHR05）、ln_collateral.dat（融資システム ln_collateral（日次）、CDWHR08）、ln_guarantee.dat（融資システム ln_guarantee（日次）、CDWHR09）です。
+経路: ln_balance.dat（融資システム ln_balance（日次） から受信、CDWHR05） → ln_collateral.dat・ln_guarantee.dat・STG_LN_BALANCE → STG_LN_COLLATERAL・STG_LN_GUARANTEE・DWH_LOAN_BALANCE_WK → DWH_COLLATERAL・DWH_GUARANTEE・DWH_LOAN_MONTH_END・MST_COLLATERAL_TYPEほか1 → DWH_COLLATERAL_ALLOC → MRT_PROVISION_BASE_M → RPT_SELF_ASSESS_M
+条件として関わる表: 42 件あります。MRT_PROVISION_BASE_M・DWH_OBLIGOR_RATING・MST_PROVISION_RATE・CTL_PROC_DATE などが、行の選び方や区分の判定に使われます。
+確かでない所: 【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY です。制御ファイルで補ったつながりが 5 件あります。
+指摘: 関係する指摘は合計 23 件（不具合の可能性 5 件、不明 8 件、業務の意図 10 件）です。先に見るのは D2（群 SIN の照合でのトレーラ件数の数え方）、D10（当日のパーティションが無いエラーを交換省略として扱う）、D17（パーティションを TRUNCATE で消してから登録する）です。
+次に確かめること: 【推測】の付いた DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILY を人が確かめ、条件として関わる表の一覧（下に表示）を見てください。
+
+--- 答え D（渡した入力は 1）
+RPT_SELF_ASSESS_M.UNSECURED_AMTの計算元は、以下の3つの受信ファイルから来ています。
+・ln_balance.dat（貸出残高ファイル）
+・ln_collateral.dat（担保ファイル）
+・ln_guarantee.dat（保証ファイル）
+これらはSTG層やDWH層の各表を経て、MRT層のMRT_PROVISION_BASE_M等と関連しています。
+【推測】DWH_LOAN_BALANCE_WK→DWH_LOAN_BALANCE_DAILYのつながりがあります。
+注意すべき指摘として、D2、D10、D17、D26、D28、U2、U13、U30、U31、U35、U37、U38などがあります。
+
+===== H10（障害対応）
+質問: D06_030 が途中で落ちました。このまま流し直して大丈夫か判断したいので、書き込み途中かもしれない表と、後ろで動くジョブを知りたいです
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"このジョブが書く表・ファイル（共通部品を通した書きも含む）": {
+"DWH": [
+"DWH_REPAY_RESULT"
+]
+},
+"止まったとき作られなくなる表（後続の分。層ごと）": {
+"DWH": [
+"DWH_REPAY_SCHEDULE",
+"DWH_DELINQUENCY_DAILY",
+"DWH_DELINQ_HISTORY",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC",
+"DWH_CUST_KEY_MAP"
+],
+"MRT": [
+"MRT_DELINQ_SUMMARY_M",
+"MRT_LOAN_PORTFOLIO_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_BRANCH_KPI_M",
+"MRT_DELINQ_SUMMARY_D",
+"MRT_CUSTOMER_EXPOSURE",
+"MRT_COLLECTION_LIST",
+"MRT_CUSTOMER_MSK"
+],
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+]
+},
+"止まったとき送られなくなるファイルと送り先": [
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"mgmt_monthly_<対象月>.csv → 経営管理システム mgmt_monthly（月次）（CDWHS08）",
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）"
+]
+},
+"道具": "job_trouble",
+"対象": "/CDWH_DAILY/JN_D06_DWH_LOAN/D06_030（返済実績）",
+"対象の種類": "ジョブ",
+"スケジュール": [
+"/CDWH_DAILY: 実行登録した日を実行日にする、19:30 に開始、1 日ごと（mech/jp1/schedule.csv:2（01_cdwh_daily.ajs:29））"
+],
+"ジョブと呼ぶもの": [
+"D06_030（返済実績）: run_plsql.sh PRC_DWH_REPAY_RESULT → PRC_DWH_REPAY_RESULT（返済実績蓄積）（mech/jp1/shell/jobs.csv:17（01_cdwh_daily.ajs:329））"
+],
+"このジョブが書く表・ファイル（論理名つき）": [
+"DWH_REPAY_RESULT（返済実績）"
+],
+"先行（これが終わってから動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_010（貸出契約）: 順序（seq）［mech/jp1/order.csv:35（01_cdwh_daily.ajs:299）］"
+],
+"後続（これの後に動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_040（返済予定・未収）: 順序（seq）［mech/jp1/order.csv:36（01_cdwh_daily.ajs:300）］"
+],
+"止まったとき作られなくなる表（論理名つき）": [
+"DWH_REPAY_SCHEDULE（返済予定）",
+"DWH_DELINQUENCY_DAILY（延滞状況日次）",
+"DWH_DELINQ_HISTORY（延滞履歴）",
+"DWH_LOAN_MONTH_END（貸出月末残高）",
+"DWH_COLLATERAL_ALLOC（保全配分（月次））",
+"MRT_DELINQ_SUMMARY_M（延滞集計月次）",
+"MRT_LOAN_PORTFOLIO_M（貸出ポートフォリオ月次）",
+"MRT_INDUSTRY_EXPOSURE_M（業種別与信月次）",
+"MRT_LARGE_EXPOSURE_M（大口与信月次）",
+"MRT_BRANCH_KPI_M（店別KPI月次）",
+"MRT_DELINQ_SUMMARY_D（延滞集計日次）",
+"MRT_CUSTOMER_EXPOSURE（顧客別与信残高）",
+"…ほか 5 件"
+],
+"止まったとき動かなくなるジョブネット": [
+"/CDWH_DAILY/JN_D08_DELINQ（順序（seq））",
+"/CDWH_MONTH_END（シェルからの起動（ajsentry）（month_check.sh））",
+"/CDWH_MONTH_END/JN_M01_MONTH_START（上のジョブネットが動かない）",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY（上のジョブネットが動かない）",
+"/CDWH_DAILY/JN_D09_MRT_DAILY（順序（seq））",
+"/CDWH_DAILY/JN_D10_RPT_DAILY（順序（seq））",
+"/CDWH_DAILY/JN_D11_END（順序（seq））"
+],
+"止まったとき動かなくなるジョブの数": 24,
+"異常通知": [
+"/CDWH_DAILY/R_JN_D06_DWH_LOAN"
+],
+"流し直すときの注意（設計書）": [
+"PRC_DWH_REPAY_RESULT F3: 止まったとき＝確定は 1 回なので、何も残らないか全部か／流し直すと＝当日分がもう一度追加され、2 重になる（`30-detail-design.md` の 5. の #4）（ai/CDWH/packages/PKG_DWH_LOAN_CONTRACT/20-basic-design.md:192）"
+],
+"関係する指摘": [
+"D8（不具合の可能性）: `PRC_DWH_REPAY_RESULT` を同じ処理日で流し直すと、当日分の返済実績が 2 重に登録される（消す処理も主キーも無い）。続く `PRC_DWH_REPAY_SCHEDULE` は全行を合計するので入金…"
+],
+"道具が数えた事実（指摘の内訳・送信ファイル）": {
+"聞かれた後続（止まったとき動かなくなるジョブネット）": {
+"ジョブネットの数": 7,
+"先頭 4 個": [
+"/CDWH_DAILY/JN_D08_DELINQ",
+"/CDWH_MONTH_END",
+"/CDWH_MONTH_END/JN_M01_MONTH_START",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 8,
+"うち当局向け": 4,
+"当局向けのファイルと送り先（全部）": [
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）"
+]
+}
+}
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: D06_030 が途中で落ちました。このまま流し直して大丈夫か判断したいので、書き込み途中かもしれない表と、後ろで動くジョブを知りたいです
+
+使った道具: job_trouble（対象 /CDWH_DAILY/JN_D06_DWH_LOAN/D06_030）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"このジョブが書く表・ファイル（共通部品を通した書きも含む）": {
+"DWH": [
+"DWH_REPAY_RESULT"
+]
+},
+"止まったとき作られなくなる表（後続の分。層ごと）": {
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_REPAY_SCHEDULE",
+"DWH_DELINQUENCY_DAILY",
+"DWH_DELINQ_HISTORY",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC"
+]
+},
+"MRT": {
+"件数": 9,
+"先頭": [
+"MRT_DELINQ_SUMMARY_M",
+"MRT_LOAN_PORTFOLIO_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_BRANCH_KPI_M"
+]
+},
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+]
+},
+"止まったとき送られなくなるファイルと送り先": {
+"件数": 8,
+"先頭": [
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"…ほか 2 件（省略）"
+]
+}
+},
+"道具": "job_trouble",
+"対象": "/CDWH_DAILY/JN_D06_DWH_LOAN/D06_030（返済実績）",
+"対象の種類": "ジョブ",
+"スケジュール": [
+"/CDWH_DAILY: 実行登録した日を実行日にする、19:30 に開始、1 日ごと（mech/jp1/schedule.csv:2（01_cdwh_daily.ajs:29））"
+],
+"ジョブと呼ぶもの": [
+"D06_030（返済実績）: run_plsql.sh PRC_DWH_REPAY_RESULT → PRC_DWH_REPAY_RESULT（返済実績蓄積）（mech/jp1/shell/jobs.csv:17（01_cdwh_daily.ajs:329））"
+],
+"このジョブが書く表・ファイル（論理名つき）": [
+"DWH_REPAY_RESULT（返済実績）"
+],
+"先行（これが終わってから動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_010（貸出契約）: 順序（seq）［mech/jp1/order.csv:35（01_cdwh_daily.ajs:299）］"
+],
+"後続（これの後に動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_040（返済予定・未収）: 順序（seq）［mech/jp1/order.csv:36（01_cdwh_daily.ajs:300）］"
+],
+"止まったとき作られなくなる表（論理名つき）": [
+"DWH_REPAY_SCHEDULE（返済予定）",
+"DWH_DELINQUENCY_DAILY（延滞状況日次）",
+"DWH_DELINQ_HISTORY（延滞履歴）",
+"DWH_LOAN_MONTH_END（貸出月末残高）",
+"DWH_COLLATERAL_ALLOC（保全配分（月次））",
+"MRT_DELINQ_SUMMARY_M（延滞集計月次）",
+"MRT_LOAN_PORTFOLIO_M（貸出ポートフォリオ月次）",
+"MRT_INDUSTRY_EXPOSURE_M（業種別与信月次）",
+"…ほか 9 件（省略）"
+],
+"止まったとき動かなくなるジョブネット": [
+"/CDWH_DAILY/JN_D08_DELINQ（順序（seq））",
+"/CDWH_MONTH_END（シェルからの起動（ajsentry）（month_check.sh））",
+"/CDWH_MONTH_END/JN_M01_MONTH_START（上のジョブネットが動かない）",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY（上のジョブネットが動かない）",
+"/CDWH_DAILY/JN_D09_MRT_DAILY（順序（seq））",
+"/CDWH_DAILY/JN_D10_RPT_DAILY（順序（seq））",
+"/CDWH_DAILY/JN_D11_END（順序（seq））"
+],
+"止まったとき動かなくなるジョブの数": 24,
+"異常通知": [
+"/CDWH_DAILY/R_JN_D06_DWH_LOAN"
+],
+"流し直すときの注意（設計書）": [
+"PRC_DWH_REPAY_RESULT F3: 止まったとき＝確定は 1 回なので、何も残らないか全部か／流し直すと＝当日分がもう一度追加され、2 重になる（`30-detail-design.md` の 5. の #4）（ai/CDWH/packages/PKG_DWH_LOAN_CONTRACT/20-basic-design.md:192）"
+],
+"関係する指摘": [
+"D8（不具合の可能性）: `PRC_DWH_REPAY_RESULT` を同じ処理日で流し直すと、当日分の返済実績が 2 重に登録される（消す処理も主キーも無い）。続く `PRC_DWH_REPAY_SCHEDULE` は全行を合計するので入金…"
+]
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: D06_030 が途中で落ちました。このまま流し直して大丈夫か判断したいので、書き込み途中かもしれない表と、後ろで動くジョブを知りたいです
+
+使った道具: job_trouble（対象 /CDWH_DAILY/JN_D06_DWH_LOAN/D06_030）
+
+検索結果:
+{
+"スキルが足した事実（道具が数えたもの。数字と名前はここを正とする）": {
+"聞かれた後続（止まったとき動かなくなるジョブネット）": {
+"ジョブネットの数": 7,
+"先頭 4 個": [
+"/CDWH_DAILY/JN_D08_DELINQ",
+"/CDWH_MONTH_END",
+"/CDWH_MONTH_END/JN_M01_MONTH_START",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 8,
+"うち当局向け": 4,
+"当局向けのファイルと送り先（全部）": [
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）",
+"risk_loan_<対象月>.csv → 当局報告システム risk_loan（月次）（CDWHS03）",
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）"
+]
+}
+},
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"このジョブが書く表・ファイル（共通部品を通した書きも含む）": {
+"DWH": [
+"DWH_REPAY_RESULT"
+]
+},
+"止まったとき作られなくなる表（後続の分。層ごと）": {
+"DWH": {
+"件数": 6,
+"先頭": [
+"DWH_REPAY_SCHEDULE",
+"DWH_DELINQUENCY_DAILY",
+"DWH_DELINQ_HISTORY",
+"DWH_LOAN_MONTH_END",
+"DWH_COLLATERAL_ALLOC"
+]
+},
+"MRT": {
+"件数": 9,
+"先頭": [
+"MRT_DELINQ_SUMMARY_M",
+"MRT_LOAN_PORTFOLIO_M",
+"MRT_INDUSTRY_EXPOSURE_M",
+"MRT_LARGE_EXPOSURE_M",
+"MRT_BRANCH_KPI_M"
+]
+},
+"RPT": [
+"RPT_DELINQ_DAILY_LIST",
+"RPT_COLLECTION_NOTICE"
+]
+},
+"止まったとき送られなくなるファイルと送り先": {
+"件数": 8,
+"先頭": [
+"collection_notice_<処理日>.csv → 営業店システム collection_notice（日次）（CDWHS02）",
+"delinq_daily_list_<処理日>.csv → 営業店システム delinq_daily_list（日次）（CDWHS01）",
+"industry_loan_<対象月>.csv → 当局報告システム industry_loan（月次）（CDWHS06）",
+"…ほか 2 件（省略）"
+]
+}
+},
+"道具": "job_trouble",
+"対象": "/CDWH_DAILY/JN_D06_DWH_LOAN/D06_030（返済実績）",
+"対象の種類": "ジョブ",
+"スケジュール": [
+"/CDWH_DAILY: 実行登録した日を実行日にする、19:30 に開始、1 日ごと（mech/jp1/schedule.csv:2（01_cdwh_daily.ajs:29））"
+],
+"ジョブと呼ぶもの": [
+"D06_030（返済実績）: run_plsql.sh PRC_DWH_REPAY_RESULT → PRC_DWH_REPAY_RESULT（返済実績蓄積）（mech/jp1/shell/jobs.csv:17（01_cdwh_daily.ajs:329））"
+],
+"このジョブが書く表・ファイル（論理名つき）": [
+"DWH_REPAY_RESULT（返済実績）"
+],
+"先行（これが終わってから動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_010（貸出契約）: 順序（seq）［mech/jp1/order.csv:35（01_cdwh_daily.ajs:299）］"
+],
+"後続（これの後に動く）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_040（返済予定・未収）: 順序（seq）［mech/jp1/order.csv:36（01_cdwh_daily.ajs:300）］"
+],
+"止まったとき作られなくなる表（論理名つき）": [
+"DWH_REPAY_SCHEDULE（返済予定）",
+"DWH_DELINQUENCY_DAILY（延滞状況日次）",
+"DWH_DELINQ_HISTORY（延滞履歴）",
+"DWH_LOAN_MONTH_END（貸出月末残高）",
+"DWH_COLLATERAL_ALLOC（保全配分（月次））",
+"MRT_DELINQ_SUMMARY_M（延滞集計月次）",
+"MRT_LOAN_PORTFOLIO_M（貸出ポートフォリオ月次）",
+"MRT_INDUSTRY_EXPOSURE_M（業種別与信月次）",
+"…ほか 9 件（省略）"
+],
+"止まったとき動かなくなるジョブネット": [
+"/CDWH_DAILY/JN_D08_DELINQ（順序（seq））",
+"/CDWH_MONTH_END（シェルからの起動（ajsentry）（month_check.sh））",
+"/CDWH_MONTH_END/JN_M01_MONTH_START（上のジョブネットが動かない）",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY（上のジョブネットが動かない）",
+"…ほか 3 件（省略）"
+],
+"止まったとき動かなくなるジョブの数": 24,
+"異常通知": [
+"/CDWH_DAILY/R_JN_D06_DWH_LOAN"
+],
+"流し直すときの注意（設計書）": [
+"PRC_DWH_REPAY_RESULT F3: 止まったとき＝確定は 1 回なので、何も残らないか全部か／流し直すと＝当日分がもう一度追加され、2 重になる（`30-detail-design.md` の 5. の #4）（ai/CDWH/packages/PKG_DWH_LOAN_CONTRACT/20-basic-design.md:192）"
+],
+"関係する指摘": [
+"D8（不具合の可能性）: `PRC_DWH_REPAY_RESULT` を同じ処理日で流し直すと、当日分の返済実績が 2 重に登録される（消す処理も主キーも無い）。続く `PRC_DWH_REPAY_SCHEDULE` は全行を合計するので入金…"
+]
+}
+
+--- 答え A（渡した入力は 1）
+D06_030が止まった場合、書き込み中の可能性がある表はDWH_REPAY_RESULTです。
+後続のジョブネットは、JN_D08_DELINQ、JN_M01_MONTH_START、JN_M03_MRT_MONTHLY、JN_D09_MRT_DAILY、JN_D10_RPT_DAILY、JN_D11_ENDの計24件が動かなくなります。
+流し直す際は、当日分が2重に登録されるため注意が必要です。
+指摘事項として、D8（不具合の可能性）があり、流し直すと返済実績が2重に登録されることが挙げられています。
+
+--- 答え B（渡した入力は 2）
+結論: 書き込み途中かもしれない表は DWH_REPAY_RESULT（返済実績）で、すぐ後ろで動くジョブは D06_040（返済予定・未収）です。
+止まると作られなくなるもの: 後続の表は DWH_REPAY_SCHEDULE・DWH_DELINQUENCY_DAILY・DWH_DELINQ_HISTORY・DWH_LOAN_MONTH_END など、送られなくなるファイルは 8 件（うち当局向け 4 件）です。動かなくなるジョブは 24 本で、ジョブネットは /CDWH_DAILY/JN_D08_DELINQ・/CDWH_MONTH_END・/CDWH_MONTH_END/JN_M01_MONTH_START・/CDWH_MONTH_END/JN_M03_MRT_MONTHLY です。
+流し直しの注意: 止まったときは、確定は 1 回なので、何も残らないか全部かです。流し直すと、当日分がもう一度追加され、2 重になります。
+指摘: D8（不具合の可能性）は、同じ処理日で流し直すと当日分の返済実績が 2 重に登録されるというものです。
+次にやること: ① DWH_REPAY_RESULT に当日分が残っているか（何も無いか全部か）を確かめる ② 流し直しの注意（PRC_DWH_REPAY_RESULT F3）と D8 を読んでから流し直す ③ D06_040 と /CDWH_DAILY/JN_D08_DELINQ が動いたかを確かめる。
+
+--- 答え C（渡した入力は 2）
+結論: このジョブが書く表はDWH_REPAY_RESULT（返済実績）です。
+止まると作られなくなるもの: 後続の表はDWH_REPAY_SCHEDULE、DWH_DELINQUENCY_DAILYなど、送られなくなるファイルは8件（うち当局向け4件）です。動かなくなるジョブは24本で、ジョブネットは/CDWH_DAILY/JN_D08_DELINQ、/CDWH_MONTH_END、/CDWH_MONTH_END/JN_M01_MONTH_START、/CDWH_MONTH_END/JN_M03_MRT_MONTHLYです。
+流し直しの注意: 止まったとき＝確定は 1 回なので、何も残らないか全部か。流し直すと＝当日分がもう一度追加され、2 重になる。
+指摘: D8（不具合の可能性）: 同じ処理日で流し直すと、当日分の返済実績が 2 重に登録される。
+次にやること: ①DWH_REPAY_RESULTの状態を確かめる ②流し直すと当日分が2重になるため注意を読んでから流し直す ③/CDWH_DAILY/JN_D08_DELINQが動いたかを確かめる。
+
+--- 答え D（渡した入力は 1）
+- D06_030（返済実績）は PRC_DWH_REPAY_RESULT を動かし、DWH_REPAY_RESULT を書きます。先行は D06_010、直後の後続は D06_040（返済予定・未収）です。
+- 設計書では、確定は 1 回なので止まったときは何も残らないか全部残るかのどちらかで、流し直すと当日分がもう一度追加されて 2 重になるとされています。
+- 指摘 D8 も、同じ処理日で流し直すと返済実績が 2 重に登録される（消す処理も主キーも無い）と述べており、続く PRC_DWH_REPAY_SCHEDULE の合計に響きます。流し直す前に当日分が入っているかを確かめる必要があります。
+- 止まったとき作られなくなる表は DWH 6 件・MRT 9 件・RPT 2 件で、動かなくなるジョブは 24 本です。JN_D08_DELINQ・JN_D09_MRT_DAILY・JN_D10_RPT_DAILY・JN_D11_END と月末の /CDWH_MONTH_END が止まります。
+- 送られなくなるファイルは 8 本で、営業店システムへの collection_notice（CDWHS02）・delinq_daily_list（CDWHS01）を含みます。
+
+===== H14（不備の照会）
+質問: 融資システムが同じ日の返済実績ファイルを再送してきたとき、入金が重なって取り込まれるおそれはありませんか
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"当たった指摘（番号・種類・重さ: 対象の名前）": [
+"OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat）、CDWHR07、ln_repay_result.dat、hulft_rcv.prm、ln_repay_result.ctl、load_loan.sh、pkg_file_recv_check.sql",
+"D14（不具合の可能性）: DWH_DELINQUENCY_DAILY、MRT_DELINQ_SUMMARY_D、MRT_DELINQ_SUMMARY_M、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、collection_notice_<処理日>.csv、delinq_daily_list_<処理日>.csv、延滞先一覧_<処理日>.csv、MRT_BRANCH_KPI_M、MRT_CUSTOMER_MSK、MRT_OBLIGOR_MIGRATION_M、RPT_MGMT_MONTHLY、RPT_PROVISION_M、RPT_RISK_LOAN_M、RPT_SELF_ASSESS_M、mgmt_monthly_<対象月>.csv、provision_<対象月>.csv、risk_loan_<対象月>.csv、self_assess_<対象月>.csv、pkg_delinq_calc.sql、prc_delinq_history.sql、00_param.sql、04_dwh.sql",
+"D15（不具合の可能性）: prc_delinq_history.sql、04_dwh.sql",
+"U9（不明）: DWH_CUSTOMER、DWH_CUSTOMER_CONTACT、DWH_DEPOSIT_TXN、MRT_CUSTOMER_MSK、RPT_LARGE_EXPOSURE_M、large_exposure_<対象月>.csv、PKG_DWH_CUSTOMER、03_stg.sql、04_dwh.sql、pkg_dwh_customer.sql、prc_dwh_customer_contact.sql、prc_dwh_credit_group.sql、DWH_DEPOSIT、prc_dwh_deposit_txn.sql",
+"U13（不明）: MRT_CUSTOMER_MSK、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、RPT_INDUSTRY_LOAN_M、RPT_LARGE_EXPOSURE_M、RPT_MGMT_MONTHLY、RPT_PROVISION_M、RPT_RISK_LOAN_M、RPT_SELF_ASSESS_M、collection_notice_<処理日>.csv、delinq_daily_list_<処理日>.csv、industry_loan_<対象月>.csv、large_exposure_<対象月>.csv、provision_<対象月>.csv、risk_loan_<対象月>.csv、self_assess_<対象月>.csv、延滞先一覧_<処理日>.csv、MRT_INDUSTRY_EXPOSURE_M、mgmt_monthly_<対象月>.csv、MRT_DAILY、prc_mrt_analytics_mask.sql、04_dwh.sql、05_mrt.sql、RPT_DAILY、prc_rpt_delinq_daily_list.sql、prc_rpt_collection_notice.sql、06_rpt.sql、prc_loan_month_end.sql",
+"U53（不明）: DWH_LOAN_CONTRACT、pkg_dwh_loan_contract.sql",
+"B44（業務の意図）: MRT_CUSTOMER_MSK、MRT_OBLIGOR_MIGRATION_M、RPT_PROVISION_M、RPT_SELF_ASSESS_M、provision_<対象月>.csv、self_assess_<対象月>.csv、CTL_JOB_RUN、pkg_obligor_rating.sql"
+]
+},
+"道具": "findings",
+"検索語": "重複",
+"探し方": "語: 重複, 二重取り込み, 再送, 重複排除",
+"しぼり込み": {
+"種類": [],
+"重さ": []
+},
+"件数": 7,
+"内訳": {
+"運用の定義（重さ 中）": 1,
+"不具合の可能性": 2,
+"不明": 3,
+"業務の意図": 1
+},
+"指摘の内容": [
+"OPS-02: 既出 U3 を制御ファイルで確かめた。追加（MOD）で集信したファイルに 2 回分が入ると、制御ファイルは途中の H・T を読み飛ばして両方のデータ行を STG に入れ、シェルは最後のトレーラの件数だけを記録する。照合は STG の件数とトレーラ件数を比べる…（data/hulft/hulft_rcv.prm; 02_shell_anlz/input/cdwh/src/ctl/…）",
+"D14: 延滞区分は、延滞区分マスタの範囲との内部結合で決める。マスタの範囲に隙間があると、その延滞月数の貸出は延滞状況日次から黙って落ち、エラーにも件数の記録にも出ない。落ちた貸出は、続く `PRC_DELINQ_HISTORY` で「当日の延滞状況に無い」として解…（`plsql/pkg_delinq_calc.sql:114-116`、`plsql/prc_delinq_histo…）",
+"D15: 延滞の発生で新しい履歴を登録するとき、延滞開始日は「最も古い未収の約定日 + 1」で、`MERGE` の突き合わせは継続中（解消日が NULL）の履歴だけを見る。いったん解消して閉じた貸出が、同じ約定日の回で再び延滞になると（入金の取り消し、契約の状態が実行…（`plsql/prc_delinq_history.sql:50-51,58-82`、`ddl/04_dwh.sql:…）",
+"U9: 受信ファイルの中で同じキーの行が重なることが無いか。重なると主キーの違反などで統合のジョブが異常で止まる。［PKG_DWH_CUSTOMER #5］STG_ の 3 表には主キーも一意の制約も無く、3 本とも受信の中の重なりを除いていない。受信に同じキー（顧…（［PKG_DWH_CUSTOMER #5］`ddl/03_stg.sql:8-25,44-57,72-81`、`ddl…）",
+"U13: `DWH_CUSTOMER` の現在の行（`CURRENT_FLG = '1'`）が顧客ごとに 1 行であることを、3 つのまとまりが前提にしている。DDL には顧客番号と現在フラグの組の一意の制約が無い（主キーは顧客番号と有効開始日、索引は一意でない）。現…（［MRT_DAILY #11］`plsql/prc_mrt_analytics_mask.sql:55-64,110-…）",
+"U53: 貸出契約の取込で、同じ貸出番号が当日分の別々の店の行にあると、店ごとの別の `MERGE` になるのでエラーにならず、店番の昇順で後の店の値で上書きされる（登録処理日・登録実行 ID は先の店の値のまま。後の店が失敗すれば先の店の値が残る）。個別の設計書は同…（`plsql/pkg_dwh_loan_contract.sql:50-53,77,93-104`）",
+"B44: 当月の月末残高に貸出が無い先は、自己査定結果があっても `DWH_OBLIGOR_RATING` に載らない。実行の記録の入力件数は自己査定結果の全行（重複行も含む）、出力件数は月末残高の先の数で、件数から落ちた行を知ることはできない（`plsql/pkg_obligor_rating.sql:65-73,106-110,161-164,170`）"
+],
+"説明": "B=業務の意図、U=不明、D=不具合の可能性（解析が出した人の判断が要る所）。SEC=情報セキュリティ、OPS=運用の定義（点検の指摘）。"
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 融資システムが同じ日の返済実績ファイルを再送してきたとき、入金が重なって取り込まれるおそれはありませんか
+
+使った道具: findings（対象 重複）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"当たった指摘（番号・種類・重さ: 対象の名前）": {
+"件数": 7,
+"先頭": [
+"OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat）、CDWHR07、ln_repay_result.dat、hulft_rcv.prm、ln_repay_result.ctl、load_loan.sh、pkg_file_recv_check.sql",
+"D14（不具合の可能性）: DWH_DELINQUENCY_DAILY、MRT_DELINQ_SUMMARY_D、MRT_DELINQ_SUMMARY_M、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、collection_notice_<処理日>.csv、delinq_daily_list_<処理日>.csv、延…",
+"D15（不具合の可能性）: prc_delinq_history.sql、04_dwh.sql",
+"U9（不明）: DWH_CUSTOMER、DWH_CUSTOMER_CONTACT、DWH_DEPOSIT_TXN、MRT_CUSTOMER_MSK、RPT_LARGE_EXPOSURE_M、large_exposure_<対象月>.csv、PKG_DWH_CUSTOMER、03_stg.sql、04_dwh.sql、pkg_dwh_customer.sq…",
+"U13（不明）: MRT_CUSTOMER_MSK、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、RPT_INDUSTRY_LOAN_M、RPT_LARGE_EXPOSURE_M、RPT_MGMT_MONTHLY、RPT_PROVISION_M、RPT_RISK_LOAN_M、RPT_SELF_ASSESS_M、c…"
+]
+}
+},
+"道具": "findings",
+"検索語": "重複",
+"探し方": "語: 重複, 二重取り込み, 再送, 重複排除",
+"しぼり込み": {},
+"件数": 7,
+"内訳": {
+"運用の定義（重さ 中）": 1,
+"不具合の可能性": 2,
+"不明": 3,
+"業務の意図": 1
+},
+"指摘の内容": [
+"OPS-02: 既出 U3 を制御ファイルで確かめた。追加（MOD）で集信したファイルに 2 回分が入ると、制御ファイルは途中の H・T を読み飛ばして両方のデータ行を STG に入れ、シェルは最後のトレーラの件数だけを記録する。照合は STG の件数とトレーラ件数を比べる…（data/hulft/hulft_rcv.prm; 02_shell_anlz/…",
+"D14: 延滞区分は、延滞区分マスタの範囲との内部結合で決める。マスタの範囲に隙間があると、その延滞月数の貸出は延滞状況日次から黙って落ち、エラーにも件数の記録にも出ない。落ちた貸出は、続く `PRC_DELINQ_HISTORY` で「当日の延滞状況に無い」として解…（`plsql/pkg_delinq_calc.sql:114-116`、`plsql/…",
+"D15: 延滞の発生で新しい履歴を登録するとき、延滞開始日は「最も古い未収の約定日 + 1」で、`MERGE` の突き合わせは継続中（解消日が NULL）の履歴だけを見る。いったん解消して閉じた貸出が、同じ約定日の回で再び延滞になると（入金の取り消し、契約の状態が実行…（`plsql/prc_delinq_history.sql:50-51,58-82`、…",
+"U9: 受信ファイルの中で同じキーの行が重なることが無いか。重なると主キーの違反などで統合のジョブが異常で止まる。［PKG_DWH_CUSTOMER #5］STG_ の 3 表には主キーも一意の制約も無く、3 本とも受信の中の重なりを除いていない。受信に同じキー（顧…（［PKG_DWH_CUSTOMER #5］`ddl/03_stg.sql:8-25,44…",
+"U13: `DWH_CUSTOMER` の現在の行（`CURRENT_FLG = '1'`）が顧客ごとに 1 行であることを、3 つのまとまりが前提にしている。DDL には顧客番号と現在フラグの組の一意の制約が無い（主キーは顧客番号と有効開始日、索引は一意でない）。現…（［MRT_DAILY #11］`plsql/prc_mrt_analytics_mas…",
+"U53: 貸出契約の取込で、同じ貸出番号が当日分の別々の店の行にあると、店ごとの別の `MERGE` になるのでエラーにならず、店番の昇順で後の店の値で上書きされる（登録処理日・登録実行 ID は先の店の値のまま。後の店が失敗すれば先の店の値が残る）。個別の設計書は同…（`plsql/pkg_dwh_loan_contract.sql:50-53,77,9…",
+"B44: 当月の月末残高に貸出が無い先は、自己査定結果があっても `DWH_OBLIGOR_RATING` に載らない。実行の記録の入力件数は自己査定結果の全行（重複行も含む）、出力件数は月末残高の先の数で、件数から落ちた行を知ることはできない（`plsql/pkg_obligor_rating.sql:65-73,106-110,161-164,170`）"
+],
+"説明": "B=業務の意図、U=不明、D=不具合の可能性（解析が出した人の判断が要る所）。SEC=情報セキュリティ、OPS=運用の定義（点検の指摘）。"
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 融資システムが同じ日の返済実績ファイルを再送してきたとき、入金が重なって取り込まれるおそれはありませんか
+
+使った道具: findings（対象 重複）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"当たった指摘（番号・種類・重さ: 対象の名前）": {
+"件数": 7,
+"先頭": [
+"OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat）、CDWHR07、ln_repay_result.dat、hulft_rcv.prm、ln_repay_result.ctl、load_loan.sh、pkg_file_recv_check.sql",
+"D14（不具合の可能性）: DWH_DELINQUENCY_DAILY、MRT_DELINQ_SUMMARY_D、MRT_DELINQ_SUMMARY_M、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、collection_notice_<処理日>.csv、delinq_daily_list_<処理日>.csv、延滞先一覧_<処理日>.csv、MRT_BRANCH_KPI_M、MRT_CUSTOMER_MSK、MRT_OBLIGOR_MIGRATION_M、RPT_MGMT_MONTHLY、RPT_PROVISION_M、RPT_RISK_LOAN_M、RPT_SELF_ASSESS_M、mgmt_monthly_<対象月>.csv、provision_<対象月>.csv、risk_loan_<対象月>.csv、self_assess_<対象月>…",
+"D15（不具合の可能性）: prc_delinq_history.sql、04_dwh.sql",
+"U9（不明）: DWH_CUSTOMER、DWH_CUSTOMER_CONTACT、DWH_DEPOSIT_TXN、MRT_CUSTOMER_MSK、RPT_LARGE_EXPOSURE_M、large_exposure_<対象月>.csv、PKG_DWH_CUSTOMER、03_stg.sql、04_dwh.sql、pkg_dwh_customer.sql、prc_dwh_customer_contact.sql、prc_dwh_credit_group.sql、DWH_DEPOSIT、prc_dwh_deposit_txn.sql",
+"U13（不明）: MRT_CUSTOMER_MSK、RPT_COLLECTION_NOTICE、RPT_DELINQ_DAILY_LIST、RPT_INDUSTRY_LOAN_M、RPT_LARGE_EXPOSURE_M、RPT_MGMT_MONTHLY、RPT_PROVISION_M、RPT_RISK_LOAN_M、RPT_SELF_ASSESS_M、collection_notice_<処理日>.csv、delinq_daily_list_<処理日>.csv、industry_loan_<対象月>.csv、large_exposure_<対象月>.csv、provision_<対象月>.csv、risk_loan_<対象月>.csv、self_assess_<対象月>.csv、延滞先一覧_<処理日>.csv、MRT_INDUSTRY_EXPOSURE_M、mgmt_monthly_<…"
+]
+}
+},
+"道具": "findings",
+"検索語": "重複",
+"探し方": "語: 重複, 二重取り込み, 再送, 重複排除",
+"しぼり込み": {},
+"件数": 7,
+"内訳": {
+"運用の定義（重さ 中）": 1,
+"不具合の可能性": 2,
+"不明": 3,
+"業務の意図": 1
+},
+"指摘の内容": [
+"OPS-02: 既出 U3 を制御ファイルで確かめた。追加（MOD）で集信したファイルに 2 回分が入ると、制御ファイルは途中の H・T を読み飛ばして両方のデータ行を STG に入れ、シェルは最後のトレーラの件数だけを記録する。照合は STG の件数とトレーラ件数を比べる…（data/hulft/hulft_rcv.prm; 02_shell_anlz/input/cdwh/src/ctl/…）",
+"D14: 延滞区分は、延滞区分マスタの範囲との内部結合で決める。マスタの範囲に隙間があると、その延滞月数の貸出は延滞状況日次から黙って落ち、エラーにも件数の記録にも出ない。落ちた貸出は、続く `PRC_DELINQ_HISTORY` で「当日の延滞状況に無い」として解…（`plsql/pkg_delinq_calc.sql:114-116`、`plsql/prc_delinq_histo…）",
+"D15: 延滞の発生で新しい履歴を登録するとき、延滞開始日は「最も古い未収の約定日 + 1」で、`MERGE` の突き合わせは継続中（解消日が NULL）の履歴だけを見る。いったん解消して閉じた貸出が、同じ約定日の回で再び延滞になると（入金の取り消し、契約の状態が実行…（`plsql/prc_delinq_history.sql:50-51,58-82`、`ddl/04_dwh.sql:…）",
+"U9: 受信ファイルの中で同じキーの行が重なることが無いか。重なると主キーの違反などで統合のジョブが異常で止まる。［PKG_DWH_CUSTOMER #5］STG_ の 3 表には主キーも一意の制約も無く、3 本とも受信の中の重なりを除いていない。受信に同じキー（顧…（［PKG_DWH_CUSTOMER #5］`ddl/03_stg.sql:8-25,44-57,72-81`、`ddl…）",
+"U13: `DWH_CUSTOMER` の現在の行（`CURRENT_FLG = '1'`）が顧客ごとに 1 行であることを、3 つのまとまりが前提にしている。DDL には顧客番号と現在フラグの組の一意の制約が無い（主キーは顧客番号と有効開始日、索引は一意でない）。現…（［MRT_DAILY #11］`plsql/prc_mrt_analytics_mask.sql:55-64,110-…）",
+"U53: 貸出契約の取込で、同じ貸出番号が当日分の別々の店の行にあると、店ごとの別の `MERGE` になるのでエラーにならず、店番の昇順で後の店の値で上書きされる（登録処理日・登録実行 ID は先の店の値のまま。後の店が失敗すれば先の店の値が残る）。個別の設計書は同…（`plsql/pkg_dwh_loan_contract.sql:50-53,77,93-104`）",
+"B44: 当月の月末残高に貸出が無い先は、自己査定結果があっても `DWH_OBLIGOR_RATING` に載らない。実行の記録の入力件数は自己査定結果の全行（重複行も含む）、出力件数は月末残高の先の数で、件数から落ちた行を知ることはできない（`plsql/pkg_obligor_rating.sql:65-73,106-110,161-164,170`）"
+],
+"説明": "B=業務の意図、U=不明、D=不具合の可能性（解析が出した人の判断が要る所）。SEC=情報セキュリティ、OPS=運用の定義（点検の指摘）。"
+}
+
+--- 答え A（渡した入力は 2）
+結論: あります。OPS-02 が CDWHR07（ln_repay_result.dat）、ln_repay_result.ctl について、追加で集信したファイルに 2 回分が入ると両方の行が STG に入ると指摘しています。
+当たった指摘: 検索では 7 件が当たりました（運用の定義（重さ 中）1、不具合の可能性 2、不明 3、業務の意図 1）。
+先に見る指摘:
+OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat）、ln_repay_result.ctl ― 2 回分の集信で両方を STG に入れ、件数は最後だけ記録
+U53（不明）: pkg_dwh_loan_contract.sql ― 同じ貸出番号が別の店の行にあると後の店で上書き
+U9（不明）: DWH_CUSTOMER、03_stg.sql ― STG に一意の制約が無く、受信の中の重なりを除かない
+次に確かめること: data/hulft/hulft_rcv.prm と制御ファイル ln_repay_result.ctl、load_loan.sh を開いて、追加集信と件数照合の動きを確かめてください。
+
+--- 答え B（渡した入力は 1）
+検索結果からは、融資システムが同じ日の返済実績ファイルを再送した際に、入金が重なって取り込まれるかについての直接的な回答は分かりません。
+検索結果には、以下の内容が含まれています。
+・OPS-02：追加（MOD）で集信したファイルに2回分が入ると、制御ファイルは両方のデータ行をSTGに入れる挙動があること。
+・U9：受信ファイル内で同じキーの行が重なると、主キー違反などでジョブが異常終了する可能性があること。
+・U53：同じ貸出番号が別々の店の行にある場合、後の店の値で上書きされること。
+・D14、D15、B44：延滞区分や履歴登録、月末残高の処理に関する不具合の可能性や業務意図の指摘。
+件数は7件です。
+
+注意すべき指摘：
+OPS-02：運用の定義に関する指摘です。
+D14、D15：不具合の可能性に関する指摘です。
+
+【不明】の印が付いているU9、U13については、受信ファイル内の重複や顧客データの制約に関する内容が含まれています。
+
+--- 答え C（渡した入力は 2）
+結論: あります。OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat）
+当たった指摘: 検索では7件が当たりました（運用の定義（重さ 中）: 1、不具合の可能性: 2、不明: 3、業務の意図: 1）。
+先に見る指摘: OPS-02（運用の定義・重さ 中）: CDWHR07（ln_repay_result.dat） ― 追加で集信したファイルに2回分が入ると、両方のデータ行をSTGに入れる。
+次に確かめること: data/hulft/hulft_rcv.prm; 02_shell_anlz/input/cdwh/src/ctl/…ほか 1 件（省略）は、一覧を見てください。
+
+--- 答え D（渡した入力は 1）
+- 「重複・再送」などで指摘を探すと 7 件当たりました（運用の定義 中 1、不具合の可能性 2、不明 3、業務の意図 1）。
+- いちばん近いのは OPS-02 です。追加（MOD）で集信したファイルに 2 回分が入ると、制御ファイルが途中の H・T を読み飛ばして両方のデータ行を STG に入れ、シェルは最後のトレーラの件数だけを記録します。対象は CDWHR07（ln_repay_result.dat）で、再送時に入金が重なって取り込まれるおそれがあると読めます。照合で止まるかどうかは、検索結果の文が途中で切れているため分かりません。
+- U9（不明）は、STG_ の 3 表に主キーも一意の制約も無く、受信の中の重なりを除いていない点を挙げています（顧客の取込の話です）。
+- D14・D15 は延滞区分・延滞履歴の不具合の可能性で、再送の重複とは別の話です。U53 は貸出契約で同じ貸出番号が別の店の行にあると後の店の値で上書きされる点です。
+
+===== H18（引き継ぎ）
+質問: 異動で PRC_DWH_CUSTOMER_CONTACT の担当になりました。まず何を読めばいいか分からないので、入力の表と出力の表、動いているジョブをまとめてください
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"読む表・ファイル": [
+"CTL_PROC_DATE",
+"MST_CODE",
+"STG_CIF_ADDRESS",
+"CTL_FILE_RECV",
+"DWH_CUSTOMER_CONTACT",
+"STG_CIF_CUSTOMER",
+"STG_CIF_GROUP"
+],
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020"
+]
+},
+"道具": "handover",
+"対象": "PRC_DWH_CUSTOMER_CONTACT（顧客連絡先統合）",
+"対象の種類": "プログラム",
+"論理名": "顧客連絡先統合",
+"根拠": "plsql/prc_dwh_customer_contact.sql:18-105",
+"このプログラムの役割（設計書の機能の一覧）": [
+"F2 顧客連絡先の反映: 顧客住所・連絡先（受信）の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消す。都道府県コードを付ける（ai/CDWH/packages/PKG_DWH_CUSTOMER/20-basic-design.md:14）"
+],
+"参考: まとまり全体の要約": [
+"まとまり PKG_DWH_CUSTOMER 全体（2 本の組。このプログラムだけの説明ではない）: 顧客管理から毎日全件で届く 3 つのファイル（顧客基本、住所・連絡先、与信グループ）を取り込んだ表を受け取り、DWH の顧客の表に反映する。顧客基本は、属性が変わった顧客だけ今の版を前日で閉じて新しい版を作る、有効期間つきの履歴にする。住所・連絡先は、受信と同じ最新の状態に入れ替え（受信に無いものは消す）、住所から都道府県コードを付ける。与信グループは、グループ・顧客・有効開始日の単位で登録・更新する（消さない）。できた 3 つの表は、融資・延滞の帳票、分析用の表、大口与信の集計、照会画面が読む。（ai/CDWH/packages/PKG_DWH_CUSTOMER/10-overview.md:6）"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）"
+],
+"呼び出し元": [
+"run_plsql.sh"
+],
+"呼ぶ部品": [
+"PKG_CTL_COMMON"
+],
+"読む表・ファイル": [
+"CTL_PROC_DATE（処理日付管理）",
+"MST_CODE（汎用コードマスタ）",
+"STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"CTL_FILE_RECV（受信ファイル管理）",
+"DWH_CUSTOMER_CONTACT（顧客連絡先）",
+"STG_CIF_CUSTOMER（顧客基本（受信））",
+"STG_CIF_GROUP（与信グループ（受信））"
+],
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT（顧客連絡先）"
+],
+"関係する指摘の件数": {
+"合計": 1,
+"業務の意図": 1
+},
+"関係する指摘の番号": [
+"B3"
+],
+"道具が数えた事実（指摘の内訳・送信ファイル）": {
+"関係する指摘の内訳": {
+"合計": 1,
+"業務の意図（B）": 1
+},
+"関係する指摘の番号（全部）": [
+"B3"
+]
+}
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 異動で PRC_DWH_CUSTOMER_CONTACT の担当になりました。まず何を読めばいいか分からないので、入力の表と出力の表、動いているジョブをまとめてください
+
+使った道具: handover（対象 PRC_DWH_CUSTOMER_CONTACT）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"読む表・ファイル": {
+"件数": 7,
+"先頭": [
+"CTL_PROC_DATE",
+"MST_CODE",
+"STG_CIF_ADDRESS",
+"CTL_FILE_RECV",
+"DWH_CUSTOMER_CONTACT"
+]
+},
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020"
+]
+},
+"道具": "handover",
+"対象": "PRC_DWH_CUSTOMER_CONTACT（顧客連絡先統合）",
+"対象の種類": "プログラム",
+"論理名": "顧客連絡先統合",
+"根拠": "plsql/prc_dwh_customer_contact.sql:18-105",
+"このプログラムの役割（設計書の機能の一覧）": [
+"F2 顧客連絡先の反映: 顧客住所・連絡先（受信）の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消す。都道府県コードを付ける（ai/CDWH/packages/PKG_DWH_CUSTOMER/20-basic-design.md:14）"
+],
+"参考: まとまり全体の要約": [
+"まとまり PKG_DWH_CUSTOMER 全体（2 本の組。このプログラムだけの説明ではない）: 顧客管理から毎日全件で届く 3 つのファイル（顧客基本、住所・連絡先、与信グループ）を取り込んだ表を受け取り、DWH の顧客の表に反映する。顧客基本は、属性が変わった顧客だけ今の版を前日で閉じて新しい版を作る、有効期間つきの履歴にする。住所・連絡先は、受信と同じ最新の状態に入れ替え（受信に無いものは消す）、住所から都道府県コードを付ける。与信グループは、グループ・顧客・有効開始日の単位で登録・更新する（消さない）。できた 3 つの表は、融資・延滞の帳票、分析用の表、大口与信の集計、照会画面が読む。（ai/CDWH/packages/PKG_DWH_CUSTOMER/10-overview.md:6）"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）"
+],
+"呼び出し元": [
+"run_plsql.sh"
+],
+"呼ぶ部品": [
+"PKG_CTL_COMMON"
+],
+"読む表・ファイル": [
+"CTL_PROC_DATE（処理日付管理）",
+"MST_CODE（汎用コードマスタ）",
+"STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"CTL_FILE_RECV（受信ファイル管理）",
+"DWH_CUSTOMER_CONTACT（顧客連絡先）",
+"STG_CIF_CUSTOMER（顧客基本（受信））",
+"STG_CIF_GROUP（与信グループ（受信））"
+],
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT（顧客連絡先）"
+],
+"関係する指摘の件数": {
+"合計": 1,
+"業務の意図": 1
+},
+"関係する指摘の番号": [
+"B3"
+]
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: 異動で PRC_DWH_CUSTOMER_CONTACT の担当になりました。まず何を読めばいいか分からないので、入力の表と出力の表、動いているジョブをまとめてください
+
+使った道具: handover（対象 PRC_DWH_CUSTOMER_CONTACT）
+
+検索結果:
+{
+"スキルが足した事実（道具が数えたもの。数字と名前はここを正とする）": {
+"関係する指摘の内訳": {
+"合計": 1,
+"業務の意図（B）": 1
+},
+"関係する指摘の番号（全部）": [
+"B3"
+]
+},
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"読む表・ファイル": {
+"件数": 7,
+"先頭": [
+"CTL_PROC_DATE",
+"MST_CODE",
+"STG_CIF_ADDRESS",
+"CTL_FILE_RECV",
+"DWH_CUSTOMER_CONTACT"
+]
+},
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020"
+]
+},
+"道具": "handover",
+"対象": "PRC_DWH_CUSTOMER_CONTACT（顧客連絡先統合）",
+"対象の種類": "プログラム",
+"論理名": "顧客連絡先統合",
+"根拠": "plsql/prc_dwh_customer_contact.sql:18-105",
+"このプログラムの役割（設計書の機能の一覧）": [
+"F2 顧客連絡先の反映: 顧客住所・連絡先（受信）の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消す。都道府県コードを付ける（ai/CDWH/packages/PKG_DWH_CUSTOMER/20-basic-design.md:14）"
+],
+"参考: まとまり全体の要約": [
+"まとまり PKG_DWH_CUSTOMER 全体（2 本の組。このプログラムだけの説明ではない）: 顧客管理から毎日全件で届く 3 つのファイル（顧客基本、住所・連絡先、与信グループ）を取り込んだ表を受け取り、DWH の顧客の表に反映する。顧客基本は、属性が変わった顧客だけ今の版を前日で閉じて新しい版を作る、有効期間つきの履歴にする。住所・連絡先は、受信と同じ最新の状態に入れ替え（受信に無いものは消す）、住所から都道府県コードを付ける。与信グループは、グループ・顧客・有効開始日の単位で登録・更新する（消さない）。できた 3 つの表は、融資・延滞の帳票、分析用の表、大口与信の集計、照会画面が読む。（ai/CDWH/packages/PKG_DWH_CUSTOMER/10-overview.md:6）"
+],
+"動かすジョブ": [
+"/CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）"
+],
+"呼び出し元": [
+"run_plsql.sh"
+],
+"呼ぶ部品": [
+"PKG_CTL_COMMON"
+],
+"読む表・ファイル": [
+"CTL_PROC_DATE（処理日付管理）",
+"MST_CODE（汎用コードマスタ）",
+"STG_CIF_ADDRESS（顧客住所・連絡先（受信））",
+"CTL_FILE_RECV（受信ファイル管理）",
+"DWH_CUSTOMER_CONTACT（顧客連絡先）",
+"STG_CIF_CUSTOMER（顧客基本（受信））",
+"STG_CIF_GROUP（与信グループ（受信））"
+],
+"書く表・ファイル": [
+"DWH_CUSTOMER_CONTACT（顧客連絡先）"
+]
+}
+
+--- 答え A（渡した入力は 2）
+結論: PRC_DWH_CUSTOMER_CONTACT は STG_CIF_ADDRESS などを入力に DWH_CUSTOMER_CONTACT を出力し、/CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）で動きます。
+役割: 顧客連絡先統合です。顧客住所・連絡先（受信）の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消し、都道府県コードを付けます。
+入出力: 読むのは CTL_PROC_DATE、MST_CODE、STG_CIF_ADDRESS、CTL_FILE_RECV ほか、書くのは DWH_CUSTOMER_CONTACT です。
+動かし方: 動かすジョブは /CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）、呼び出し元は run_plsql.sh、呼ぶ部品は PKG_CTL_COMMON です。
+指摘: 関係する指摘は合計 1 件（業務の意図（B）1）です。番号は B3 です。
+次に読むもの: ai/CDWH/packages/PKG_DWH_CUSTOMER/20-basic-design.md を読んでください。
+
+--- 答え B（渡した入力は 1）
+- PRC_DWH_CUSTOMER_CONTACT（顧客連絡先統合）は、顧客住所・連絡先（受信）の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消して、都道府県コードを付けるプログラムです。
+- 読む表・ファイルは 7 件で、中心は STG_CIF_ADDRESS（顧客住所・連絡先（受信））です。ほかに CTL_PROC_DATE・MST_CODE・CTL_FILE_RECV などを読みます。
+- 書く表は DWH_CUSTOMER_CONTACT の 1 つだけです。
+- 日次の /CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）で、run_plsql.sh から呼ばれ、PKG_CTL_COMMON を使います。
+- 関係する指摘は業務の意図 B3 の 1 件だけで、不具合の可能性・SEC・OPS の指摘はありません。まずは根拠の plsql/prc_dwh_customer_contact.sql:18-105 と、まとまり PKG_DWH_CUSTOMER の設計書から読むのがよいと思います。
+
+--- 答え C（渡した入力は 1）
+このプログラムは、顧客住所・連絡先の受信データからDWHの顧客連絡先表を更新するものです。
+入力として、STG_CIF_ADDRESS、STG_CIF_CUSTOMER、STG_CIF_GROUPなどの受信表や、CTL_PROC_DATE、MST_CODEなどの管理表を読み取ります。
+出力先はDWH_CUSTOMER_CONTACTの1表です。
+動かすジョブは/CDWH_DAILY/JN_D05_DWH_CUST/D05_020です。
+指摘事項として、業務の意図に関するB3があります。
+
+--- 答え D（渡した入力は 2）
+結論: 入力表はSTG_CIF_ADDRESSなど、出力表はDWH_CUSTOMER_CONTACT、動かすジョブは/CDWH_DAILY/JN_D05_DWH_CUST/D05_020です。
+役割: 顧客連絡先統合です。顧客住所・連絡先の当日分で顧客連絡先を登録・更新し、受信に無い連絡先を消すとともに都道府県コードを付けます。
+入出力: 読むのはCTL_PROC_DATE、MST_CODE、STG_CIF_ADDRESS、CTL_FILE_RECV、ほか、書くのはDWH_CUSTOMER_CONTACT（顧客連絡先）です。
+動かし方: 動かすジョブは/CDWH_DAILY/JN_D05_DWH_CUST/D05_020（顧客連絡先）、呼び出し元はrun_plsql.sh、呼ぶ部品はPKG_CTL_COMMONです。
+指摘: 関係する指摘は合計1件（業務の意図（B）1）です。B3
+次に読むもの: ai/CDWH/packages/PKG_DWH_CUSTOMER/20-basic-design.md:14
+
+===== H22（PR の判断）
+質問: PRC_DWH_COLLATERAL と DWH_COLLATERAL の担保評価額の持ち方を変える PR です。マージしたら、どのジョブを流し直して、どの帳票を見比べればいいですか
+
+検索結果の全体（切り詰める前。数字・名前・中身の正しさのもと）:
+{
+"名前の一覧（略さない）": {
+"変える対象（名寄せの結果）": [
+"PRC_DWH_COLLATERAL → PRC_DWH_COLLATERAL（プログラム）",
+"DWH_COLLATERAL.担保評価額 → DWH_COLLATERAL（表）"
+],
+"値として届く先（全部の対象の合計。重複を除く。層ごと）": {
+"DWH": [
+"DWH_COLLATERAL_ALLOC"
+],
+"MRT": [
+"MRT_PROVISION_BASE_M",
+"MRT_LARGE_EXPOSURE_M"
+],
+"RPT": [
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_LARGE_EXPOSURE_M"
+],
+"ファイル": [
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv",
+"large_exposure_<対象月>.csv"
+]
+},
+"条件として効く先（全部の対象の合計。重複を除く。層ごと）": {},
+"中身が変わる・止まる送信ファイルと送り先": [
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）【当局向け】",
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）【当局向け】"
+],
+"テストで流し直すジョブ（実行の順。ジョブネットの順序と番号から）": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_050（担保）: PRC_DWH_COLLATERAL［変えるプログラムを呼ぶ］",
+"/CDWH_DAILY/JN_D10_RPT_DAILY/D10_030（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］",
+"/CDWH_MONTH_END/JN_M01_MONTH_START/M01_020（保全配分）: PRC_COLLATERAL_ALLOC［影響の先の表を書く］",
+"/CDWH_MONTH_END/JN_M03_MRT_MONTHLY/M03_040（大口与信）: PRC_MRT_LARGE_EXPOSURE［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M02_RATING/M02_050（引当基礎）: PKG_MRT_PROVISION_BASE［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_020（自己査定集計）: PRC_RPT_SELF_ASSESS［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_030（大口信用供与等）: PRC_RPT_LARGE_EXPOSURE［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_050（引当金算定基礎）: PRC_RPT_PROVISION［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M04_RPT_REG/M04_060（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］",
+"/CDWH_MONTH_RPT/JN_M05_RPT_MGMT/M05_020（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］"
+],
+"変える対象に付いた既知の指摘（直すついでに確かめる所）": [
+"D9（不具合の可能性）: `DWH_LOAN_CONTRACT.CUST_NO` だけが `NUMBER(10)` で、先頭のゼロが消える。引き継ぎ資料は「顧客番号…",
+"D28（不具合の可能性）: `PKG_CTL_COMMON.START_RUN`（実行開始）は、失敗すると（`CTL_PROC_DATE` に行が無い、など）例外を出…",
+"U15（不明）: `PRC_DWH_COLLATERAL`・`PRC_DWH_GUARANTEE` は、当日分が 1 行でもあれば、残りを全部消す。受け取っ…",
+"U45（不明）: 本番の `CTL_PARAM` の群 `PURGE`（保存期間切れ削除の対象）の行が入力に無く、初期値の SQL の 6 表に入っていない…"
+],
+"【推測】【不明】の印が付いたつながり（人が確かめる所）": [
+"（元の表の無い書き） → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:33-62）",
+"MST_PROVISION_RATE → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:36）",
+"RPT_LARGE_EXPOSURE_M → large_exposure_<対象月>.csv【推測】（PKG_FILE_EXPORT、plsql/pkg_file_export.sql:223）",
+"（元の表の無い書き） → large_exposure_<対象月>.csv【推測】（PKG_FILE_EXPORT、jobnet/CDWH_MONTH_RPT.txt:130-134）",
+"（元の表の無い書き） → self_assess_<対象月>.csv【推測】（PKG_FILE_EXPORT、jobnet/CDWH_MONTH_RPT.txt:130-134）",
+"RPT_PROVISION_M → provision_<対象月>.csv【推測】（PKG_FILE_EXPORT、plsql/pkg_file_export.sql:266）",
+"（元の表の無い書き） → provision_<対象月>.csv【推測】（PKG_FILE_EXPORT、jobnet/CDWH_MONTH_RPT.txt:130-134）"
+],
+"確かめることの一覧": [
+"下流の DWH の表 1 個の値の現新比較（DWH_COLLATERAL_ALLOC）",
+"下流の MRT の表 2 個の値の現新比較（MRT_PROVISION_BASE_M、MRT_LARGE_EXPOSURE_M）",
+"下流の RPT の表 3 個の値の現新比較（RPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_LARGE_EXPOSURE_M）",
+"送信ファイル self_assess_<対象月>.csv（CDWHS04）の中身の現新比較と、受け手 当局報告システム self_assess（月次） への連絡の要否【当局向け】",
+"送信ファイル provision_<対象月>.csv（CDWHS07）の中身の現新比較と、受け手 リスク管理システム provision（月次） への連絡の要否",
+"送信ファイル large_exposure_<対象月>.csv（CDWHS05）の中身の現新比較と、受け手 当局報告システム large_exposure（月次） への連絡の要否【当局向け】",
+"テスト環境でジョブ 10 本を実行の順に流し直し、正常に終わるか",
+"指摘 D9 の内容がこの変更で直るか・悪化しないか",
+"指摘 D28 の内容がこの変更で直るか・悪化しないか",
+"指摘 U15 の内容がこの変更で直るか・悪化しないか",
+"指摘 U45 の内容がこの変更で直るか・悪化しないか",
+"解析で確かでないつながり （元の表の無い書き） → RPT_PROVISION_M が本当にあるかを人が確かめる",
+"解析で確かでないつながり MST_PROVISION_RATE → RPT_PROVISION_M が本当にあるかを人が確かめる",
+"解析で確かでないつながり RPT_LARGE_EXPOSURE_M → large_exposure_<対象月>.csv が本当にあるかを人が確かめる",
+"解析で確かでないつながり （元の表の無い書き） → large_exposure_<対象月>.csv が本当にあるかを人が確かめる",
+"解析で確かでないつながり （元の表の無い書き） → self_assess_<対象月>.csv が本当にあるかを人が確かめる",
+"解析で確かでないつながり RPT_PROVISION_M → provision_<対象月>.csv が本当にあるかを人が確かめる",
+"解析で確かでないつながり （元の表の無い書き） → provision_<対象月>.csv が本当にあるかを人が確かめる"
+]
+},
+"道具": "pr_review",
+"対象": "PRC_DWH_COLLATERAL、DWH_COLLATERAL",
+"まとめ": {
+"変える対象": 2,
+"見つからない対象": 0,
+"影響の及ぶ表・ファイル": 9,
+"うち値が流れる": 9,
+"うち条件だけで関わる": 0,
+"列が知識ベースに無い対象": 0,
+"送信ファイル": 3,
+"うち当局向け": 2,
+"流し直すジョブ": 10,
+"既知の指摘": 4,
+"影響の経路の指摘": 56,
+"印の付いたつながり": 7,
+"確かめること": 18
+},
+"影響の経路の指摘": [
+"D2",
+"D6",
+"D7",
+"D9",
+"D13",
+"D14",
+"D17",
+"D21",
+"D22",
+"D23",
+"D24",
+"D25",
+"D28",
+"D34",
+"U2",
+"U9",
+"U10",
+"U13",
+"U15",
+"U16",
+"…ほか 36 件"
+],
+"説明": "通してよいかの判断はしない（決めるのは人）。届き方「値」は値が流れる、「条件」は結合・絞り込みに使われる。",
+"注記": "「DWH_COLLATERAL.担保評価額」という列は知識ベースに無いので、DWH_COLLATERAL（表）として調べた",
+"道具が数えた事実（指摘の内訳・送信ファイル）": {
+"聞かれた帳票の表（RPT。全部）": {
+"値として届く": [
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_LARGE_EXPOSURE_M"
+]
+},
+"聞かれた流し直すジョブ（実行の順）": {
+"本数": 10,
+"先頭 6 本": [
+"D06_050（担保）",
+"D10_030（書き出し）",
+"M01_020（保全配分）",
+"M03_040（大口与信）",
+"M02_050（引当基礎）",
+"M04_020（自己査定集計）"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 3,
+"うち当局向け": 2,
+"当局向けのファイルと送り先（全部）": [
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）"
+]
+},
+"影響の経路の指摘の内訳（通り道の表に付いたもの。既知の指摘とは別）": {
+"合計": 56,
+"不具合の可能性（D）": 14,
+"不明（U）": 18,
+"業務の意図（B）": 24
+}
+}
+}
+
+--- モデルに渡した入力 1（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: PRC_DWH_COLLATERAL と DWH_COLLATERAL の担保評価額の持ち方を変える PR です。マージしたら、どのジョブを流し直して、どの帳票を見比べればいいですか
+
+使った道具: pr_review（対象 PRC_DWH_COLLATERAL;DWH_COLLATERAL.担保評価額）
+
+検索結果:
+{
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"変える対象（名寄せの結果）": [
+"PRC_DWH_COLLATERAL → PRC_DWH_COLLATERAL（プログラム）",
+"DWH_COLLATERAL.担保評価額 → DWH_COLLATERAL（表）"
+],
+"値として届く先（全部の対象の合計。重複を除く。層ごと）": {
+"DWH": [
+"DWH_COLLATERAL_ALLOC"
+],
+"MRT": [
+"MRT_PROVISION_BASE_M",
+"MRT_LARGE_EXPOSURE_M"
+],
+"RPT": [
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_LARGE_EXPOSURE_M"
+],
+"ファイル": [
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv",
+"large_exposure_<対象月>.csv"
+]
+},
+"中身が変わる・止まる送信ファイルと送り先": [
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）【当局向け】",
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）【当局向け】"
+],
+"テストで流し直すジョブ（実行の順。ジョブネットの順序と番号から）": {
+"件数": 10,
+"先頭": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_050（担保）: PRC_DWH_COLLATERAL［変えるプログラムを呼ぶ］",
+"/CDWH_DAILY/JN_D10_RPT_DAILY/D10_030（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］",
+"/CDWH_MONTH_END/JN_M01_MONTH_START/M01_020（保全配分）: PRC_COLLATERAL_ALLOC［影響の先の表を書く］",
+"…ほか 2 件（省略）"
+]
+},
+"変える対象に付いた既知の指摘（直すついでに確かめる所）": [
+"D9（不具合の可能性）: `DWH_LOAN_CONTRACT.CUST_NO` だけが `NUMBER(10)` で、先頭のゼロが消える。引き継ぎ資料は「顧客番号…",
+"D28（不具合の可能性）: `PKG_CTL_COMMON.START_RUN`（実行開始）は、失敗すると（`CTL_PROC_DATE` に行が無い、など）例外を出…",
+"U15（不明）: `PRC_DWH_COLLATERAL`・`PRC_DWH_GUARANTEE` は、当日分が 1 行でもあれば、残りを全部消す。受け取っ…",
+"U45（不明）: 本番の `CTL_PARAM` の群 `PURGE`（保存期間切れ削除の対象）の行が入力に無く、初期値の SQL の 6 表に入っていない…"
+],
+"【推測】【不明】の印が付いたつながり（人が確かめる所）": {
+"件数": 7,
+"先頭": [
+"（元の表の無い書き） → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:33-62）",
+"MST_PROVISION_RATE → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:36）",
+"RPT_LARGE_EXPOSURE_M → large_exposure_<対象月>.csv【推測】（PKG_FILE_EXPORT、plsql/pkg_file_export.sql:223）",
+"…ほか 2 件（省略）"
+]
+},
+"確かめることの一覧": {
+"件数": 18,
+"先頭": [
+"下流の DWH の表 1 個の値の現新比較（DWH_COLLATERAL_ALLOC）",
+"下流の MRT の表 2 個の値の現新比較（MRT_PROVISION_BASE_M、MRT_LARGE_EXPOSURE_M）",
+"下流の RPT の表 3 個の値の現新比較（RPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_LARGE_EXPOSURE_M）",
+"…ほか 2 件（省略）"
+]
+}
+},
+"道具": "pr_review",
+"対象": "PRC_DWH_COLLATERAL、DWH_COLLATERAL",
+"まとめ": {
+"変える対象": 2,
+"見つからない対象": 0,
+"影響の及ぶ表・ファイル": 9,
+"うち値が流れる": 9,
+"うち条件だけで関わる": 0,
+"列が知識ベースに無い対象": 0,
+"送信ファイル": 3,
+"うち当局向け": 2,
+"流し直すジョブ": 10,
+"既知の指摘": 4,
+"影響の経路の指摘": 56,
+"印の付いたつながり": 7,
+"確かめること": 18
+},
+"影響の経路の指摘": [
+"D2",
+"D6",
+"D7",
+"D9",
+"D13",
+"D14",
+"D17",
+"D21",
+"D22",
+"D23",
+"D24",
+"D25",
+"D28",
+"D34",
+"U2",
+"U9",
+"U10",
+"U13",
+"U15",
+"U16",
+"…ほか 36 件"
+],
+"説明": "通してよいかの判断はしない（決めるのは人）。届き方「値」は値が流れる、「条件」は結合・絞り込みに使われる。",
+"注記": "「DWH_COLLATERAL.担保評価額」という列は知識ベースに無いので、DWH_COLLATERAL（表）として調べた"
+}
+
+--- モデルに渡した入力 2（短くまとめた検索結果。モデルが見たのはこれだけ）
+質問: PRC_DWH_COLLATERAL と DWH_COLLATERAL の担保評価額の持ち方を変える PR です。マージしたら、どのジョブを流し直して、どの帳票を見比べればいいですか
+
+使った道具: pr_review（対象 PRC_DWH_COLLATERAL;DWH_COLLATERAL.担保評価額）
+
+検索結果:
+{
+"スキルが足した事実（道具が数えたもの。数字と名前はここを正とする）": {
+"聞かれた帳票の表（RPT。全部）": {
+"値として届く": [
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_LARGE_EXPOSURE_M"
+]
+},
+"聞かれた流し直すジョブ（実行の順）": {
+"本数": 10,
+"先頭 6 本": [
+"D06_050（担保）",
+"D10_030（書き出し）",
+"M01_020（保全配分）",
+"M03_040（大口与信）",
+"M02_050（引当基礎）",
+"M04_020（自己査定集計）"
+]
+},
+"送信ファイルと送り先": {
+"送信ファイル": 3,
+"うち当局向け": 2,
+"当局向けのファイルと送り先（全部）": [
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）"
+],
+"それ以外の送り先（先頭 2 件）": [
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）"
+]
+},
+"影響の経路の指摘の内訳（通り道の表に付いたもの。既知の指摘とは別）": {
+"合計": 56,
+"不具合の可能性（D）": 14,
+"不明（U）": 18,
+"業務の意図（B）": 24
+}
+},
+"名前の一覧（件数と先頭だけ。全部は別に表示する）": {
+"変える対象（名寄せの結果）": [
+"PRC_DWH_COLLATERAL → PRC_DWH_COLLATERAL（プログラム）",
+"DWH_COLLATERAL.担保評価額 → DWH_COLLATERAL（表）"
+],
+"値として届く先（全部の対象の合計。重複を除く。層ごと）": {
+"DWH": [
+"DWH_COLLATERAL_ALLOC"
+],
+"MRT": [
+"MRT_PROVISION_BASE_M",
+"MRT_LARGE_EXPOSURE_M"
+],
+"RPT": [
+"RPT_SELF_ASSESS_M",
+"RPT_PROVISION_M",
+"RPT_LARGE_EXPOSURE_M"
+],
+"ファイル": [
+"self_assess_<対象月>.csv",
+"provision_<対象月>.csv",
+"large_exposure_<対象月>.csv"
+]
+},
+"中身が変わる・止まる送信ファイルと送り先": [
+"self_assess_<対象月>.csv → 当局報告システム self_assess（月次）（CDWHS04）【当局向け】",
+"provision_<対象月>.csv → リスク管理システム provision（月次）（CDWHS07）",
+"large_exposure_<対象月>.csv → 当局報告システム large_exposure（月次）（CDWHS05）【当局向け】"
+],
+"テストで流し直すジョブ（実行の順。ジョブネットの順序と番号から）": {
+"件数": 10,
+"先頭": [
+"/CDWH_DAILY/JN_D06_DWH_LOAN/D06_050（担保）: PRC_DWH_COLLATERAL［変えるプログラムを呼ぶ］",
+"/CDWH_DAILY/JN_D10_RPT_DAILY/D10_030（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］",
+"/CDWH_MONTH_END/JN_M01_MONTH_START/M01_020（保全配分）: PRC_COLLATERAL_ALLOC［影響の先の表を書く］",
+"…ほか 2 件（省略）"
+]
+},
+"変える対象に付いた既知の指摘（直すついでに確かめる所）": [
+"D9（不具合の可能性）: `DWH_LOAN_CONTRACT.CUST_NO` だけが `NUMBER(10)` で、先頭のゼロが消える。引き継ぎ資料は「顧客番号…",
+"D28（不具合の可能性）: `PKG_CTL_COMMON.START_RUN`（実行開始）は、失敗すると（`CTL_PROC_DATE` に行が無い、など）例外を出…",
+"U15（不明）: `PRC_DWH_COLLATERAL`・`PRC_DWH_GUARANTEE` は、当日分が 1 行でもあれば、残りを全部消す。受け取っ…",
+"U45（不明）: 本番の `CTL_PARAM` の群 `PURGE`（保存期間切れ削除の対象）の行が入力に無く、初期値の SQL の 6 表に入っていない…"
+],
+"【推測】【不明】の印が付いたつながり（人が確かめる所）": {
+"件数": 7,
+"先頭": [
+"（元の表の無い書き） → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:33-62）",
+"MST_PROVISION_RATE → RPT_PROVISION_M【推測】（PRC_RPT_PROVISION、plsql/prc_rpt_provision.sql:36）",
+"RPT_LARGE_EXPOSURE_M → large_exposure_<対象月>.csv【推測】（PKG_FILE_EXPORT、plsql/pkg_file_export.sql:223）",
+"…ほか 2 件（省略）"
+]
+},
+"確かめることの一覧": {
+"件数": 18,
+"先頭": [
+"下流の DWH の表 1 個の値の現新比較（DWH_COLLATERAL_ALLOC）",
+"下流の MRT の表 2 個の値の現新比較（MRT_PROVISION_BASE_M、MRT_LARGE_EXPOSURE_M）",
+"下流の RPT の表 3 個の値の現新比較（RPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_LARGE_EXPOSURE_M）",
+"…ほか 2 件（省略）"
+]
+}
+},
+"道具": "pr_review",
+"対象": "PRC_DWH_COLLATERAL、DWH_COLLATERAL",
+"まとめ": {
+"変える対象": 2,
+"見つからない対象": 0,
+"影響の及ぶ表・ファイル": 9,
+"うち値が流れる": 9,
+"うち条件だけで関わる": 0,
+"列が知識ベースに無い対象": 0,
+"送信ファイル": 3,
+"うち当局向け": 2,
+"流し直すジョブ": 10,
+"既知の指摘": 4,
+"影響の経路の指摘": 56,
+"印の付いたつながり": 7,
+"確かめること": 18
+},
+"説明": "通してよいかの判断はしない（決めるのは人）。届き方「値」は値が流れる、「条件」は結合・絞り込みに使われる。",
+"注記": "「DWH_COLLATERAL.担保評価額」という列は知識ベースに無いので、DWH_COLLATERAL（表）として調べた"
+}
+
+--- 答え A（渡した入力は 1）
+- 変える対象 2 つ（見つからない対象 0）から、影響の及ぶ表・ファイルは 9 個（すべて値が流れる）で、流し直すジョブは 10 本です（D06_050 の担保、M01_020 の保全配分など）。
+- 「DWH_COLLATERAL.担保評価額」という列は知識ベースに無いため、DWH_COLLATERAL の表として調べた結果です。
+- 送信ファイルは 3 本で、うち当局向けが 2 本（self_assess_<対象月>.csv・large_exposure_<対象月>.csv）あります。見比べる帳票は RPT_SELF_ASSESS_M・RPT_PROVISION_M・RPT_LARGE_EXPOSURE_M です。
+- 既知の指摘は 4 件（D9・D28・U15・U45）、影響の経路の指摘は 56 件です。
+- 【推測】の印が付いたつながりが 7 件（RPT_PROVISION_M への書きなど）あり、人が確かめる必要があります。確かめることは 18 件で、通してよいかは人が判断してください。
+
+--- 答え B（渡した入力は 2）
+結論: DWH_COLLATERAL.担保評価額 という列は知識ベースに無いので、DWH_COLLATERAL（表）として調べています。見比べる帳票の表は値として届く RPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_LARGE_EXPOSURE_M（条件として効くものは無し）、流し直すジョブは D06_050、D10_030、M01_020、M03_040、M02_050、M04_020 ほか全 10 本です。
+影響の広さ: 影響の及ぶ表・ファイルは 9 件（値が流れる 9 件、条件だけで関わる 0 件）、流し直すジョブは 10 本です。
+送り先: 送信ファイルは 3 件で、うち当局向けは 2 件です。self_assess_<対象月>.csv、large_exposure_<対象月>.csv です。
+既知の指摘: 変える対象に付いた指摘は 4 件です。D9（不具合の可能性）、D28（不具合の可能性）、U15（不明）が見えており、ほかは下の一覧です。
+確かでない所: 【推測】【不明】の印が付いたつながりは 7 件です。
+確かめること: 下流の DWH の表 DWH_COLLATERAL_ALLOC の値の現新比較、下流の MRT の表 2 個（MRT_PROVISION_BASE_M、MRT_LARGE_EXPOSURE_M）の値の現新比較です。全部で 18 件あり、下の一覧に出ています。
+
+--- 答え C（渡した入力は 2）
+結論: 流し直すジョブはD06_050（担保）、D10_030（書き出し）、M01_020（保全配分）、M03_040（大口与信）、M02_050（引当基礎）、M04_020（自己査定集計）の計10本です。帳票の表は、値として届くRPT_SELF_ASSESS_M、RPT_PROVISION_M、RPT_LARGE_EXPOSURE_Mを見比べてください。
+影響の広さ: 影響の及ぶ表・ファイルは9件（値が流れる9件、条件だけで関わる0件）、流し直すジョブは10本です。
+送り先: 送信ファイルは3件で、うち当局向けは2件です。self_assess_<対象月>.csv、large_exposure_<対象月>.csv
+既知の指摘: 変える対象に付いた指摘は4件です。D9（不具合の可能性）、D28（不具合の可能性）、U15（不明）、ほかは下の一覧
+確かでない所: 【推測】【不明】の印が付いたつながりは7件です。
+確かめること: 下流の DWH の表 1 個の値の現新比較（DWH_COLLATERAL_ALLOC）をしてください。下流の MRT の表 2 個の値の現新比較（MRT_PROVISION_BASE_M、MRT_LARGE_EXPOSURE_M）をしてください。全部で18件あり、下の一覧に出ています。
+
+--- 答え D（渡した入力は 1）
+流し直すジョブは10件、見比べる帳票（送信ファイル）は3件あります。
+影響範囲には当局向けの送信ファイルが2件含まれており、注意が必要です。
+【推測】や【不明】の印が付いたつながりが7件あるため、人の確認が必要です。
+既知の指摘として、D9、D28（不具合の可能性）、U15、U45（不明）の4件があります。
+
+流し直すジョブ（10件）：
+- /CDWH_DAILY/JN_D06_DWH_LOAN/D06_050（担保）: PRC_DWH_COLLATERAL［変えるプログラムを呼ぶ］
+- /CDWH_DAILY/JN_D10_RPT_DAILY/D10_030（書き出し）: PKG_FILE_EXPORT［影響の先の表を書く］
+- /CDWH_MONTH_END/JN_M01_MONTH_START/M01_020（保全配分）: PRC_COLLATERAL_ALLOC［影響の先の表を書く］
+- …ほか 7 件
+
+見比べる帳票（送信ファイル）：
+- self_assess_<対象月>.csv（当局報告システム self_assess（月次）（CDWHS04）【当局向け】）
+- provision_<対象月>.csv（リスク管理システム provision（月次）（CDWHS07））
+- large_exposure_<対象月>.csv（当局報告システム large_exposure（月次）（CDWHS05）【当局向け】）

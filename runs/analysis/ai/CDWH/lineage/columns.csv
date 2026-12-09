@@ -1,0 +1,788 @@
+dataset,column,ordinal,data_type,nullable,key,logical_name,logical_mark,evidence
+MST_PRODUCT,PRODUCT_CD,1,VARCHAR2(6),N,PK,"融資商品コード",事実,ddl/01_mst.sql:30
+MST_PRODUCT,PRODUCT_NAME,2,VARCHAR2(80),N,,"商品名",事実,ddl/01_mst.sql:31
+MST_PRODUCT,LOAN_CATEGORY,3,VARCHAR2(2),N,,"貸出区分（01:証書貸付 02:手形貸付 03:当座貸越 04:住宅ローン 05:カードローン）",事実,ddl/01_mst.sql:32
+MST_PRODUCT,CORP_INDIV_KBN,4,VARCHAR2(1),N,,"法人個人区分（1:法人 2:個人）",事実,ddl/01_mst.sql:33
+MST_PRODUCT,REPAY_METHOD,5,VARCHAR2(2),Y,,"返済方法（01:元金均等 02:元利均等 03:期日一括）",事実,ddl/01_mst.sql:34
+MST_PRODUCT,RATE_TYPE,6,VARCHAR2(1),Y,,"金利種別（1:固定 2:変動）",事実,ddl/01_mst.sql:35
+MST_PRODUCT,VALID_FROM,7,DATE,N,,"適用開始日",事実,ddl/01_mst.sql:36
+MST_PRODUCT,VALID_TO,8,DATE,N,,"適用終了日",事実,ddl/01_mst.sql:37
+MST_PRODUCT,UPD_TS,9,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:38
+MST_INDUSTRY,INDUSTRY_CD,1,VARCHAR2(4),N,PK,"業種コード",事実,ddl/01_mst.sql:53
+MST_INDUSTRY,INDUSTRY_NAME,2,VARCHAR2(100),N,,"業種名",事実,ddl/01_mst.sql:54
+MST_INDUSTRY,MAJOR_CD,3,VARCHAR2(1),N,,"大分類コード",事実,ddl/01_mst.sql:55
+MST_INDUSTRY,MIDDLE_CD,4,VARCHAR2(2),Y,,"中分類コード",事実,ddl/01_mst.sql:56
+MST_INDUSTRY,REPORT_INDUSTRY_CD,5,VARCHAR2(3),N,,"報告用業種区分",事実,ddl/01_mst.sql:57
+MST_INDUSTRY,REPORT_INDUSTRY_NAME,6,VARCHAR2(100),N,,"報告用業種名",事実,ddl/01_mst.sql:58
+MST_INDUSTRY,UPD_TS,7,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:59
+MST_DELINQ_CLASS,DELINQ_CLASS,1,VARCHAR2(1),N,PK,"延滞区分（0:延滞なし 1:1か月未満 2:1か月以上3か月未満 3:3か月以上6か月未満 4:6か月以上）",事実,ddl/01_mst.sql:72
+MST_DELINQ_CLASS,CLASS_NAME,2,VARCHAR2(40),N,,"区分名",事実,ddl/01_mst.sql:73
+MST_DELINQ_CLASS,FROM_MONTHS,3,NUMBER(3),N,,"延滞月数（以上）",事実,ddl/01_mst.sql:74
+MST_DELINQ_CLASS,TO_MONTHS,4,NUMBER(3),Y,,"延滞月数（未満。NULL は上限なし）",事実,ddl/01_mst.sql:75
+MST_DELINQ_CLASS,SORT_NO,5,NUMBER(3),N,,"表示順",事実,ddl/01_mst.sql:76
+MST_DELINQ_CLASS,UPD_TS,6,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:77
+MST_OBLIGOR_CLASS,OBLIGOR_CLASS,1,VARCHAR2(2),N,PK,"債務者区分（10:正常先 20:その他要注意先 30:要管理先 40:破綻懸念先 50:実質破綻先 60:破綻先）",事実,ddl/01_mst.sql:89
+MST_OBLIGOR_CLASS,CLASS_NAME,2,VARCHAR2(40),N,,"区分名",事実,ddl/01_mst.sql:90
+MST_OBLIGOR_CLASS,DISCLOSURE_CLASS,3,VARCHAR2(1),N,,"開示債権区分（1:破産更生等 2:危険 3:要管理 4:正常）",事実,ddl/01_mst.sql:91
+MST_OBLIGOR_CLASS,SORT_NO,4,NUMBER(3),N,,"表示順",事実,ddl/01_mst.sql:92
+MST_OBLIGOR_CLASS,UPD_TS,5,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:93
+MST_PROVISION_RATE,OBLIGOR_CLASS,1,VARCHAR2(2),N,PK,"債務者区分",事実,ddl/01_mst.sql:104
+MST_PROVISION_RATE,APPLY_FROM,2,DATE,N,PK,"適用開始日",事実,ddl/01_mst.sql:105
+MST_PROVISION_RATE,APPLY_TO,3,DATE,N,,"適用終了日",事実,ddl/01_mst.sql:106
+MST_PROVISION_RATE,PROVISION_RATE,4,"NUMBER(5,2)",N,,"引当率（小数で保持。例: 0.85% は 0.0085）",事実,ddl/01_mst.sql:107
+MST_PROVISION_RATE,RATE_BASIS,5,VARCHAR2(1),N,,"算定基礎（1:未保全額 2:債権額）",事実,ddl/01_mst.sql:108
+MST_PROVISION_RATE,UPD_TS,6,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:109
+MST_CALENDAR,CAL_DATE,1,DATE,N,PK,"暦日",事実,ddl/01_mst.sql:122
+MST_CALENDAR,BIZ_DAY_FLG,2,CHAR(1),N,,"営業日フラグ（1:営業日）",事実,ddl/01_mst.sql:123
+MST_CALENDAR,PREV_BIZ_DATE,3,DATE,N,,"前営業日",事実,ddl/01_mst.sql:124
+MST_CALENDAR,NEXT_BIZ_DATE,4,DATE,N,,"翌営業日",事実,ddl/01_mst.sql:125
+MST_CALENDAR,MONTH_END_BIZ_FLG,5,CHAR(1),N,,"月末営業日フラグ（1:その月の最終営業日）",事実,ddl/01_mst.sql:126
+MST_CALENDAR,BIZ_DAY_SEQ_IN_MONTH,6,NUMBER(2),Y,,"月内の営業日の通番（第n営業日）",事実,ddl/01_mst.sql:127
+MST_CALENDAR,HOLIDAY_NAME,7,VARCHAR2(40),Y,,"休日名",事実,ddl/01_mst.sql:128
+MST_CODE,CODE_TYPE,1,VARCHAR2(20),N,PK,"コード種別",事実,ddl/01_mst.sql:141
+MST_CODE,CODE_VALUE,2,VARCHAR2(20),N,PK,"コード値",事実,ddl/01_mst.sql:142
+MST_CODE,CODE_NAME,3,VARCHAR2(100),N,,"名称",事実,ddl/01_mst.sql:143
+MST_CODE,SORT_NO,4,NUMBER(5),Y,,"表示順",事実,ddl/01_mst.sql:144
+MST_CODE,VALID_FLG,5,CHAR(1),N,,"有効フラグ",事実,ddl/01_mst.sql:145
+MST_CODE,UPD_TS,6,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:146
+MST_REPORT_ITEM,REPORT_ID,1,VARCHAR2(10),N,PK,"報告ID",事実,ddl/01_mst.sql:158
+MST_REPORT_ITEM,ITEM_NO,2,NUMBER(4),N,PK,"項目番号",事実,ddl/01_mst.sql:159
+MST_REPORT_ITEM,ITEM_CD,3,VARCHAR2(20),N,,"項目コード",事実,ddl/01_mst.sql:160
+MST_REPORT_ITEM,ITEM_NAME,4,VARCHAR2(200),N,,"項目名",事実,ddl/01_mst.sql:161
+MST_REPORT_ITEM,ITEM_FORMAT,5,VARCHAR2(20),Y,,"出力書式",事実,ddl/01_mst.sql:162
+MST_REPORT_ITEM,UNIT_KBN,6,VARCHAR2(1),Y,,"単位区分（1:円 2:千円 3:百万円 4:件 5:%）",事実,ddl/01_mst.sql:163
+MST_REPORT_ITEM,UPD_TS,7,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:164
+MST_COLLATERAL_TYPE,COLLATERAL_TYPE_CD,1,VARCHAR2(3),N,PK,"担保種類コード",事実,ddl/01_mst.sql:177
+MST_COLLATERAL_TYPE,TYPE_NAME,2,VARCHAR2(60),N,,"担保種類名",事実,ddl/01_mst.sql:178
+MST_COLLATERAL_TYPE,HAIRCUT_RATE,3,"NUMBER(5,4)",N,,"掛目（評価額に乗じる率。例: 70% は 0.7000）",事実,ddl/01_mst.sql:179
+MST_COLLATERAL_TYPE,PRIORITY,4,NUMBER(2),N,,"保全充当順位",事実,ddl/01_mst.sql:180
+MST_COLLATERAL_TYPE,UPD_TS,5,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:181
+MST_BRANCH,BRANCH_CD,1,VARCHAR2(4),N,PK,"店番",事実,ddl/01_mst.sql:9
+MST_BRANCH,BRANCH_NAME,2,VARCHAR2(60),N,,"店名",事実,ddl/01_mst.sql:10
+MST_BRANCH,AREA_CD,3,VARCHAR2(2),Y,,"地区コード",事実,ddl/01_mst.sql:11
+MST_BRANCH,BRANCH_TYPE,4,VARCHAR2(1),N,,"店舗種別（1:本店 2:支店 3:出張所）",事実,ddl/01_mst.sql:12
+MST_BRANCH,PARENT_BRANCH_CD,5,VARCHAR2(4),Y,,"母店の店番（出張所のみ）",事実,ddl/01_mst.sql:13
+MST_BRANCH,OPEN_DATE,6,DATE,Y,,"開設日",事実,ddl/01_mst.sql:14
+MST_BRANCH,CLOSE_DATE,7,DATE,Y,,"廃止日",事実,ddl/01_mst.sql:15
+MST_BRANCH,UPD_TS,8,TIMESTAMP,N,,"更新日時",事実,ddl/01_mst.sql:16
+CTL_PARAM,PARAM_GROUP,1,VARCHAR2(30),N,PK,"パラメータ群",事実,ddl/02_ctl.sql:120
+CTL_PARAM,PARAM_KEY,2,VARCHAR2(60),N,PK,"キー",事実,ddl/02_ctl.sql:121
+CTL_PARAM,PARAM_VALUE,3,VARCHAR2(400),Y,,"値",事実,ddl/02_ctl.sql:122
+CTL_PARAM,REMARKS,4,VARCHAR2(200),Y,,"備考",事実,ddl/02_ctl.sql:123
+CTL_PARAM,UPD_TS,5,TIMESTAMP,N,,"更新日時",事実,ddl/02_ctl.sql:124
+STG_SIN_RATING_EXT,CUST_NO,1,VARCHAR2(10),Y,,"顧客番号",事実,ddl/03_stg.sql:304
+STG_SIN_RATING_EXT,BASE_YM,2,VARCHAR2(6),Y,,"基準年月（YYYYMM）",事実,ddl/03_stg.sql:305
+STG_SIN_RATING_EXT,OBLIGOR_CLASS,3,VARCHAR2(2),Y,,"債務者区分",事実,ddl/03_stg.sql:306
+STG_SIN_RATING_EXT,PREV_OBLIGOR_CLASS,4,VARCHAR2(2),Y,,"前回債務者区分",事実,ddl/03_stg.sql:307
+STG_SIN_RATING_EXT,ASSESS_YMD,5,VARCHAR2(8),Y,,"査定日（YYYYMMDD）",事実,ddl/03_stg.sql:308
+STG_SIN_RATING_EXT,ASSESSOR_ID,6,VARCHAR2(8),Y,,"査定者ID",事実,ddl/03_stg.sql:309
+STG_SIN_RATING_EXT,RESTRUCT_KBN,7,VARCHAR2(1),Y,,"条件緩和区分",事実,ddl/03_stg.sql:310
+STG_SIN_RATING_EXT,REMARKS,8,VARCHAR2(200),Y,,"備考",事実,ddl/03_stg.sql:311
+CTL_PROC_DATE,SYSTEM_ID,1,VARCHAR2(10),N,PK,"システムID",事実,ddl/02_ctl.sql:9
+CTL_PROC_DATE,PROC_DATE,2,DATE,N,,"処理日",事実,ddl/02_ctl.sql:10
+CTL_PROC_DATE,PREV_PROC_DATE,3,DATE,N,,"前回処理日",事実,ddl/02_ctl.sql:11
+CTL_PROC_DATE,NEXT_PROC_DATE,4,DATE,N,,"次回処理日",事実,ddl/02_ctl.sql:12
+CTL_PROC_DATE,MONTH_END_FLG,5,CHAR(1),N,,"月末処理日フラグ（1:月末営業日）",事実,ddl/02_ctl.sql:13
+CTL_PROC_DATE,PROC_MONTH,6,DATE,N,,"月次処理の対象月（月初日）",事実,ddl/02_ctl.sql:14
+CTL_PROC_DATE,UPD_TS,7,TIMESTAMP,N,,"更新日時",事実,ddl/02_ctl.sql:15
+STG_CIF_CUSTOMER,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:9
+STG_CIF_CUSTOMER,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:10
+STG_CIF_CUSTOMER,CUST_NO,3,VARCHAR2(10),N,,"顧客番号（10桁、先頭ゼロあり）",事実,ddl/03_stg.sql:11
+STG_CIF_CUSTOMER,CUST_KBN,4,VARCHAR2(1),N,,"個人法人区分（1:法人 2:個人 3:個人事業主）",事実,ddl/03_stg.sql:12
+STG_CIF_CUSTOMER,CUST_NAME_KANJI,5,VARCHAR2(120),Y,,"氏名・名称（漢字）",事実,ddl/03_stg.sql:13
+STG_CIF_CUSTOMER,CUST_NAME_KANA,6,VARCHAR2(120),Y,,"氏名・名称（カナ）",事実,ddl/03_stg.sql:14
+STG_CIF_CUSTOMER,BIRTH_YMD,7,VARCHAR2(8),Y,,"生年月日・設立日（YYYYMMDD）",事実,ddl/03_stg.sql:15
+STG_CIF_CUSTOMER,GENDER_CD,8,VARCHAR2(1),Y,,"性別コード",事実,ddl/03_stg.sql:16
+STG_CIF_CUSTOMER,INDUSTRY_CD,9,VARCHAR2(4),Y,,"業種コード",事実,ddl/03_stg.sql:17
+STG_CIF_CUSTOMER,MAIN_BRANCH_CD,10,VARCHAR2(4),Y,,"主管店番",事実,ddl/03_stg.sql:18
+STG_CIF_CUSTOMER,CORP_NO,11,VARCHAR2(13),Y,,"法人番号",事実,ddl/03_stg.sql:19
+STG_CIF_CUSTOMER,EMPLOYEE_CNT,12,VARCHAR2(7),Y,,"従業員数",事実,ddl/03_stg.sql:20
+STG_CIF_CUSTOMER,ANNUAL_SALES,13,VARCHAR2(15),Y,,"年商（円）",事実,ddl/03_stg.sql:21
+STG_CIF_CUSTOMER,OPEN_YMD,14,VARCHAR2(8),Y,,"取引開始日（YYYYMMDD）",事実,ddl/03_stg.sql:22
+STG_CIF_CUSTOMER,DECEASED_FLG,15,VARCHAR2(1),Y,,"死亡・解散フラグ",事実,ddl/03_stg.sql:23
+STG_CIF_CUSTOMER,UPD_YMD,16,VARCHAR2(8),Y,,"更新日（YYYYMMDD）",事実,ddl/03_stg.sql:24
+STG_CIF_ADDRESS,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:45
+STG_CIF_ADDRESS,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:46
+STG_CIF_ADDRESS,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:47
+STG_CIF_ADDRESS,ADDR_SEQ,4,VARCHAR2(2),N,,"住所連番（01:主たる住所）",事実,ddl/03_stg.sql:48
+STG_CIF_ADDRESS,ZIP_CD,5,VARCHAR2(7),Y,,"郵便番号",事実,ddl/03_stg.sql:49
+STG_CIF_ADDRESS,ADDRESS1,6,VARCHAR2(200),Y,,"住所1（都道府県・市区町村）",事実,ddl/03_stg.sql:50
+STG_CIF_ADDRESS,ADDRESS2,7,VARCHAR2(200),Y,,"住所2（番地・建物）",事実,ddl/03_stg.sql:51
+STG_CIF_ADDRESS,TEL_NO,8,VARCHAR2(15),Y,,"電話番号",事実,ddl/03_stg.sql:52
+STG_CIF_ADDRESS,MOBILE_NO,9,VARCHAR2(15),Y,,"携帯電話番号",事実,ddl/03_stg.sql:53
+STG_CIF_ADDRESS,EMAIL,10,VARCHAR2(256),Y,,"メールアドレス",事実,ddl/03_stg.sql:54
+STG_CIF_ADDRESS,WORKPLACE_NAME,11,VARCHAR2(120),Y,,"勤務先名",事実,ddl/03_stg.sql:55
+STG_CIF_ADDRESS,UPD_YMD,12,VARCHAR2(8),Y,,"更新日（YYYYMMDD）",事実,ddl/03_stg.sql:56
+STG_CIF_GROUP,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:73
+STG_CIF_GROUP,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:74
+STG_CIF_GROUP,GROUP_CD,3,VARCHAR2(8),N,,"グループコード",事実,ddl/03_stg.sql:75
+STG_CIF_GROUP,GROUP_NAME,4,VARCHAR2(120),Y,,"グループ名",事実,ddl/03_stg.sql:76
+STG_CIF_GROUP,CUST_NO,5,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:77
+STG_CIF_GROUP,ROLE_KBN,6,VARCHAR2(1),Y,,"親子区分（1:親 2:子 3:実質同一）",事実,ddl/03_stg.sql:78
+STG_CIF_GROUP,EFF_FROM_YMD,7,VARCHAR2(8),N,,"有効開始日（YYYYMMDD）",事実,ddl/03_stg.sql:79
+STG_CIF_GROUP,EFF_TO_YMD,8,VARCHAR2(8),Y,,"有効終了日（YYYYMMDD、空欄は無期限）",事実,ddl/03_stg.sql:80
+STG_LN_CONTRACT,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:93
+STG_LN_CONTRACT,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:94
+STG_LN_CONTRACT,LOAN_NO,3,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:95
+STG_LN_CONTRACT,CUST_NO,4,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:96
+STG_LN_CONTRACT,BRANCH_CD,5,VARCHAR2(4),N,,"取扱店番",事実,ddl/03_stg.sql:97
+STG_LN_CONTRACT,PRODUCT_CD,6,VARCHAR2(6),N,,"融資商品コード",事実,ddl/03_stg.sql:98
+STG_LN_CONTRACT,CONTRACT_YMD,7,VARCHAR2(8),Y,,"契約日（YYYYMMDD）",事実,ddl/03_stg.sql:99
+STG_LN_CONTRACT,MATURITY_YMD,8,VARCHAR2(8),Y,,"最終期日（YYYYMMDD）",事実,ddl/03_stg.sql:100
+STG_LN_CONTRACT,CONTRACT_AMT,9,VARCHAR2(15),Y,,"契約金額（円）",事実,ddl/03_stg.sql:101
+STG_LN_CONTRACT,RATE,10,VARCHAR2(9),Y,,"適用金利（%、小数点以下5桁）",事実,ddl/03_stg.sql:102
+STG_LN_CONTRACT,REPAY_METHOD,11,VARCHAR2(2),Y,,"返済方法",事実,ddl/03_stg.sql:103
+STG_LN_CONTRACT,REPAY_DAY,12,VARCHAR2(2),Y,,"約定返済日（31は月末）",事実,ddl/03_stg.sql:104
+STG_LN_CONTRACT,RESTRUCT_FLG,13,VARCHAR2(1),Y,,"条件変更フラグ（1:貸出条件緩和あり）",事実,ddl/03_stg.sql:105
+STG_LN_CONTRACT,STATUS_CD,14,VARCHAR2(2),Y,,"契約状態（10:実行中 90:完済 99:取消）",事実,ddl/03_stg.sql:106
+STG_LN_CONTRACT,CLOSE_YMD,15,VARCHAR2(8),Y,,"完済日（YYYYMMDD）",事実,ddl/03_stg.sql:107
+STG_LN_CONTRACT,UPD_YMD,16,VARCHAR2(8),Y,,"更新日（YYYYMMDD）",事実,ddl/03_stg.sql:108
+STG_LN_BALANCE,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:129
+STG_LN_BALANCE,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:130
+STG_LN_BALANCE,LOAN_NO,3,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:131
+STG_LN_BALANCE,BASE_YMD,4,VARCHAR2(8),N,,"基準日（YYYYMMDD）",事実,ddl/03_stg.sql:132
+STG_LN_BALANCE,PRINCIPAL_BAL,5,VARCHAR2(15),Y,,"元金残高（円）",事実,ddl/03_stg.sql:133
+STG_LN_BALANCE,ACCRUED_INT,6,VARCHAR2(15),Y,,"未収利息（円）",事実,ddl/03_stg.sql:134
+STG_LN_BALANCE,LAST_REPAY_YMD,7,VARCHAR2(8),Y,,"最終入金日（YYYYMMDD）",事実,ddl/03_stg.sql:135
+STG_LN_BALANCE,NEXT_DUE_YMD,8,VARCHAR2(8),Y,,"次回約定日（YYYYMMDD）",事実,ddl/03_stg.sql:136
+STG_LN_REPAY_SCHED,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:149
+STG_LN_REPAY_SCHED,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:150
+STG_LN_REPAY_SCHED,LOAN_NO,3,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:151
+STG_LN_REPAY_SCHED,SCHED_NO,4,VARCHAR2(4),N,,"回次",事実,ddl/03_stg.sql:152
+STG_LN_REPAY_SCHED,DUE_YMD,5,VARCHAR2(8),N,,"約定日（YYYYMMDD）",事実,ddl/03_stg.sql:153
+STG_LN_REPAY_SCHED,SCHED_PRINCIPAL,6,VARCHAR2(15),Y,,"約定元金（円）",事実,ddl/03_stg.sql:154
+STG_LN_REPAY_SCHED,SCHED_INTEREST,7,VARCHAR2(15),Y,,"約定利息（円）",事実,ddl/03_stg.sql:155
+STG_LN_REPAY_SCHED,UPD_YMD,8,VARCHAR2(8),Y,,"更新日（YYYYMMDD）",事実,ddl/03_stg.sql:156
+STG_LN_REPAY_RESULT,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:169
+STG_LN_REPAY_RESULT,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:170
+STG_LN_REPAY_RESULT,LOAN_NO,3,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:171
+STG_LN_REPAY_RESULT,SCHED_NO,4,VARCHAR2(4),N,,"回次",事実,ddl/03_stg.sql:172
+STG_LN_REPAY_RESULT,PAY_YMD,5,VARCHAR2(8),N,,"入金日（YYYYMMDD）",事実,ddl/03_stg.sql:173
+STG_LN_REPAY_RESULT,TXN_SEQ,6,VARCHAR2(10),N,,"取引通番",事実,ddl/03_stg.sql:174
+STG_LN_REPAY_RESULT,PAY_PRINCIPAL,7,VARCHAR2(15),Y,,"入金元金（円）",事実,ddl/03_stg.sql:175
+STG_LN_REPAY_RESULT,PAY_INTEREST,8,VARCHAR2(15),Y,,"入金利息（円）",事実,ddl/03_stg.sql:176
+STG_LN_REPAY_RESULT,PAY_PENALTY,9,VARCHAR2(15),Y,,"入金損害金（円）",事実,ddl/03_stg.sql:177
+STG_LN_REPAY_RESULT,PAY_ACC_NO,10,VARCHAR2(10),Y,,"引落口座番号",事実,ddl/03_stg.sql:178
+STG_LN_COLLATERAL,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:193
+STG_LN_COLLATERAL,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:194
+STG_LN_COLLATERAL,COLLATERAL_NO,3,VARCHAR2(12),N,,"担保番号",事実,ddl/03_stg.sql:195
+STG_LN_COLLATERAL,LOAN_NO,4,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:196
+STG_LN_COLLATERAL,CUST_NO,5,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:197
+STG_LN_COLLATERAL,COLLATERAL_TYPE_CD,6,VARCHAR2(3),N,,"担保種類コード",事実,ddl/03_stg.sql:198
+STG_LN_COLLATERAL,APPRAISAL_AMT,7,VARCHAR2(15),Y,,"評価額（円）",事実,ddl/03_stg.sql:199
+STG_LN_COLLATERAL,APPRAISAL_YMD,8,VARCHAR2(8),Y,,"評価日（YYYYMMDD）",事実,ddl/03_stg.sql:200
+STG_LN_COLLATERAL,PRIORITY_RANK,9,VARCHAR2(2),Y,,"順位",事実,ddl/03_stg.sql:201
+STG_LN_COLLATERAL,SENIOR_CLAIM_AMT,10,VARCHAR2(15),Y,,"先順位債権額（円）",事実,ddl/03_stg.sql:202
+STG_LN_COLLATERAL,LOCATION,11,VARCHAR2(200),Y,,"物件所在地",事実,ddl/03_stg.sql:203
+STG_LN_GUARANTEE,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:219
+STG_LN_GUARANTEE,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:220
+STG_LN_GUARANTEE,GUARANTEE_NO,3,VARCHAR2(12),N,,"保証番号",事実,ddl/03_stg.sql:221
+STG_LN_GUARANTEE,LOAN_NO,4,VARCHAR2(14),N,,"貸出番号",事実,ddl/03_stg.sql:222
+STG_LN_GUARANTEE,GUARANTOR_KBN,5,VARCHAR2(1),N,,"保証人区分（1:保証会社 2:個人 3:法人）",事実,ddl/03_stg.sql:223
+STG_LN_GUARANTEE,GUARANTOR_CUST_NO,6,VARCHAR2(10),Y,,"保証人顧客番号",事実,ddl/03_stg.sql:224
+STG_LN_GUARANTEE,GUARANTOR_NAME,7,VARCHAR2(120),Y,,"保証人氏名・名称",事実,ddl/03_stg.sql:225
+STG_LN_GUARANTEE,GUARANTEE_AMT,8,VARCHAR2(15),Y,,"保証金額（円）",事実,ddl/03_stg.sql:226
+STG_LN_GUARANTEE,GUARANTEE_CO_CD,9,VARCHAR2(4),Y,,"保証会社コード",事実,ddl/03_stg.sql:227
+STG_LN_GUARANTEE,EFF_FROM_YMD,10,VARCHAR2(8),Y,,"保証開始日（YYYYMMDD）",事実,ddl/03_stg.sql:228
+STG_LN_GUARANTEE,EFF_TO_YMD,11,VARCHAR2(8),Y,,"保証終了日（YYYYMMDD）",事実,ddl/03_stg.sql:229
+STG_ACC_BALANCE,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:245
+STG_ACC_BALANCE,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:246
+STG_ACC_BALANCE,ACC_NO,3,VARCHAR2(10),N,,"口座番号（店番＋科目＋口座）",事実,ddl/03_stg.sql:247
+STG_ACC_BALANCE,BRANCH_CD,4,VARCHAR2(4),N,,"店番",事実,ddl/03_stg.sql:248
+STG_ACC_BALANCE,SUBJECT_CD,5,VARCHAR2(2),N,,"科目コード（01:普通 02:当座 03:定期 04:貯蓄）",事実,ddl/03_stg.sql:249
+STG_ACC_BALANCE,CUST_NO,6,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:250
+STG_ACC_BALANCE,BALANCE,7,VARCHAR2(15),Y,,"残高（円）",事実,ddl/03_stg.sql:251
+STG_ACC_BALANCE,OPEN_YMD,8,VARCHAR2(8),Y,,"開設日（YYYYMMDD）",事実,ddl/03_stg.sql:252
+STG_ACC_BALANCE,CLOSE_YMD,9,VARCHAR2(8),Y,,"解約日（YYYYMMDD）",事実,ddl/03_stg.sql:253
+STG_ACC_BALANCE,DORMANT_FLG,10,VARCHAR2(1),Y,,"睡眠フラグ",事実,ddl/03_stg.sql:254
+STG_ACC_TXN,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:269
+STG_ACC_TXN,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:270
+STG_ACC_TXN,ACC_NO,3,VARCHAR2(10),N,,"口座番号",事実,ddl/03_stg.sql:271
+STG_ACC_TXN,TXN_YMD,4,VARCHAR2(8),N,,"取引日（YYYYMMDD）",事実,ddl/03_stg.sql:272
+STG_ACC_TXN,TXN_SEQ,5,VARCHAR2(10),N,,"取引通番",事実,ddl/03_stg.sql:273
+STG_ACC_TXN,DR_CR_KBN,6,VARCHAR2(1),N,,"入出金区分（1:入金 2:出金）",事実,ddl/03_stg.sql:274
+STG_ACC_TXN,TXN_AMT,7,VARCHAR2(15),Y,,"取引金額（円）",事実,ddl/03_stg.sql:275
+STG_ACC_TXN,BALANCE_AFTER,8,VARCHAR2(15),Y,,"取引後残高（円）",事実,ddl/03_stg.sql:276
+STG_ACC_TXN,TXN_CD,9,VARCHAR2(3),Y,,"取引コード",事実,ddl/03_stg.sql:277
+STG_ACC_TXN,COUNTERPARTY_NAME,10,VARCHAR2(120),Y,,"相手先名",事実,ddl/03_stg.sql:278
+STG_ACC_TXN,MEMO,11,VARCHAR2(60),Y,,"摘要",事実,ddl/03_stg.sql:279
+STG_SIN_RATING,PROC_DATE,1,DATE,N,,"処理日",事実,ddl/03_stg.sql:330
+STG_SIN_RATING,LOAD_SEQ,2,NUMBER(10),N,,"取込レコード番号",事実,ddl/03_stg.sql:331
+STG_SIN_RATING,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/03_stg.sql:332
+STG_SIN_RATING,BASE_YM,4,VARCHAR2(6),N,,"基準年月（YYYYMM）",事実,ddl/03_stg.sql:333
+STG_SIN_RATING,OBLIGOR_CLASS,5,VARCHAR2(2),N,,"債務者区分",事実,ddl/03_stg.sql:334
+STG_SIN_RATING,PREV_OBLIGOR_CLASS,6,VARCHAR2(2),Y,,"前回債務者区分",事実,ddl/03_stg.sql:335
+STG_SIN_RATING,ASSESS_YMD,7,VARCHAR2(8),Y,,"査定日（YYYYMMDD）",事実,ddl/03_stg.sql:336
+STG_SIN_RATING,ASSESSOR_ID,8,VARCHAR2(8),Y,,"査定者ID",事実,ddl/03_stg.sql:337
+STG_SIN_RATING,RESTRUCT_KBN,9,VARCHAR2(1),Y,,"条件緩和区分",事実,ddl/03_stg.sql:338
+STG_SIN_RATING,REMARKS,10,VARCHAR2(200),Y,,"備考",事実,ddl/03_stg.sql:339
+DWH_CREDIT_GROUP,GROUP_CD,1,VARCHAR2(8),N,PK,"グループコード",事実,ddl/04_dwh.sql:89
+DWH_CREDIT_GROUP,CUST_NO,2,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/04_dwh.sql:90
+DWH_CREDIT_GROUP,EFF_FROM,3,DATE,N,PK,"有効開始日",事実,ddl/04_dwh.sql:91
+DWH_CREDIT_GROUP,EFF_TO,4,DATE,N,,"有効終了日（無期限は 9999-12-31）",事実,ddl/04_dwh.sql:92
+DWH_CREDIT_GROUP,GROUP_NAME,5,VARCHAR2(120),Y,,"グループ名",事実,ddl/04_dwh.sql:93
+DWH_CREDIT_GROUP,ROLE_KBN,6,VARCHAR2(1),Y,,"親子区分",事実,ddl/04_dwh.sql:94
+DWH_CREDIT_GROUP,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:95
+DWH_CREDIT_GROUP,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:96
+DWH_CREDIT_GROUP,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:97
+DWH_CREDIT_GROUP,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:98
+DWH_REPAY_RESULT,PAY_DATE,1,DATE,N,,"入金日",事実,ddl/04_dwh.sql:242
+DWH_REPAY_RESULT,LOAN_NO,2,VARCHAR2(14),N,,"貸出番号",事実,ddl/04_dwh.sql:243
+DWH_REPAY_RESULT,SCHED_NO,3,NUMBER(4),N,,"回次",事実,ddl/04_dwh.sql:244
+DWH_REPAY_RESULT,TXN_SEQ,4,VARCHAR2(10),N,,"取引通番",事実,ddl/04_dwh.sql:245
+DWH_REPAY_RESULT,PAY_PRINCIPAL,5,NUMBER(15),N,,"入金元金（円）",事実,ddl/04_dwh.sql:246
+DWH_REPAY_RESULT,PAY_INTEREST,6,NUMBER(15),N,,"入金利息（円）",事実,ddl/04_dwh.sql:247
+DWH_REPAY_RESULT,PAY_PENALTY,7,NUMBER(15),N,,"入金損害金（円）",事実,ddl/04_dwh.sql:248
+DWH_REPAY_RESULT,PAY_ACC_NO,8,VARCHAR2(10),Y,,"引落口座番号",事実,ddl/04_dwh.sql:249
+DWH_REPAY_RESULT,PROC_DATE,9,DATE,N,,"処理日",事実,ddl/04_dwh.sql:250
+DWH_REPAY_RESULT,INS_PROC_DATE,10,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:251
+DWH_REPAY_RESULT,UPD_PROC_DATE,11,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:252
+DWH_REPAY_RESULT,INS_RUN_ID,12,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:253
+DWH_REPAY_RESULT,UPD_TS,13,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:254
+DWH_REPAY_SCHEDULE,LOAN_NO,1,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:210
+DWH_REPAY_SCHEDULE,SCHED_NO,2,NUMBER(4),N,PK,"回次",事実,ddl/04_dwh.sql:211
+DWH_REPAY_SCHEDULE,DUE_DATE,3,DATE,N,,"約定日",事実,ddl/04_dwh.sql:212
+DWH_REPAY_SCHEDULE,SCHED_PRINCIPAL,4,NUMBER(15),N,,"約定元金（円）",事実,ddl/04_dwh.sql:213
+DWH_REPAY_SCHEDULE,SCHED_INTEREST,5,NUMBER(15),N,,"約定利息（円）",事実,ddl/04_dwh.sql:214
+DWH_REPAY_SCHEDULE,PAID_PRINCIPAL,6,NUMBER(15),Y,,"入金済元金（円）",事実,ddl/04_dwh.sql:215
+DWH_REPAY_SCHEDULE,PAID_INTEREST,7,NUMBER(15),Y,,"入金済利息（円）",事実,ddl/04_dwh.sql:216
+DWH_REPAY_SCHEDULE,UNPAID_AMT,8,NUMBER(15),Y,,"未収額（円）",事実,ddl/04_dwh.sql:217
+DWH_REPAY_SCHEDULE,FULLY_PAID_FLG,9,CHAR(1),Y,,"完済フラグ（1:入金済）",事実,ddl/04_dwh.sql:218
+DWH_REPAY_SCHEDULE,INS_PROC_DATE,10,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:219
+DWH_REPAY_SCHEDULE,UPD_PROC_DATE,11,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:220
+DWH_REPAY_SCHEDULE,INS_RUN_ID,12,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:221
+DWH_REPAY_SCHEDULE,UPD_TS,13,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:222
+DWH_COLLATERAL,COLLATERAL_NO,1,VARCHAR2(12),N,PK,"担保番号",事実,ddl/04_dwh.sql:342
+DWH_COLLATERAL,LOAN_NO,2,VARCHAR2(14),N,,"貸出番号",事実,ddl/04_dwh.sql:343
+DWH_COLLATERAL,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/04_dwh.sql:344
+DWH_COLLATERAL,COLLATERAL_TYPE_CD,4,VARCHAR2(3),N,,"担保種類コード",事実,ddl/04_dwh.sql:345
+DWH_COLLATERAL,APPRAISAL_AMT,5,NUMBER(15),Y,,"評価額（円）",事実,ddl/04_dwh.sql:346
+DWH_COLLATERAL,APPRAISAL_DATE,6,DATE,Y,,"評価日",事実,ddl/04_dwh.sql:347
+DWH_COLLATERAL,PRIORITY_RANK,7,NUMBER(2),Y,,"順位",事実,ddl/04_dwh.sql:348
+DWH_COLLATERAL,SENIOR_CLAIM_AMT,8,NUMBER(15),Y,,"先順位債権額（円）",事実,ddl/04_dwh.sql:349
+DWH_COLLATERAL,LOCATION,9,VARCHAR2(200),Y,,"物件所在地",事実,ddl/04_dwh.sql:350
+DWH_COLLATERAL,INS_PROC_DATE,10,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:351
+DWH_COLLATERAL,UPD_PROC_DATE,11,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:352
+DWH_COLLATERAL,INS_RUN_ID,12,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:353
+DWH_COLLATERAL,UPD_TS,13,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:354
+DWH_GUARANTEE,GUARANTEE_NO,1,VARCHAR2(12),N,PK,"保証番号",事実,ddl/04_dwh.sql:375
+DWH_GUARANTEE,LOAN_NO,2,VARCHAR2(14),N,,"貸出番号",事実,ddl/04_dwh.sql:376
+DWH_GUARANTEE,GUARANTOR_KBN,3,VARCHAR2(1),N,,"保証人区分（1:保証会社 2:個人 3:法人）",事実,ddl/04_dwh.sql:377
+DWH_GUARANTEE,GUARANTOR_CUST_NO,4,VARCHAR2(10),Y,,"保証人顧客番号",事実,ddl/04_dwh.sql:378
+DWH_GUARANTEE,GUARANTOR_NAME,5,VARCHAR2(120),Y,,"保証人氏名・名称",事実,ddl/04_dwh.sql:379
+DWH_GUARANTEE,GUARANTEE_AMT,6,NUMBER(15),Y,,"保証金額（円）",事実,ddl/04_dwh.sql:380
+DWH_GUARANTEE,GUARANTEE_CO_CD,7,VARCHAR2(4),Y,,"保証会社コード",事実,ddl/04_dwh.sql:381
+DWH_GUARANTEE,EFF_FROM,8,DATE,Y,,"保証開始日",事実,ddl/04_dwh.sql:382
+DWH_GUARANTEE,EFF_TO,9,DATE,Y,,"保証終了日",事実,ddl/04_dwh.sql:383
+DWH_GUARANTEE,INS_PROC_DATE,10,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:384
+DWH_GUARANTEE,UPD_PROC_DATE,11,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:385
+DWH_GUARANTEE,INS_RUN_ID,12,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:386
+DWH_GUARANTEE,UPD_TS,13,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:387
+DWH_LOAN_BALANCE_WK,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/04_dwh.sql:185
+DWH_LOAN_BALANCE_WK,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:186
+DWH_LOAN_BALANCE_WK,PRINCIPAL_BAL,3,NUMBER(15),N,,"元金残高（円）",事実,ddl/04_dwh.sql:187
+DWH_LOAN_BALANCE_WK,ACCRUED_INT,4,NUMBER(15),N,,"未収利息（円）",事実,ddl/04_dwh.sql:188
+DWH_LOAN_BALANCE_WK,LAST_REPAY_DATE,5,DATE,Y,,"最終入金日",事実,ddl/04_dwh.sql:189
+DWH_LOAN_BALANCE_WK,NEXT_DUE_DATE,6,DATE,Y,,"次回約定日",事実,ddl/04_dwh.sql:190
+DWH_LOAN_BALANCE_WK,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:191
+DWH_LOAN_BALANCE_WK,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:192
+DWH_LOAN_BALANCE_WK,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:193
+DWH_LOAN_BALANCE_WK,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:194
+DWH_DEPOSIT_BALANCE,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/04_dwh.sql:407
+DWH_DEPOSIT_BALANCE,ACC_NO,2,VARCHAR2(10),N,PK,"口座番号",事実,ddl/04_dwh.sql:408
+DWH_DEPOSIT_BALANCE,BRANCH_CD,3,VARCHAR2(4),N,,"店番",事実,ddl/04_dwh.sql:409
+DWH_DEPOSIT_BALANCE,SUBJECT_CD,4,VARCHAR2(2),N,,"科目コード",事実,ddl/04_dwh.sql:410
+DWH_DEPOSIT_BALANCE,CUST_NO,5,VARCHAR2(10),N,,"顧客番号",事実,ddl/04_dwh.sql:411
+DWH_DEPOSIT_BALANCE,BALANCE,6,NUMBER(15),N,,"残高（円）",事実,ddl/04_dwh.sql:412
+DWH_DEPOSIT_BALANCE,DORMANT_FLG,7,CHAR(1),Y,,"睡眠フラグ",事実,ddl/04_dwh.sql:413
+DWH_DEPOSIT_BALANCE,INS_PROC_DATE,8,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:414
+DWH_DEPOSIT_BALANCE,UPD_PROC_DATE,9,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:415
+DWH_DEPOSIT_BALANCE,INS_RUN_ID,10,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:416
+DWH_DEPOSIT_BALANCE,UPD_TS,11,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:417
+DWH_DELINQ_HISTORY,LOAN_NO,1,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:317
+DWH_DELINQ_HISTORY,DELINQ_START_DATE,2,DATE,N,PK,"延滞開始日",事実,ddl/04_dwh.sql:318
+DWH_DELINQ_HISTORY,DELINQ_END_DATE,3,DATE,Y,,"延滞解消日（継続中は NULL）",事実,ddl/04_dwh.sql:319
+DWH_DELINQ_HISTORY,MAX_DELINQ_DAYS,4,NUMBER(5),N,,"最大延滞日数",事実,ddl/04_dwh.sql:320
+DWH_DELINQ_HISTORY,MAX_DELINQ_CLASS,5,VARCHAR2(1),N,,"最大延滞区分",事実,ddl/04_dwh.sql:321
+DWH_DELINQ_HISTORY,CURE_KBN,6,VARCHAR2(1),Y,,"解消区分（1:入金 2:条件変更 3:償却 4:完済）",事実,ddl/04_dwh.sql:322
+DWH_DELINQ_HISTORY,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:323
+DWH_DELINQ_HISTORY,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:324
+DWH_DELINQ_HISTORY,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:325
+DWH_DELINQ_HISTORY,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:326
+DWH_LOAN_MONTH_END,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/04_dwh.sql:502
+DWH_LOAN_MONTH_END,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:503
+DWH_LOAN_MONTH_END,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/04_dwh.sql:504
+DWH_LOAN_MONTH_END,BRANCH_CD,4,VARCHAR2(4),N,,"取扱店番",事実,ddl/04_dwh.sql:505
+DWH_LOAN_MONTH_END,PRODUCT_CD,5,VARCHAR2(6),N,,"融資商品コード",事実,ddl/04_dwh.sql:506
+DWH_LOAN_MONTH_END,CORP_INDIV_KBN,6,VARCHAR2(1),N,,"法人個人区分",事実,ddl/04_dwh.sql:507
+DWH_LOAN_MONTH_END,INDUSTRY_CD,7,VARCHAR2(4),Y,,"業種コード",事実,ddl/04_dwh.sql:508
+DWH_LOAN_MONTH_END,PRINCIPAL_BAL,8,NUMBER(15),N,,"元金残高（円）",事実,ddl/04_dwh.sql:509
+DWH_LOAN_MONTH_END,ACCRUED_INT,9,NUMBER(15),N,,"未収利息（円）",事実,ddl/04_dwh.sql:510
+DWH_LOAN_MONTH_END,RATE,10,"NUMBER(7,5)",Y,,"適用金利（%）",事実,ddl/04_dwh.sql:511
+DWH_LOAN_MONTH_END,DELINQ_CLASS,11,VARCHAR2(1),N,,"延滞区分",事実,ddl/04_dwh.sql:512
+DWH_LOAN_MONTH_END,DELINQ_3M_FLG,12,CHAR(1),N,,"三月以上延滞フラグ",事実,ddl/04_dwh.sql:513
+DWH_LOAN_MONTH_END,RESTRUCT_FLG,13,CHAR(1),N,,"条件変更フラグ",事実,ddl/04_dwh.sql:514
+DWH_LOAN_MONTH_END,NEW_LOAN_FLG,14,CHAR(1),N,,"当月新規実行フラグ",事実,ddl/04_dwh.sql:515
+DWH_LOAN_MONTH_END,INS_PROC_DATE,15,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:516
+DWH_LOAN_MONTH_END,UPD_PROC_DATE,16,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:517
+DWH_LOAN_MONTH_END,INS_RUN_ID,17,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:518
+DWH_LOAN_MONTH_END,UPD_TS,18,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:519
+DWH_COLLATERAL_ALLOC,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/04_dwh.sql:546
+DWH_COLLATERAL_ALLOC,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:547
+DWH_COLLATERAL_ALLOC,ALLOC_KBN,3,VARCHAR2(1),N,PK,"充当区分（1:担保 2:保証）",事実,ddl/04_dwh.sql:548
+DWH_COLLATERAL_ALLOC,SOURCE_NO,4,VARCHAR2(12),N,PK,"担保番号または保証番号",事実,ddl/04_dwh.sql:549
+DWH_COLLATERAL_ALLOC,ALLOC_SEQ,5,NUMBER(3),N,,"充当順",事実,ddl/04_dwh.sql:550
+DWH_COLLATERAL_ALLOC,ALLOC_AMT,6,NUMBER(15),N,,"充当額（円）",事実,ddl/04_dwh.sql:551
+DWH_COLLATERAL_ALLOC,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:552
+DWH_COLLATERAL_ALLOC,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:553
+DWH_COLLATERAL_ALLOC,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:554
+DWH_COLLATERAL_ALLOC,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:555
+DWH_OBLIGOR_RATING,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/04_dwh.sql:470
+DWH_OBLIGOR_RATING,CUST_NO,2,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/04_dwh.sql:471
+DWH_OBLIGOR_RATING,OBLIGOR_CLASS,3,VARCHAR2(2),N,,"債務者区分（補正後）",事実,ddl/04_dwh.sql:472
+DWH_OBLIGOR_RATING,SIN_OBLIGOR_CLASS,4,VARCHAR2(2),Y,,"自己査定上の債務者区分",事実,ddl/04_dwh.sql:473
+DWH_OBLIGOR_RATING,ADJUST_REASON,5,VARCHAR2(2),Y,,"補正理由（01:三月以上延滞 02:条件緩和 03:査定なし）",事実,ddl/04_dwh.sql:474
+DWH_OBLIGOR_RATING,DELINQ_3M_FLG,6,CHAR(1),N,,"三月以上延滞フラグ",事実,ddl/04_dwh.sql:475
+DWH_OBLIGOR_RATING,RESTRUCT_FLG,7,CHAR(1),N,,"条件緩和フラグ",事実,ddl/04_dwh.sql:476
+DWH_OBLIGOR_RATING,ASSESS_DATE,8,DATE,Y,,"査定日",事実,ddl/04_dwh.sql:477
+DWH_OBLIGOR_RATING,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:478
+DWH_OBLIGOR_RATING,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:479
+DWH_OBLIGOR_RATING,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:480
+DWH_OBLIGOR_RATING,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:481
+DWH_CUST_KEY_MAP,CUST_NO,1,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/04_dwh.sql:573
+DWH_CUST_KEY_MAP,CUST_KEY,2,VARCHAR2(32),N,,"顧客キー（仮名）",事実,ddl/04_dwh.sql:574
+DWH_CUST_KEY_MAP,ISSUE_DATE,3,DATE,N,,"払出日",事実,ddl/04_dwh.sql:575
+MRT_PROVISION_BASE_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:98
+MRT_PROVISION_BASE_M,CUST_NO,2,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/05_mrt.sql:99
+MRT_PROVISION_BASE_M,OBLIGOR_CLASS,3,VARCHAR2(2),N,,"債務者区分",事実,ddl/05_mrt.sql:100
+MRT_PROVISION_BASE_M,LOAN_BAL,4,NUMBER(15),N,,"債権額（円）",事実,ddl/05_mrt.sql:101
+MRT_PROVISION_BASE_M,SECURED_AMT,5,NUMBER(15),N,,"保全額（円）",事実,ddl/05_mrt.sql:102
+MRT_PROVISION_BASE_M,UNSECURED_AMT,6,NUMBER(15),N,,"未保全額（円）",事実,ddl/05_mrt.sql:103
+MRT_PROVISION_BASE_M,PROVISION_RATE,7,"NUMBER(7,5)",N,,"適用引当率",事実,ddl/05_mrt.sql:104
+MRT_PROVISION_BASE_M,PROVISION_AMT,8,NUMBER(15),N,,"引当額（円）",事実,ddl/05_mrt.sql:105
+MRT_PROVISION_BASE_M,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:106
+MRT_PROVISION_BASE_M,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:107
+MRT_PROVISION_BASE_M,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:108
+MRT_PROVISION_BASE_M,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:109
+MRT_CUSTOMER_EXPOSURE,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/05_mrt.sql:233
+MRT_CUSTOMER_EXPOSURE,CUST_NO,2,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/05_mrt.sql:234
+MRT_CUSTOMER_EXPOSURE,LOAN_CNT,3,NUMBER(5),N,,"貸出件数",事実,ddl/05_mrt.sql:235
+MRT_CUSTOMER_EXPOSURE,PRINCIPAL_BAL,4,NUMBER(15),N,,"貸出元金残高（円）",事実,ddl/05_mrt.sql:236
+MRT_CUSTOMER_EXPOSURE,DEPOSIT_BAL,5,NUMBER(15),N,,"預金残高（円）",事実,ddl/05_mrt.sql:237
+MRT_CUSTOMER_EXPOSURE,NET_EXPOSURE,6,NUMBER(15),N,,"預貸相殺後残高（円）",事実,ddl/05_mrt.sql:238
+MRT_CUSTOMER_EXPOSURE,MAX_DELINQ_DAYS,7,NUMBER(5),N,,"最大延滞日数",事実,ddl/05_mrt.sql:239
+MRT_CUSTOMER_EXPOSURE,INS_PROC_DATE,8,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:240
+MRT_CUSTOMER_EXPOSURE,UPD_PROC_DATE,9,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:241
+MRT_CUSTOMER_EXPOSURE,INS_RUN_ID,10,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:242
+MRT_CUSTOMER_EXPOSURE,UPD_TS,11,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:243
+MRT_COLLECTION_LIST,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/05_mrt.sql:260
+MRT_COLLECTION_LIST,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/05_mrt.sql:261
+MRT_COLLECTION_LIST,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/05_mrt.sql:262
+MRT_COLLECTION_LIST,BRANCH_CD,4,VARCHAR2(4),N,,"取扱店番",事実,ddl/05_mrt.sql:263
+MRT_COLLECTION_LIST,OLDEST_DUE_DATE,5,DATE,N,,"最も古い未収の約定日",事実,ddl/05_mrt.sql:264
+MRT_COLLECTION_LIST,DELINQ_DAYS,6,NUMBER(5),N,,"延滞日数",事実,ddl/05_mrt.sql:265
+MRT_COLLECTION_LIST,UNPAID_AMT,7,NUMBER(15),N,,"未収額（円）",事実,ddl/05_mrt.sql:266
+MRT_COLLECTION_LIST,COLLECTION_STAGE,8,VARCHAR2(1),N,,"督促段階（1:電話 2:文書 3:訪問 4:本部移管）",事実,ddl/05_mrt.sql:267
+MRT_COLLECTION_LIST,PAY_ACC_NO,9,VARCHAR2(10),Y,,"引落口座番号",事実,ddl/05_mrt.sql:268
+MRT_COLLECTION_LIST,DEPOSIT_BAL,10,NUMBER(15),Y,,"引落口座残高（円）",事実,ddl/05_mrt.sql:269
+MRT_COLLECTION_LIST,INS_PROC_DATE,11,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:270
+MRT_COLLECTION_LIST,UPD_PROC_DATE,12,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:271
+MRT_COLLECTION_LIST,INS_RUN_ID,13,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:272
+MRT_COLLECTION_LIST,UPD_TS,14,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:273
+delinq_daily_list_<処理日>.csv,BASE_DATE,1,文字 10（YYYY-MM-DD）。元は DATE,,,"基準日",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,BRANCH_CD,2,引用符つき文字。元は VARCHAR2(4),,,"取扱店番",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,LOAN_NO,3,引用符つき文字。元は VARCHAR2(14),,,"貸出番号",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,CUST_NO,4,引用符つき文字。元は VARCHAR2(10),,,"顧客番号",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,CUST_NAME_KANJI,5,引用符つき文字。元は VARCHAR2(120),,,"氏名・名称",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,TEL_NO,6,引用符つき文字。元は VARCHAR2(15),,,"電話番号",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,ADDRESS,7,引用符つき文字。元は VARCHAR2(400),,,"住所",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,PRODUCT_NAME,8,引用符つき文字。元は VARCHAR2(80),,,"商品名",推測,plsql/pkg_file_export.sql:122
+delinq_daily_list_<処理日>.csv,DELINQ_DAYS,9,数字。元は NUMBER(5),,,"延滞日数",推測,plsql/pkg_file_export.sql:123
+delinq_daily_list_<処理日>.csv,DELINQ_CLASS,10,引用符つき文字。元は VARCHAR2(1),,,"延滞区分",推測,plsql/pkg_file_export.sql:123
+delinq_daily_list_<処理日>.csv,UNPAID_PRINCIPAL,11,数字。元は NUMBER(15),,,"未収元金（円）",推測,plsql/pkg_file_export.sql:123
+delinq_daily_list_<処理日>.csv,UNPAID_INTEREST,12,数字。元は NUMBER(15),,,"未収利息（円）",推測,plsql/pkg_file_export.sql:123
+delinq_daily_list_<処理日>.csv,PRINCIPAL_BAL,13,数字。元は NUMBER(15),,,"元金残高（円）",推測,plsql/pkg_file_export.sql:123
+延滞先一覧_<処理日>.csv,BASE_DATE,1,文字 10（YYYY-MM-DD）。元は DATE,,,"基準日",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,BRANCH_CD,2,引用符つき文字。元は VARCHAR2(4),,,"取扱店番",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,LOAN_NO,3,引用符つき文字。元は VARCHAR2(14),,,"貸出番号",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,CUST_NO,4,引用符つき文字。元は VARCHAR2(10),,,"顧客番号",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,CUST_NAME_KANJI,5,引用符つき文字。元は VARCHAR2(120),,,"氏名・名称",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,TEL_NO,6,引用符つき文字。元は VARCHAR2(15),,,"電話番号",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,ADDRESS,7,引用符つき文字。元は VARCHAR2(400),,,"住所",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,PRODUCT_NAME,8,引用符つき文字。元は VARCHAR2(80),,,"商品名",推測,plsql/pkg_file_export.sql:122
+延滞先一覧_<処理日>.csv,DELINQ_DAYS,9,数字。元は NUMBER(5),,,"延滞日数",推測,plsql/pkg_file_export.sql:123
+延滞先一覧_<処理日>.csv,DELINQ_CLASS,10,引用符つき文字。元は VARCHAR2(1),,,"延滞区分",推測,plsql/pkg_file_export.sql:123
+延滞先一覧_<処理日>.csv,UNPAID_PRINCIPAL,11,数字。元は NUMBER(15),,,"未収元金（円）",推測,plsql/pkg_file_export.sql:123
+延滞先一覧_<処理日>.csv,UNPAID_INTEREST,12,数字。元は NUMBER(15),,,"未収利息（円）",推測,plsql/pkg_file_export.sql:123
+延滞先一覧_<処理日>.csv,PRINCIPAL_BAL,13,数字。元は NUMBER(15),,,"元金残高（円）",推測,plsql/pkg_file_export.sql:123
+collection_notice_<処理日>.csv,BASE_DATE,1,文字 10（YYYY-MM-DD）。元は DATE,,,"基準日",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,BRANCH_CD,2,引用符つき文字。元は VARCHAR2(4),,,"取扱店番",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,LOAN_NO,3,引用符つき文字。元は VARCHAR2(14),,,"貸出番号",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,CUST_NAME_KANJI,4,引用符つき文字。元は VARCHAR2(120),,,"氏名・名称（漢字）",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,CUST_NAME_KANA,5,引用符つき文字。元は VARCHAR2(120),,,"氏名・名称（カナ）",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,TEL_NO,6,引用符つき文字。元は VARCHAR2(15),,,"電話番号",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,MOBILE_NO,7,引用符つき文字。元は VARCHAR2(15),,,"携帯電話番号",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,ADDRESS,8,引用符つき文字。元は VARCHAR2(400),,,"住所",推測,plsql/pkg_file_export.sql:147
+collection_notice_<処理日>.csv,OLDEST_DUE_DATE,9,文字 10（YYYY-MM-DD）。元は DATE,,,"最も古い未収の約定日",推測,plsql/pkg_file_export.sql:148
+collection_notice_<処理日>.csv,UNPAID_AMT,10,数字。元は NUMBER(15),,,"未収額（円）",推測,plsql/pkg_file_export.sql:148
+collection_notice_<処理日>.csv,COLLECTION_STAGE,11,引用符つき文字。元は VARCHAR2(1),,,"督促段階",推測,plsql/pkg_file_export.sql:148
+collection_notice_<処理日>.csv,PAY_ACC_NO,12,引用符つき文字。元は VARCHAR2(10),,,"引落口座番号",推測,plsql/pkg_file_export.sql:148
+collection_notice_<処理日>.csv,DEPOSIT_BAL,13,数字。元は NUMBER(15),,,"引落口座残高（円）",推測,plsql/pkg_file_export.sql:148
+risk_loan_<対象月>.csv,BASE_MONTH,1,文字 6 桁（引用符つき）,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,CORP_INDIV_KBN,2,文字 1 桁（引用符つき）,,,"法人個人区分（0:合計）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,BANKRUPT_ETC_AMT,3,数字の文字,,,"破産更生債権及びこれらに準ずる債権（円）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,DOUBTFUL_AMT,4,数字の文字,,,"危険債権（円）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,DELINQ_3M_AMT,5,数字の文字,,,"三月以上延滞債権（円）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,RESTRUCT_AMT,6,数字の文字,,,"貸出条件緩和債権（円）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,NORMAL_AMT,7,数字の文字,,,"正常債権（円）",推測,plsql/pkg_file_export.sql:172
+risk_loan_<対象月>.csv,TOTAL_AMT,8,数字の文字,,,"合計（円）",推測,plsql/pkg_file_export.sql:172
+self_assess_<対象月>.csv,BASE_MONTH,1,文字 6 桁（引用符つき）,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,OBLIGOR_CLASS,2,文字 2 桁（引用符つき）,,,"債務者区分",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,CUST_CNT,3,数字の文字,,,"先数",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,LOAN_BAL,4,数字の文字,,,"債権額（円）",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,SECURED_AMT,5,数字の文字,,,"保全額（円）",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,UNSECURED_AMT,6,数字の文字,,,"未保全額（円）",推測,plsql/pkg_file_export.sql:194
+self_assess_<対象月>.csv,PROVISION_AMT,7,数字の文字,,,"引当額（円）",推測,plsql/pkg_file_export.sql:194
+large_exposure_<対象月>.csv,BASE_MONTH,1,引用符つき文字 6（YYYYMM）,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,GROUP_CD,2,引用符つき文字（元は VARCHAR2(8)）,,,"グループコード",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,GROUP_NAME,3,引用符つき文字（元は VARCHAR2(120)、NULL を許す）,,,"グループ名",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,CUST_CNT,4,数字（元は NUMBER(5)）,,,"構成先数",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,EXPOSURE_AMT,5,数字（元は NUMBER(15)）,,,"与信額（円）",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,CAPITAL_RATIO,6,"数字（小数 4 桁まで。元は NUMBER(7,4)）",,,"自己資本に対する比率（%）",推測,plsql/pkg_file_export.sql:216
+large_exposure_<対象月>.csv,LIMIT_EXCEED_FLG,7,引用符つき文字（元は CHAR(1)）,,,"行内上限超過フラグ",推測,plsql/pkg_file_export.sql:216
+industry_loan_<対象月>.csv,BASE_MONTH,1,引用符つき文字 6（YYYYMM）,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:238
+industry_loan_<対象月>.csv,REPORT_INDUSTRY_CD,2,引用符つき文字（元は VARCHAR2(3)）,,,"報告用業種区分",推測,plsql/pkg_file_export.sql:238
+industry_loan_<対象月>.csv,INDUSTRY_NAME,3,引用符つき文字（元は VARCHAR2(100)）,,,"報告用業種名",推測,plsql/pkg_file_export.sql:238
+industry_loan_<対象月>.csv,CUST_CNT,4,数字（元は NUMBER(9)）,,,"先数",推測,plsql/pkg_file_export.sql:238
+industry_loan_<対象月>.csv,LOAN_BAL,5,数字（元は NUMBER(15)）,,,"貸出金残高（百万円、切り捨て）",推測,plsql/pkg_file_export.sql:238
+provision_<対象月>.csv,BASE_MONTH,1,文字 6 桁（引用符つき）,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:259
+provision_<対象月>.csv,OBLIGOR_CLASS,2,文字 2 桁（引用符つき）,,,"債務者区分",推測,plsql/pkg_file_export.sql:259
+provision_<対象月>.csv,LOAN_BAL,3,数字の文字,,,"債権額（円）",推測,plsql/pkg_file_export.sql:259
+provision_<対象月>.csv,UNSECURED_AMT,4,数字の文字,,,"未保全額（円）",推測,plsql/pkg_file_export.sql:259
+provision_<対象月>.csv,PROVISION_RATE,5,数字の文字（小数）,,,"引当率",推測,plsql/pkg_file_export.sql:259
+provision_<対象月>.csv,PROVISION_AMT,6,数字の文字,,,"引当額（円）",推測,plsql/pkg_file_export.sql:259
+mgmt_monthly_<対象月>.csv,BASE_MONTH,1,引用符つき文字 6（YYYYMM）。元は DATE,,,"基準月（月初日）",推測,plsql/pkg_file_export.sql:281
+mgmt_monthly_<対象月>.csv,ITEM_CD,2,引用符つき文字。元は VARCHAR2(20),,,"項目コード",推測,plsql/pkg_file_export.sql:281
+mgmt_monthly_<対象月>.csv,ITEM_NAME,3,引用符つき文字。元は VARCHAR2(200),,,"項目名",推測,plsql/pkg_file_export.sql:281
+mgmt_monthly_<対象月>.csv,CURR_VALUE,4,"数字（小数 4 桁まで）。元は NUMBER(18,4)（NULL を許す）",,,"当月値",推測,plsql/pkg_file_export.sql:281
+mgmt_monthly_<対象月>.csv,PREV_VALUE,5,"数字（小数 4 桁まで）。元は NUMBER(18,4)（NULL を許す）",,,"前月値",推測,plsql/pkg_file_export.sql:281
+mgmt_monthly_<対象月>.csv,YOY_VALUE,6,"数字（小数 4 桁まで）。元は NUMBER(18,4)（NULL を許す）",,,"前年同月値",推測,plsql/pkg_file_export.sql:281
+DWH_CUSTOMER,CUST_NO,1,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/04_dwh.sql:9
+DWH_CUSTOMER,EFF_FROM,2,DATE,N,PK,"有効開始日",事実,ddl/04_dwh.sql:10
+DWH_CUSTOMER,EFF_TO,3,DATE,N,,"有効終了日（現在の行は 9999-12-31）",事実,ddl/04_dwh.sql:11
+DWH_CUSTOMER,CURRENT_FLG,4,CHAR(1),N,,"現在フラグ（1:現在）",事実,ddl/04_dwh.sql:12
+DWH_CUSTOMER,CUST_KBN,5,VARCHAR2(1),N,,"個人法人区分",事実,ddl/04_dwh.sql:13
+DWH_CUSTOMER,CUST_NAME_KANJI,6,VARCHAR2(120),Y,,"氏名・名称（漢字）",事実,ddl/04_dwh.sql:14
+DWH_CUSTOMER,CUST_NAME_KANA,7,VARCHAR2(120),Y,,"氏名・名称（カナ）",事実,ddl/04_dwh.sql:15
+DWH_CUSTOMER,BIRTH_DATE,8,DATE,Y,,"生年月日・設立日",事実,ddl/04_dwh.sql:16
+DWH_CUSTOMER,GENDER_CD,9,VARCHAR2(1),Y,,"性別コード",事実,ddl/04_dwh.sql:17
+DWH_CUSTOMER,INDUSTRY_CD,10,VARCHAR2(4),Y,,"業種コード",事実,ddl/04_dwh.sql:18
+DWH_CUSTOMER,MAIN_BRANCH_CD,11,VARCHAR2(4),Y,,"主管店番",事実,ddl/04_dwh.sql:19
+DWH_CUSTOMER,CORP_NO,12,VARCHAR2(13),Y,,"法人番号",事実,ddl/04_dwh.sql:20
+DWH_CUSTOMER,EMPLOYEE_CNT,13,NUMBER(7),Y,,"従業員数",事実,ddl/04_dwh.sql:21
+DWH_CUSTOMER,ANNUAL_SALES,14,NUMBER(15),Y,,"年商（円）",事実,ddl/04_dwh.sql:22
+DWH_CUSTOMER,OPEN_DATE,15,DATE,Y,,"取引開始日",事実,ddl/04_dwh.sql:23
+DWH_CUSTOMER,DECEASED_FLG,16,VARCHAR2(1),Y,,"死亡・解散フラグ",事実,ddl/04_dwh.sql:24
+DWH_CUSTOMER,INS_PROC_DATE,17,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:25
+DWH_CUSTOMER,UPD_PROC_DATE,18,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:26
+DWH_CUSTOMER,INS_RUN_ID,19,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:27
+DWH_CUSTOMER,UPD_TS,20,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:28
+DWH_CUSTOMER_CONTACT,CUST_NO,1,VARCHAR2(10),N,PK,"顧客番号",事実,ddl/04_dwh.sql:56
+DWH_CUSTOMER_CONTACT,ADDR_SEQ,2,NUMBER(2),N,PK,"住所連番（1:主たる住所）",事実,ddl/04_dwh.sql:57
+DWH_CUSTOMER_CONTACT,ZIP_CD,3,VARCHAR2(7),Y,,"郵便番号",事実,ddl/04_dwh.sql:58
+DWH_CUSTOMER_CONTACT,PREFECTURE_CD,4,VARCHAR2(2),Y,,"都道府県コード",事実,ddl/04_dwh.sql:59
+DWH_CUSTOMER_CONTACT,ADDRESS1,5,VARCHAR2(200),Y,,"住所1",事実,ddl/04_dwh.sql:60
+DWH_CUSTOMER_CONTACT,ADDRESS2,6,VARCHAR2(200),Y,,"住所2",事実,ddl/04_dwh.sql:61
+DWH_CUSTOMER_CONTACT,TEL_NO,7,VARCHAR2(15),Y,,"電話番号",事実,ddl/04_dwh.sql:62
+DWH_CUSTOMER_CONTACT,MOBILE_NO,8,VARCHAR2(15),Y,,"携帯電話番号",事実,ddl/04_dwh.sql:63
+DWH_CUSTOMER_CONTACT,EMAIL,9,VARCHAR2(256),Y,,"メールアドレス",事実,ddl/04_dwh.sql:64
+DWH_CUSTOMER_CONTACT,WORKPLACE_NAME,10,VARCHAR2(120),Y,,"勤務先名",事実,ddl/04_dwh.sql:65
+DWH_CUSTOMER_CONTACT,INS_PROC_DATE,11,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:66
+DWH_CUSTOMER_CONTACT,UPD_PROC_DATE,12,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:67
+DWH_CUSTOMER_CONTACT,INS_RUN_ID,13,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:68
+DWH_CUSTOMER_CONTACT,UPD_TS,14,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:69
+DWH_LOAN_CONTRACT,LOAN_NO,1,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:115
+DWH_LOAN_CONTRACT,CUST_NO,2,NUMBER(10),N,,"顧客番号",事実,ddl/04_dwh.sql:116
+DWH_LOAN_CONTRACT,BRANCH_CD,3,VARCHAR2(4),N,,"取扱店番",事実,ddl/04_dwh.sql:117
+DWH_LOAN_CONTRACT,PRODUCT_CD,4,VARCHAR2(6),N,,"融資商品コード",事実,ddl/04_dwh.sql:118
+DWH_LOAN_CONTRACT,CONTRACT_DATE,5,DATE,Y,,"契約日",事実,ddl/04_dwh.sql:119
+DWH_LOAN_CONTRACT,MATURITY_DATE,6,DATE,Y,,"最終期日",事実,ddl/04_dwh.sql:120
+DWH_LOAN_CONTRACT,CONTRACT_AMT,7,NUMBER(15),Y,,"契約金額（円）",事実,ddl/04_dwh.sql:121
+DWH_LOAN_CONTRACT,RATE,8,"NUMBER(7,5)",Y,,"適用金利（%）",事実,ddl/04_dwh.sql:122
+DWH_LOAN_CONTRACT,REPAY_METHOD,9,VARCHAR2(2),Y,,"返済方法",事実,ddl/04_dwh.sql:123
+DWH_LOAN_CONTRACT,REPAY_DAY,10,NUMBER(2),Y,,"約定返済日（31は月末）",事実,ddl/04_dwh.sql:124
+DWH_LOAN_CONTRACT,RESTRUCT_FLG,11,CHAR(1),N,,"条件変更フラグ（1:貸出条件緩和あり）",事実,ddl/04_dwh.sql:125
+DWH_LOAN_CONTRACT,STATUS_CD,12,VARCHAR2(2),N,,"契約状態（10:実行中 90:完済 99:取消）",事実,ddl/04_dwh.sql:126
+DWH_LOAN_CONTRACT,CLOSE_DATE,13,DATE,Y,,"完済日",事実,ddl/04_dwh.sql:127
+DWH_LOAN_CONTRACT,INS_PROC_DATE,14,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:128
+DWH_LOAN_CONTRACT,UPD_PROC_DATE,15,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:129
+DWH_LOAN_CONTRACT,INS_RUN_ID,16,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:130
+DWH_LOAN_CONTRACT,UPD_TS,17,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:131
+DWH_LOAN_BALANCE_DAILY,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/04_dwh.sql:158
+DWH_LOAN_BALANCE_DAILY,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:159
+DWH_LOAN_BALANCE_DAILY,PRINCIPAL_BAL,3,NUMBER(15),N,,"元金残高（円）",事実,ddl/04_dwh.sql:160
+DWH_LOAN_BALANCE_DAILY,ACCRUED_INT,4,NUMBER(15),N,,"未収利息（円）",事実,ddl/04_dwh.sql:161
+DWH_LOAN_BALANCE_DAILY,LAST_REPAY_DATE,5,DATE,Y,,"最終入金日",事実,ddl/04_dwh.sql:162
+DWH_LOAN_BALANCE_DAILY,NEXT_DUE_DATE,6,DATE,Y,,"次回約定日",事実,ddl/04_dwh.sql:163
+DWH_LOAN_BALANCE_DAILY,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:164
+DWH_LOAN_BALANCE_DAILY,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:165
+DWH_LOAN_BALANCE_DAILY,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:166
+DWH_LOAN_BALANCE_DAILY,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:167
+DWH_DELINQUENCY_DAILY,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/04_dwh.sql:276
+DWH_DELINQUENCY_DAILY,LOAN_NO,2,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/04_dwh.sql:277
+DWH_DELINQUENCY_DAILY,CUST_NO,3,VARCHAR2(10),N,,"顧客番号",事実,ddl/04_dwh.sql:278
+DWH_DELINQUENCY_DAILY,BRANCH_CD,4,VARCHAR2(4),N,,"取扱店番",事実,ddl/04_dwh.sql:279
+DWH_DELINQUENCY_DAILY,PRODUCT_CD,5,VARCHAR2(6),N,,"融資商品コード",事実,ddl/04_dwh.sql:280
+DWH_DELINQUENCY_DAILY,OLDEST_DUE_DATE,6,DATE,N,,"最も古い未収の約定日",事実,ddl/04_dwh.sql:281
+DWH_DELINQUENCY_DAILY,DELINQ_DAYS,7,NUMBER(5),N,,"延滞日数",事実,ddl/04_dwh.sql:282
+DWH_DELINQUENCY_DAILY,DELINQ_MONTHS,8,NUMBER(3),N,,"延滞月数",事実,ddl/04_dwh.sql:283
+DWH_DELINQUENCY_DAILY,DELINQ_CLASS,9,VARCHAR2(1),N,,"延滞区分",事実,ddl/04_dwh.sql:284
+DWH_DELINQUENCY_DAILY,UNPAID_PRINCIPAL,10,NUMBER(15),N,,"未収元金（円）",事実,ddl/04_dwh.sql:285
+DWH_DELINQUENCY_DAILY,UNPAID_INTEREST,11,NUMBER(15),N,,"未収利息（円）",事実,ddl/04_dwh.sql:286
+DWH_DELINQUENCY_DAILY,DELINQ_3M_FLG,12,CHAR(1),N,,"三月以上延滞フラグ（1:該当）",事実,ddl/04_dwh.sql:287
+DWH_DELINQUENCY_DAILY,INS_PROC_DATE,13,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:288
+DWH_DELINQUENCY_DAILY,UPD_PROC_DATE,14,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:289
+DWH_DELINQUENCY_DAILY,INS_RUN_ID,15,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:290
+DWH_DELINQUENCY_DAILY,UPD_TS,16,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:291
+DWH_DEPOSIT_TXN,TXN_DATE,1,DATE,N,PK,"取引日",事実,ddl/04_dwh.sql:437
+DWH_DEPOSIT_TXN,ACC_NO,2,VARCHAR2(10),N,PK,"口座番号",事実,ddl/04_dwh.sql:438
+DWH_DEPOSIT_TXN,TXN_SEQ,3,VARCHAR2(10),N,PK,"取引通番",事実,ddl/04_dwh.sql:439
+DWH_DEPOSIT_TXN,DR_CR_KBN,4,VARCHAR2(1),N,,"入出金区分（1:入金 2:出金）",事実,ddl/04_dwh.sql:440
+DWH_DEPOSIT_TXN,TXN_AMT,5,NUMBER(15),N,,"取引金額（円）",事実,ddl/04_dwh.sql:441
+DWH_DEPOSIT_TXN,BALANCE_AFTER,6,NUMBER(15),Y,,"取引後残高（円）",事実,ddl/04_dwh.sql:442
+DWH_DEPOSIT_TXN,TXN_CD,7,VARCHAR2(3),Y,,"取引コード",事実,ddl/04_dwh.sql:443
+DWH_DEPOSIT_TXN,COUNTERPARTY_NAME,8,VARCHAR2(120),Y,,"相手先名",事実,ddl/04_dwh.sql:444
+DWH_DEPOSIT_TXN,MEMO,9,VARCHAR2(60),Y,,"摘要",事実,ddl/04_dwh.sql:445
+DWH_DEPOSIT_TXN,INS_PROC_DATE,10,DATE,N,,"登録処理日",事実,ddl/04_dwh.sql:446
+DWH_DEPOSIT_TXN,UPD_PROC_DATE,11,DATE,N,,"更新処理日",事実,ddl/04_dwh.sql:447
+DWH_DEPOSIT_TXN,INS_RUN_ID,12,NUMBER(12),N,,"登録実行ID",事実,ddl/04_dwh.sql:448
+DWH_DEPOSIT_TXN,UPD_TS,13,TIMESTAMP,N,,"更新日時",事実,ddl/04_dwh.sql:449
+MRT_DELINQ_SUMMARY_D,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/05_mrt.sql:9
+MRT_DELINQ_SUMMARY_D,BRANCH_CD,2,VARCHAR2(4),N,PK,"店番",事実,ddl/05_mrt.sql:10
+MRT_DELINQ_SUMMARY_D,PRODUCT_CD,3,VARCHAR2(6),N,PK,"融資商品コード",事実,ddl/05_mrt.sql:11
+MRT_DELINQ_SUMMARY_D,DELINQ_CLASS,4,VARCHAR2(1),N,PK,"延滞区分",事実,ddl/05_mrt.sql:12
+MRT_DELINQ_SUMMARY_D,LOAN_CNT,5,NUMBER(9),N,,"件数",事実,ddl/05_mrt.sql:13
+MRT_DELINQ_SUMMARY_D,UNPAID_PRINCIPAL,6,NUMBER(15),N,,"未収元金（円）",事実,ddl/05_mrt.sql:14
+MRT_DELINQ_SUMMARY_D,UNPAID_INTEREST,7,NUMBER(15),N,,"未収利息（円）",事実,ddl/05_mrt.sql:15
+MRT_DELINQ_SUMMARY_D,PRINCIPAL_BAL,8,NUMBER(15),N,,"元金残高（円）",事実,ddl/05_mrt.sql:16
+MRT_DELINQ_SUMMARY_D,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:17
+MRT_DELINQ_SUMMARY_D,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:18
+MRT_DELINQ_SUMMARY_D,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:19
+MRT_DELINQ_SUMMARY_D,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:20
+MRT_DELINQ_SUMMARY_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:40
+MRT_DELINQ_SUMMARY_M,BRANCH_CD,2,VARCHAR2(4),N,PK,"店番",事実,ddl/05_mrt.sql:41
+MRT_DELINQ_SUMMARY_M,PRODUCT_CD,3,VARCHAR2(6),N,PK,"融資商品コード",事実,ddl/05_mrt.sql:42
+MRT_DELINQ_SUMMARY_M,DELINQ_CLASS,4,VARCHAR2(1),N,PK,"延滞区分",事実,ddl/05_mrt.sql:43
+MRT_DELINQ_SUMMARY_M,LOAN_CNT,5,NUMBER(9),N,,"件数",事実,ddl/05_mrt.sql:44
+MRT_DELINQ_SUMMARY_M,PRINCIPAL_BAL,6,NUMBER(15),N,,"元金残高（円）",事実,ddl/05_mrt.sql:45
+MRT_DELINQ_SUMMARY_M,NEW_DELINQ_CNT,7,NUMBER(9),N,,"当月新規延滞件数",事実,ddl/05_mrt.sql:46
+MRT_DELINQ_SUMMARY_M,CURED_CNT,8,NUMBER(9),N,,"当月解消件数",事実,ddl/05_mrt.sql:47
+MRT_DELINQ_SUMMARY_M,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:48
+MRT_DELINQ_SUMMARY_M,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:49
+MRT_DELINQ_SUMMARY_M,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:50
+MRT_DELINQ_SUMMARY_M,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:51
+MRT_LOAN_PORTFOLIO_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:69
+MRT_LOAN_PORTFOLIO_M,BRANCH_CD,2,VARCHAR2(4),N,PK,"店番",事実,ddl/05_mrt.sql:70
+MRT_LOAN_PORTFOLIO_M,PRODUCT_CD,3,VARCHAR2(6),N,PK,"融資商品コード",事実,ddl/05_mrt.sql:71
+MRT_LOAN_PORTFOLIO_M,CORP_INDIV_KBN,4,VARCHAR2(1),N,PK,"法人個人区分",事実,ddl/05_mrt.sql:72
+MRT_LOAN_PORTFOLIO_M,LOAN_CNT,5,NUMBER(9),N,,"件数",事実,ddl/05_mrt.sql:73
+MRT_LOAN_PORTFOLIO_M,PRINCIPAL_BAL,6,NUMBER(15),N,,"元金残高（円）",事実,ddl/05_mrt.sql:74
+MRT_LOAN_PORTFOLIO_M,AVG_RATE,7,"NUMBER(7,5)",Y,,"残高加重平均金利（%）",事実,ddl/05_mrt.sql:75
+MRT_LOAN_PORTFOLIO_M,NEW_LOAN_AMT,8,NUMBER(15),N,,"当月新規実行額（円）",事実,ddl/05_mrt.sql:76
+MRT_LOAN_PORTFOLIO_M,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:77
+MRT_LOAN_PORTFOLIO_M,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:78
+MRT_LOAN_PORTFOLIO_M,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:79
+MRT_LOAN_PORTFOLIO_M,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:80
+MRT_OBLIGOR_MIGRATION_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:129
+MRT_OBLIGOR_MIGRATION_M,FROM_CLASS,2,VARCHAR2(2),N,PK,"前月の債務者区分（新規は 00）",事実,ddl/05_mrt.sql:130
+MRT_OBLIGOR_MIGRATION_M,TO_CLASS,3,VARCHAR2(2),N,PK,"当月の債務者区分（解消は 99）",事実,ddl/05_mrt.sql:131
+MRT_OBLIGOR_MIGRATION_M,CUST_CNT,4,NUMBER(9),N,,"先数",事実,ddl/05_mrt.sql:132
+MRT_OBLIGOR_MIGRATION_M,LOAN_BAL,5,NUMBER(15),N,,"当月債権額（円）",事実,ddl/05_mrt.sql:133
+MRT_OBLIGOR_MIGRATION_M,INS_PROC_DATE,6,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:134
+MRT_OBLIGOR_MIGRATION_M,UPD_PROC_DATE,7,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:135
+MRT_OBLIGOR_MIGRATION_M,INS_RUN_ID,8,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:136
+MRT_OBLIGOR_MIGRATION_M,UPD_TS,9,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:137
+MRT_INDUSTRY_EXPOSURE_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:152
+MRT_INDUSTRY_EXPOSURE_M,REPORT_INDUSTRY_CD,2,VARCHAR2(3),N,PK,"報告用業種区分",事実,ddl/05_mrt.sql:153
+MRT_INDUSTRY_EXPOSURE_M,CORP_INDIV_KBN,3,VARCHAR2(1),N,PK,"法人個人区分",事実,ddl/05_mrt.sql:154
+MRT_INDUSTRY_EXPOSURE_M,CUST_CNT,4,NUMBER(9),N,,"先数",事実,ddl/05_mrt.sql:155
+MRT_INDUSTRY_EXPOSURE_M,LOAN_CNT,5,NUMBER(9),N,,"件数",事実,ddl/05_mrt.sql:156
+MRT_INDUSTRY_EXPOSURE_M,PRINCIPAL_BAL,6,NUMBER(15),N,,"元金残高（円）",事実,ddl/05_mrt.sql:157
+MRT_INDUSTRY_EXPOSURE_M,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:158
+MRT_INDUSTRY_EXPOSURE_M,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:159
+MRT_INDUSTRY_EXPOSURE_M,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:160
+MRT_INDUSTRY_EXPOSURE_M,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:161
+MRT_LARGE_EXPOSURE_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:177
+MRT_LARGE_EXPOSURE_M,GROUP_CD,2,VARCHAR2(8),N,PK,"グループコード",事実,ddl/05_mrt.sql:178
+MRT_LARGE_EXPOSURE_M,CUST_CNT,3,NUMBER(5),N,,"構成先数",事実,ddl/05_mrt.sql:179
+MRT_LARGE_EXPOSURE_M,LOAN_BAL,4,NUMBER(15),N,,"貸出残高（円）",事実,ddl/05_mrt.sql:180
+MRT_LARGE_EXPOSURE_M,GUARANTEE_BAL,5,NUMBER(15),N,,"保証会社保証額（円）",事実,ddl/05_mrt.sql:181
+MRT_LARGE_EXPOSURE_M,EXPOSURE_AMT,6,NUMBER(15),N,,"与信額（円）",事実,ddl/05_mrt.sql:182
+MRT_LARGE_EXPOSURE_M,CAPITAL_RATIO,7,"NUMBER(7,4)",N,,"自己資本に対する比率（%）",事実,ddl/05_mrt.sql:183
+MRT_LARGE_EXPOSURE_M,INS_PROC_DATE,8,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:184
+MRT_LARGE_EXPOSURE_M,UPD_PROC_DATE,9,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:185
+MRT_LARGE_EXPOSURE_M,INS_RUN_ID,10,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:186
+MRT_LARGE_EXPOSURE_M,UPD_TS,11,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:187
+MRT_BRANCH_KPI_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/05_mrt.sql:204
+MRT_BRANCH_KPI_M,BRANCH_CD,2,VARCHAR2(4),N,PK,"店番",事実,ddl/05_mrt.sql:205
+MRT_BRANCH_KPI_M,LOAN_CNT,3,NUMBER(9),N,,"貸出件数",事実,ddl/05_mrt.sql:206
+MRT_BRANCH_KPI_M,LOAN_BAL,4,NUMBER(15),N,,"貸出残高（円）",事実,ddl/05_mrt.sql:207
+MRT_BRANCH_KPI_M,DELINQ_CNT,5,NUMBER(9),N,,"延滞件数",事実,ddl/05_mrt.sql:208
+MRT_BRANCH_KPI_M,DELINQ_RATE,6,"NUMBER(7,4)",N,,"延滞率（%、件数ベース）",事実,ddl/05_mrt.sql:209
+MRT_BRANCH_KPI_M,NEW_LOAN_AMT,7,NUMBER(15),N,,"当月新規実行額（円）",事実,ddl/05_mrt.sql:210
+MRT_BRANCH_KPI_M,DEPOSIT_BAL,8,NUMBER(15),N,,"預金残高（円）",事実,ddl/05_mrt.sql:211
+MRT_BRANCH_KPI_M,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:212
+MRT_BRANCH_KPI_M,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:213
+MRT_BRANCH_KPI_M,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:214
+MRT_BRANCH_KPI_M,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:215
+MRT_CUSTOMER_MSK,CUST_KEY,1,VARCHAR2(32),N,PK,"顧客キー（仮名）",事実,ddl/05_mrt.sql:293
+MRT_CUSTOMER_MSK,CUST_KBN,2,VARCHAR2(1),N,,"個人法人区分",事実,ddl/05_mrt.sql:294
+MRT_CUSTOMER_MSK,AGE_BAND,3,VARCHAR2(3),Y,,"年齢帯（10歳刻み）",事実,ddl/05_mrt.sql:295
+MRT_CUSTOMER_MSK,GENDER_CD,4,VARCHAR2(1),Y,,"性別コード",事実,ddl/05_mrt.sql:296
+MRT_CUSTOMER_MSK,PREFECTURE_CD,5,VARCHAR2(2),Y,,"都道府県コード",事実,ddl/05_mrt.sql:297
+MRT_CUSTOMER_MSK,INDUSTRY_CD,6,VARCHAR2(4),Y,,"業種コード",事実,ddl/05_mrt.sql:298
+MRT_CUSTOMER_MSK,MAIN_BRANCH_CD,7,VARCHAR2(4),Y,,"主管店番",事実,ddl/05_mrt.sql:299
+MRT_CUSTOMER_MSK,LOAN_BAL,8,NUMBER(15),N,,"貸出残高（円）",事実,ddl/05_mrt.sql:300
+MRT_CUSTOMER_MSK,DEPOSIT_BAL,9,NUMBER(15),N,,"預金残高（円）",事実,ddl/05_mrt.sql:301
+MRT_CUSTOMER_MSK,OBLIGOR_CLASS,10,VARCHAR2(2),Y,,"直近の債務者区分",事実,ddl/05_mrt.sql:302
+MRT_CUSTOMER_MSK,INS_PROC_DATE,11,DATE,N,,"登録処理日",事実,ddl/05_mrt.sql:303
+MRT_CUSTOMER_MSK,UPD_PROC_DATE,12,DATE,N,,"更新処理日",事実,ddl/05_mrt.sql:304
+MRT_CUSTOMER_MSK,INS_RUN_ID,13,NUMBER(12),N,,"登録実行ID",事実,ddl/05_mrt.sql:305
+MRT_CUSTOMER_MSK,UPD_TS,14,TIMESTAMP,N,,"更新日時",事実,ddl/05_mrt.sql:306
+RPT_DELINQ_DAILY_LIST,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/06_rpt.sql:9
+RPT_DELINQ_DAILY_LIST,BRANCH_CD,2,VARCHAR2(4),N,,"取扱店番",事実,ddl/06_rpt.sql:10
+RPT_DELINQ_DAILY_LIST,LOAN_NO,3,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/06_rpt.sql:11
+RPT_DELINQ_DAILY_LIST,CUST_NO,4,VARCHAR2(10),N,,"顧客番号",事実,ddl/06_rpt.sql:12
+RPT_DELINQ_DAILY_LIST,CUST_NAME_KANJI,5,VARCHAR2(120),Y,,"氏名・名称",事実,ddl/06_rpt.sql:13
+RPT_DELINQ_DAILY_LIST,TEL_NO,6,VARCHAR2(15),Y,,"電話番号",事実,ddl/06_rpt.sql:14
+RPT_DELINQ_DAILY_LIST,ADDRESS,7,VARCHAR2(400),Y,,"住所",事実,ddl/06_rpt.sql:15
+RPT_DELINQ_DAILY_LIST,PRODUCT_NAME,8,VARCHAR2(80),Y,,"商品名",事実,ddl/06_rpt.sql:16
+RPT_DELINQ_DAILY_LIST,DELINQ_DAYS,9,NUMBER(5),N,,"延滞日数",事実,ddl/06_rpt.sql:17
+RPT_DELINQ_DAILY_LIST,DELINQ_CLASS,10,VARCHAR2(1),N,,"延滞区分",事実,ddl/06_rpt.sql:18
+RPT_DELINQ_DAILY_LIST,UNPAID_PRINCIPAL,11,NUMBER(15),N,,"未収元金（円）",事実,ddl/06_rpt.sql:19
+RPT_DELINQ_DAILY_LIST,UNPAID_INTEREST,12,NUMBER(15),N,,"未収利息（円）",事実,ddl/06_rpt.sql:20
+RPT_DELINQ_DAILY_LIST,PRINCIPAL_BAL,13,NUMBER(15),N,,"元金残高（円）",事実,ddl/06_rpt.sql:21
+RPT_DELINQ_DAILY_LIST,INS_PROC_DATE,14,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:22
+RPT_DELINQ_DAILY_LIST,UPD_PROC_DATE,15,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:23
+RPT_DELINQ_DAILY_LIST,INS_RUN_ID,16,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:24
+RPT_DELINQ_DAILY_LIST,UPD_TS,17,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:25
+RPT_COLLECTION_NOTICE,BASE_DATE,1,DATE,N,PK,"基準日",事実,ddl/06_rpt.sql:48
+RPT_COLLECTION_NOTICE,BRANCH_CD,2,VARCHAR2(4),N,,"取扱店番",事実,ddl/06_rpt.sql:49
+RPT_COLLECTION_NOTICE,LOAN_NO,3,VARCHAR2(14),N,PK,"貸出番号",事実,ddl/06_rpt.sql:50
+RPT_COLLECTION_NOTICE,CUST_NAME_KANJI,4,VARCHAR2(120),Y,,"氏名・名称（漢字）",事実,ddl/06_rpt.sql:51
+RPT_COLLECTION_NOTICE,CUST_NAME_KANA,5,VARCHAR2(120),Y,,"氏名・名称（カナ）",事実,ddl/06_rpt.sql:52
+RPT_COLLECTION_NOTICE,TEL_NO,6,VARCHAR2(15),Y,,"電話番号",事実,ddl/06_rpt.sql:53
+RPT_COLLECTION_NOTICE,MOBILE_NO,7,VARCHAR2(15),Y,,"携帯電話番号",事実,ddl/06_rpt.sql:54
+RPT_COLLECTION_NOTICE,ADDRESS,8,VARCHAR2(400),Y,,"住所",事実,ddl/06_rpt.sql:55
+RPT_COLLECTION_NOTICE,OLDEST_DUE_DATE,9,DATE,N,,"最も古い未収の約定日",事実,ddl/06_rpt.sql:56
+RPT_COLLECTION_NOTICE,UNPAID_AMT,10,NUMBER(15),N,,"未収額（円）",事実,ddl/06_rpt.sql:57
+RPT_COLLECTION_NOTICE,COLLECTION_STAGE,11,VARCHAR2(1),N,,"督促段階",事実,ddl/06_rpt.sql:58
+RPT_COLLECTION_NOTICE,PAY_ACC_NO,12,VARCHAR2(10),Y,,"引落口座番号",事実,ddl/06_rpt.sql:59
+RPT_COLLECTION_NOTICE,DEPOSIT_BAL,13,NUMBER(15),Y,,"引落口座残高（円）",事実,ddl/06_rpt.sql:60
+RPT_COLLECTION_NOTICE,INS_PROC_DATE,14,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:61
+RPT_COLLECTION_NOTICE,UPD_PROC_DATE,15,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:62
+RPT_COLLECTION_NOTICE,INS_RUN_ID,16,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:63
+RPT_COLLECTION_NOTICE,UPD_TS,17,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:64
+RPT_RISK_LOAN_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:87
+RPT_RISK_LOAN_M,CORP_INDIV_KBN,2,VARCHAR2(1),N,PK,"法人個人区分（0:合計）",事実,ddl/06_rpt.sql:88
+RPT_RISK_LOAN_M,BANKRUPT_ETC_AMT,3,NUMBER(15),N,,"破産更生債権及びこれらに準ずる債権（円）",事実,ddl/06_rpt.sql:89
+RPT_RISK_LOAN_M,DOUBTFUL_AMT,4,NUMBER(15),N,,"危険債権（円）",事実,ddl/06_rpt.sql:90
+RPT_RISK_LOAN_M,DELINQ_3M_AMT,5,NUMBER(15),N,,"三月以上延滞債権（円）",事実,ddl/06_rpt.sql:91
+RPT_RISK_LOAN_M,RESTRUCT_AMT,6,NUMBER(15),N,,"貸出条件緩和債権（円）",事実,ddl/06_rpt.sql:92
+RPT_RISK_LOAN_M,NORMAL_AMT,7,NUMBER(15),N,,"正常債権（円）",事実,ddl/06_rpt.sql:93
+RPT_RISK_LOAN_M,TOTAL_AMT,8,NUMBER(15),N,,"合計（円）",事実,ddl/06_rpt.sql:94
+RPT_RISK_LOAN_M,INS_PROC_DATE,9,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:95
+RPT_RISK_LOAN_M,UPD_PROC_DATE,10,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:96
+RPT_RISK_LOAN_M,INS_RUN_ID,11,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:97
+RPT_RISK_LOAN_M,UPD_TS,12,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:98
+RPT_SELF_ASSESS_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:116
+RPT_SELF_ASSESS_M,OBLIGOR_CLASS,2,VARCHAR2(2),N,PK,"債務者区分",事実,ddl/06_rpt.sql:117
+RPT_SELF_ASSESS_M,CUST_CNT,3,NUMBER(9),N,,"先数",事実,ddl/06_rpt.sql:118
+RPT_SELF_ASSESS_M,LOAN_BAL,4,NUMBER(15),N,,"債権額（円）",事実,ddl/06_rpt.sql:119
+RPT_SELF_ASSESS_M,SECURED_AMT,5,NUMBER(15),N,,"保全額（円）",事実,ddl/06_rpt.sql:120
+RPT_SELF_ASSESS_M,UNSECURED_AMT,6,NUMBER(15),N,,"未保全額（円）",事実,ddl/06_rpt.sql:121
+RPT_SELF_ASSESS_M,PROVISION_AMT,7,NUMBER(15),N,,"引当額（円）",事実,ddl/06_rpt.sql:122
+RPT_SELF_ASSESS_M,INS_PROC_DATE,8,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:123
+RPT_SELF_ASSESS_M,UPD_PROC_DATE,9,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:124
+RPT_SELF_ASSESS_M,INS_RUN_ID,10,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:125
+RPT_SELF_ASSESS_M,UPD_TS,11,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:126
+RPT_LARGE_EXPOSURE_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:143
+RPT_LARGE_EXPOSURE_M,GROUP_CD,2,VARCHAR2(8),N,PK,"グループコード",事実,ddl/06_rpt.sql:144
+RPT_LARGE_EXPOSURE_M,GROUP_NAME,3,VARCHAR2(120),Y,,"グループ名",事実,ddl/06_rpt.sql:145
+RPT_LARGE_EXPOSURE_M,CUST_CNT,4,NUMBER(5),N,,"構成先数",事実,ddl/06_rpt.sql:146
+RPT_LARGE_EXPOSURE_M,EXPOSURE_AMT,5,NUMBER(15),N,,"与信額（円）",事実,ddl/06_rpt.sql:147
+RPT_LARGE_EXPOSURE_M,CAPITAL_RATIO,6,"NUMBER(7,4)",N,,"自己資本に対する比率（%）",事実,ddl/06_rpt.sql:148
+RPT_LARGE_EXPOSURE_M,LIMIT_EXCEED_FLG,7,CHAR(1),N,,"行内上限超過フラグ",事実,ddl/06_rpt.sql:149
+RPT_LARGE_EXPOSURE_M,INS_PROC_DATE,8,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:150
+RPT_LARGE_EXPOSURE_M,UPD_PROC_DATE,9,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:151
+RPT_LARGE_EXPOSURE_M,INS_RUN_ID,10,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:152
+RPT_LARGE_EXPOSURE_M,UPD_TS,11,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:153
+RPT_PROVISION_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:170
+RPT_PROVISION_M,OBLIGOR_CLASS,2,VARCHAR2(2),N,PK,"債務者区分",事実,ddl/06_rpt.sql:171
+RPT_PROVISION_M,LOAN_BAL,3,NUMBER(15),N,,"債権額（円）",事実,ddl/06_rpt.sql:172
+RPT_PROVISION_M,UNSECURED_AMT,4,NUMBER(15),N,,"未保全額（円）",事実,ddl/06_rpt.sql:173
+RPT_PROVISION_M,PROVISION_RATE,5,"NUMBER(7,5)",N,,"引当率",事実,ddl/06_rpt.sql:174
+RPT_PROVISION_M,PROVISION_AMT,6,NUMBER(15),N,,"引当額（円）",事実,ddl/06_rpt.sql:175
+RPT_PROVISION_M,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:176
+RPT_PROVISION_M,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:177
+RPT_PROVISION_M,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:178
+RPT_PROVISION_M,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:179
+RPT_INDUSTRY_LOAN_M,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:195
+RPT_INDUSTRY_LOAN_M,REPORT_INDUSTRY_CD,2,VARCHAR2(3),N,PK,"報告用業種区分",事実,ddl/06_rpt.sql:196
+RPT_INDUSTRY_LOAN_M,INDUSTRY_NAME,3,VARCHAR2(100),N,,"報告用業種名",事実,ddl/06_rpt.sql:197
+RPT_INDUSTRY_LOAN_M,CUST_CNT,4,NUMBER(9),N,,"先数",事実,ddl/06_rpt.sql:198
+RPT_INDUSTRY_LOAN_M,LOAN_BAL,5,NUMBER(15),N,,"貸出金残高（百万円、切り捨て）",事実,ddl/06_rpt.sql:199
+RPT_INDUSTRY_LOAN_M,INS_PROC_DATE,6,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:200
+RPT_INDUSTRY_LOAN_M,UPD_PROC_DATE,7,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:201
+RPT_INDUSTRY_LOAN_M,INS_RUN_ID,8,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:202
+RPT_INDUSTRY_LOAN_M,UPD_TS,9,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:203
+RPT_MGMT_MONTHLY,BASE_MONTH,1,DATE,N,PK,"基準月（月初日）",事実,ddl/06_rpt.sql:218
+RPT_MGMT_MONTHLY,ITEM_CD,2,VARCHAR2(20),N,PK,"項目コード",事実,ddl/06_rpt.sql:219
+RPT_MGMT_MONTHLY,ITEM_NAME,3,VARCHAR2(200),N,,"項目名",事実,ddl/06_rpt.sql:220
+RPT_MGMT_MONTHLY,CURR_VALUE,4,"NUMBER(18,4)",Y,,"当月値",事実,ddl/06_rpt.sql:221
+RPT_MGMT_MONTHLY,PREV_VALUE,5,"NUMBER(18,4)",Y,,"前月値",事実,ddl/06_rpt.sql:222
+RPT_MGMT_MONTHLY,YOY_VALUE,6,"NUMBER(18,4)",Y,,"前年同月値",事実,ddl/06_rpt.sql:223
+RPT_MGMT_MONTHLY,INS_PROC_DATE,7,DATE,N,,"登録処理日",事実,ddl/06_rpt.sql:224
+RPT_MGMT_MONTHLY,UPD_PROC_DATE,8,DATE,N,,"更新処理日",事実,ddl/06_rpt.sql:225
+RPT_MGMT_MONTHLY,INS_RUN_ID,9,NUMBER(12),N,,"登録実行ID",事実,ddl/06_rpt.sql:226
+RPT_MGMT_MONTHLY,UPD_TS,10,TIMESTAMP,N,,"更新日時",事実,ddl/06_rpt.sql:227
+CTL_JOB_RUN,RUN_ID,1,NUMBER(12),N,PK,"実行ID",事実,ddl/02_ctl.sql:28
+CTL_JOB_RUN,PROGRAM_ID,2,VARCHAR2(30),N,,"プログラムID",事実,ddl/02_ctl.sql:29
+CTL_JOB_RUN,JOB_ID,3,VARCHAR2(30),Y,,"ジョブID",事実,ddl/02_ctl.sql:30
+CTL_JOB_RUN,PROC_DATE,4,DATE,N,,"処理日",事実,ddl/02_ctl.sql:31
+CTL_JOB_RUN,START_TS,5,TIMESTAMP,N,,"開始日時",事実,ddl/02_ctl.sql:32
+CTL_JOB_RUN,END_TS,6,TIMESTAMP,Y,,"終了日時",事実,ddl/02_ctl.sql:33
+CTL_JOB_RUN,STATUS,7,VARCHAR2(1),N,,"状態（R:実行中 N:正常 E:異常）",事実,ddl/02_ctl.sql:34
+CTL_JOB_RUN,IN_CNT,8,NUMBER(12),Y,,"入力件数",事実,ddl/02_ctl.sql:35
+CTL_JOB_RUN,OUT_CNT,9,NUMBER(12),Y,,"出力件数",事実,ddl/02_ctl.sql:36
+CTL_JOB_RUN,MESSAGE,10,VARCHAR2(1000),Y,,"メッセージ",事実,ddl/02_ctl.sql:37
+CTL_ERROR_LOG,LOG_ID,1,NUMBER(12),N,PK,"ログID",事実,ddl/02_ctl.sql:96
+CTL_ERROR_LOG,RUN_ID,2,NUMBER(12),Y,,"実行ID",事実,ddl/02_ctl.sql:97
+CTL_ERROR_LOG,PROGRAM_ID,3,VARCHAR2(30),N,,"プログラムID",事実,ddl/02_ctl.sql:98
+CTL_ERROR_LOG,LOG_TS,4,TIMESTAMP,N,,"記録日時",事実,ddl/02_ctl.sql:99
+CTL_ERROR_LOG,SEVERITY,5,VARCHAR2(1),N,,"重要度（I:情報 W:警告 E:エラー）",事実,ddl/02_ctl.sql:100
+CTL_ERROR_LOG,ERR_CODE,6,VARCHAR2(10),Y,,"エラーコード",事実,ddl/02_ctl.sql:101
+CTL_ERROR_LOG,ERR_MSG,7,VARCHAR2(4000),Y,,"エラーメッセージ",事実,ddl/02_ctl.sql:102
+CTL_ERROR_LOG,KEY_INFO,8,VARCHAR2(400),Y,,"対象キー",事実,ddl/02_ctl.sql:103
+CTL_FILE_RECV,FILE_ID,1,VARCHAR2(20),N,PK,"ファイルID",事実,ddl/02_ctl.sql:54
+CTL_FILE_RECV,PROC_DATE,2,DATE,N,PK,"処理日",事実,ddl/02_ctl.sql:55
+CTL_FILE_RECV,FILE_NAME,3,VARCHAR2(200),N,,"ファイル名",事実,ddl/02_ctl.sql:56
+CTL_FILE_RECV,RECV_TS,4,TIMESTAMP,Y,,"受信日時",事実,ddl/02_ctl.sql:57
+CTL_FILE_RECV,TRAILER_CNT,5,NUMBER(12),Y,,"トレーラ件数",事実,ddl/02_ctl.sql:58
+CTL_FILE_RECV,LOADED_CNT,6,NUMBER(12),Y,,"取込件数",事実,ddl/02_ctl.sql:59
+CTL_FILE_RECV,CHECK_STATUS,7,VARCHAR2(1),N,,"照合結果（0:未照合 1:一致 9:不一致）",事実,ddl/02_ctl.sql:60
+CTL_FILE_RECV,UPD_TS,8,TIMESTAMP,N,,"更新日時",事実,ddl/02_ctl.sql:61
+CTL_FILE_SEND,FILE_ID,1,VARCHAR2(20),N,PK,"ファイルID",事実,ddl/02_ctl.sql:75
+CTL_FILE_SEND,PROC_DATE,2,DATE,N,PK,"処理日",事実,ddl/02_ctl.sql:76
+CTL_FILE_SEND,FILE_NAME,3,VARCHAR2(200),N,,"ファイル名",事実,ddl/02_ctl.sql:77
+CTL_FILE_SEND,CREATE_TS,4,TIMESTAMP,Y,,"作成日時",事実,ddl/02_ctl.sql:78
+CTL_FILE_SEND,RECORD_CNT,5,NUMBER(12),Y,,"出力件数",事実,ddl/02_ctl.sql:79
+CTL_FILE_SEND,SEND_STATUS,6,VARCHAR2(1),N,,"送信状態（0:未送信 1:送信済 9:送信失敗）",事実,ddl/02_ctl.sql:80
+CTL_FILE_SEND,SEND_TS,7,TIMESTAMP,Y,,"送信日時",事実,ddl/02_ctl.sql:81
+CTL_FILE_SEND,UPD_TS,8,TIMESTAMP,N,,"更新日時",事実,ddl/02_ctl.sql:82
+cdwh_<処理日>.log,1 項目め,1,文字 23 桁（YYYY-MM-DD HH24:MI:SS.FF3）,,,,,plsql/pkg_ctl_common.sql:235
+cdwh_<処理日>.log,2 項目め,2,最大 30 文字,,,,,plsql/pkg_ctl_common.sql:236
+cdwh_<処理日>.log,3 項目め,3,長さは決めていない,,,,,plsql/pkg_ctl_common.sql:237
+cdwh_<処理日>.log,4 項目め,4,長さは決めていない,,,,,plsql/pkg_ctl_common.sql:238
+cdwh_<処理日>.log,5 項目め,5,最大 4000 文字,,,,,plsql/pkg_ctl_common.sql:239
+cdwh_<処理日>.log,6 項目め,6,最大 400 文字,,,,,plsql/pkg_ctl_common.sql:240

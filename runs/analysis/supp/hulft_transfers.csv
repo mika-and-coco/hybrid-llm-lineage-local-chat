@@ -1,0 +1,21 @@
+﻿種類,ID,定義ファイル,行,FILENAME,OWNER,GROUP,PERM,TRANSMODE,ABNORMAL,RCVTYPE,GENCTL,JOBID,GRPID,PASSWORD,JOBWAIT,COMMENT,COMP,TRANSTYPE,KJCHNGE,CLEAR
+RCVFILE,CDWHR01,hulft_rcv.prm,5,/cdwh/recv/cif/cif_customer.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR01,GCIFBAT01,あり,T,顧客管理 cif_customer（日次）,,,,
+RCVFILE,CDWHR02,hulft_rcv.prm,21,/cdwh/recv/cif/cif_address.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR02,GCIFBAT01,あり,T,顧客管理 cif_address（日次）,,,,
+RCVFILE,CDWHR03,hulft_rcv.prm,37,/cdwh/recv/cif/cif_group.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR03,GCIFBAT01,あり,T,顧客管理 cif_group（日次）,,,,
+RCVFILE,CDWHR04,hulft_rcv.prm,53,/cdwh/recv/loan/ln_contract.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR04,GLOANBAT01,あり,T,融資システム ln_contract（日次）,,,,
+RCVFILE,CDWHR05,hulft_rcv.prm,69,/cdwh/recv/loan/ln_balance.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR05,GLOANBAT01,あり,T,融資システム ln_balance（日次）,,,,
+RCVFILE,CDWHR06,hulft_rcv.prm,85,/cdwh/recv/loan/ln_repay_sched.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR06,GLOANBAT01,あり,T,融資システム ln_repay_sched（日次）,,,,
+RCVFILE,CDWHR07,hulft_rcv.prm,101,/cdwh/recv/loan/ln_repay_result.dat,cdwhbat,cdwh,640,MOD,DELETE,S,NO,JCDWHR07,GLOANBAT01,あり,T,融資システム ln_repay_result（日次）,,,,
+RCVFILE,CDWHR08,hulft_rcv.prm,117,/cdwh/recv/loan/ln_collateral.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR08,GLOANBAT01,あり,T,融資システム ln_collateral（日次）,,,,
+RCVFILE,CDWHR09,hulft_rcv.prm,133,/cdwh/recv/loan/ln_guarantee.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR09,GLOANBAT01,あり,T,融資システム ln_guarantee（日次）,,,,
+RCVFILE,CDWHR10,hulft_rcv.prm,149,/cdwh/recv/acc/acc_balance.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR10,GCOREGW01,あり,T,勘定系 acc_balance（日次）,,,,
+RCVFILE,CDWHR11,hulft_rcv.prm,165,/cdwh/recv/acc/acc_txn.dat,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR11,GCOREGW01,あり,T,勘定系 acc_txn（日次）,,,,
+RCVFILE,CDWHR12,hulft_rcv.prm,181,/cdwh/recv/sin/sin_rating.csv,cdwhbat,cdwh,640,REP,DELETE,S,NO,JCDWHR12,GSINAPP01,あり,T,審査システム sin_rating（月次）,,,,
+SNDFILE,CDWHS01,hulft_snd.prm,7,/cdwh/send/delinq_daily_list.csv,,,,,,,,,GBRNAPP01,あり,,営業店システム delinq_daily_list（日次）,3,TEXT,N,K
+SNDFILE,CDWHS02,hulft_snd.prm,18,/cdwh/send/collection_notice.csv,,,,,,,,,GBRNAPP02,なし,,営業店システム collection_notice（日次）,3,TEXT,N,K
+SNDFILE,CDWHS03,hulft_snd.prm,28,/cdwh/send/risk_loan.csv,,,,,,,,,GREGAPP01,あり,,当局報告システム risk_loan（月次）,3,TEXT,N,K
+SNDFILE,CDWHS04,hulft_snd.prm,39,/cdwh/send/self_assess.csv,,,,,,,,,GREGAPP01,あり,,当局報告システム self_assess（月次）,3,TEXT,N,K
+SNDFILE,CDWHS05,hulft_snd.prm,50,/cdwh/send/large_exposure.csv,,,,,,,,,GREGAPP01,あり,,当局報告システム large_exposure（月次）,3,TEXT,N,K
+SNDFILE,CDWHS06,hulft_snd.prm,61,/cdwh/send/industry_loan.csv,,,,,,,,,GREGAPP01,あり,,当局報告システム industry_loan（月次）,3,TEXT,N,K
+SNDFILE,CDWHS07,hulft_snd.prm,72,/cdwh/send/provision.csv,,,,,,,,,GRISKAPP01,あり,,リスク管理システム provision（月次）,3,TEXT,N,K
+SNDFILE,CDWHS08,hulft_snd.prm,83,/cdwh/send/mgmt_monthly.csv,,,,,,,,,GMGMTAPP01,あり,,経営管理システム mgmt_monthly（月次）,3,TEXT,N,K

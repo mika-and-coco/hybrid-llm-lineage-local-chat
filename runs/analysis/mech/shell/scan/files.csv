@@ -1,0 +1,28 @@
+﻿path,kind,shell,encoding,newline,lines,code_lines,called_by,calls,entry_candidate,in_jobs,prod_path,has_trap,has_set_e,exit_codes
+archive_recv.sh,shell,bash,utf-8,LF,68,39,0,1,True,1,/cdwh/bin/archive_recv.sh,False,False,4
+batch.env,shell,sh?,utf-8,LF,101,52,15,0,False,0,,False,False,
+ctl/acc_balance.ctl,text,,utf-8,LF,30,30,0,0,False,0,,False,False,
+ctl/acc_txn.ctl,text,,utf-8,LF,31,31,0,0,False,0,,False,False,
+ctl/cif_address.ctl,text,,utf-8,LF,32,32,0,0,False,0,,False,False,
+ctl/cif_customer.ctl,text,,utf-8,LF,36,36,0,0,False,0,,False,False,
+ctl/cif_group.ctl,text,,utf-8,LF,28,28,0,0,False,0,,False,False,
+ctl/ln_balance.ctl,text,,utf-8,LF,28,28,0,0,False,0,,False,False,
+ctl/ln_collateral.ctl,text,,utf-8,LF,31,31,0,0,False,0,,False,False,
+ctl/ln_contract.ctl,text,,utf-8,LF,36,36,0,0,False,0,,False,False,
+ctl/ln_guarantee.ctl,text,,utf-8,LF,31,31,0,0,False,0,,False,False,
+ctl/ln_repay_result.ctl,text,,utf-8,LF,30,30,0,0,False,0,,False,False,
+ctl/ln_repay_sched.ctl,text,,utf-8,LF,28,28,0,0,False,0,,False,False,
+day_end.sh,shell,bash,utf-8,LF,49,28,0,2,True,1,/cdwh/bin/day_end.sh,False,False,0 8
+day_start.sh,shell,bash,utf-8,LF,44,24,0,2,True,1,/cdwh/bin/day_start.sh,False,False,0 8
+gather_stats.sh,shell,bash,utf-8,LF,35,16,0,1,True,2,/cdwh/bin/gather_stats.sh,False,False,0 4
+load_acc.sh,shell,bash,utf-8,LF,100,62,0,1,True,1,/cdwh/bin/load_acc.sh,False,False,0 8
+load_cif.sh,shell,bash,utf-8,LF,94,58,0,1,True,1,/cdwh/bin/load_cif.sh,False,False,0 8
+load_loan.sh,shell,bash,utf-8,LF,96,59,0,1,True,1,/cdwh/bin/load_loan.sh,False,False,0 8
+load_sin.sh,shell,bash,utf-8,LF,85,54,0,2,True,1,/cdwh/bin/load_sin.sh,False,False,0 8
+month_check.sh,shell,bash,utf-8,LF,41,21,0,1,True,1,/cdwh/bin/month_check.sh,False,False,0 8
+notify.sh,shell,bash,utf-8,LF,49,20,1,1,False,17,/cdwh/bin/notify.sh,False,False,0
+purge_log.sh,shell,bash,utf-8,LF,28,11,0,1,True,1,/cdwh/bin/purge_log.sh,False,False,0
+recv_wait.sh,shell,bash,utf-8,LF,58,33,0,1,True,4,/cdwh/bin/recv_wait.sh,False,False,0 8
+run_plsql.sh,shell,bash,utf-8,LF,91,55,2,1,False,43,/cdwh/bin/run_plsql.sh,False,False,0 8 12
+send_file.sh,shell,bash,utf-8,LF,101,68,0,1,True,3,/cdwh/bin/send_file.sh,False,False,0 8
+send_verify.sh,shell,bash,utf-8,LF,68,48,0,1,True,2,/cdwh/bin/send_verify.sh,False,False,0 8

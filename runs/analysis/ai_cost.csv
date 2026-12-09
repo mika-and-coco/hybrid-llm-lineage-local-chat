@@ -1,0 +1,19 @@
+﻿price_key,stage,usd
+bedrock_global,1 棚卸し,11.04
+bedrock_global,2 個別の設計書,59.35
+bedrock_global,3 全体の設計書,69.81
+bedrock_global,4 リネージ,36.96
+bedrock_global,5 情報セキュリティと運用定義の点検,4.27
+bedrock_global,計,181.43
+bedrock_regional,1 棚卸し,12.14
+bedrock_regional,2 個別の設計書,65.28
+bedrock_regional,3 全体の設計書,76.8
+bedrock_regional,4 リネージ,40.66
+bedrock_regional,5 情報セキュリティと運用定義の点検,4.69
+bedrock_regional,計,199.57
+anthropic_api,1 棚卸し,11.04
+anthropic_api,2 個別の設計書,59.35
+anthropic_api,3 全体の設計書,69.81
+anthropic_api,4 リネージ,36.96
+anthropic_api,5 情報セキュリティと運用定義の点検,4.27
+anthropic_api,計,181.43

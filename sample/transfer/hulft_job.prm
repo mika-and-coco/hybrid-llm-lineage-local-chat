@@ -1,0 +1,87 @@
+# HULFT8 for UNIX/Linux 管理情報（ジョブ起動情報）
+# 管理情報バッチ登録コマンドで登録する: utliupdt -f /cdwh/hulft/hulft_job.prm -r
+# 集信の正常終了後に受信完了フラグ（.end）を作る。recv_wait.sh がフラグの数を数えて受信完了を判断する
+
+JOB=JCDWHR01
+COMMENT=CDWHR01 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/cif/cif_customer.end
+DEFEND
+END
+
+JOB=JCDWHR02
+COMMENT=CDWHR02 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/cif/cif_address.end
+DEFEND
+END
+
+JOB=JCDWHR03
+COMMENT=CDWHR03 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/cif/cif_group.end
+DEFEND
+END
+
+JOB=JCDWHR04
+COMMENT=CDWHR04 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_contract.end
+DEFEND
+END
+
+JOB=JCDWHR05
+COMMENT=CDWHR05 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_balance.end
+DEFEND
+END
+
+JOB=JCDWHR06
+COMMENT=CDWHR06 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_repay_sched.end
+DEFEND
+END
+
+JOB=JCDWHR07
+COMMENT=CDWHR07 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_repay_result.end
+DEFEND
+END
+
+JOB=JCDWHR08
+COMMENT=CDWHR08 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_collateral.end
+DEFEND
+END
+
+JOB=JCDWHR09
+COMMENT=CDWHR09 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/loan/ln_guarantee.end
+DEFEND
+END
+
+JOB=JCDWHR10
+COMMENT=CDWHR10 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/acc/acc_balance.end
+DEFEND
+END
+
+JOB=JCDWHR11
+COMMENT=CDWHR11 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/acc/acc_txn.end
+DEFEND
+END
+
+JOB=JCDWHR12
+COMMENT=CDWHR12 集信後 受信完了フラグ
+JOB DEF
+ /bin/touch /cdwh/recv/sin/sin_rating.end
+DEFEND
+END

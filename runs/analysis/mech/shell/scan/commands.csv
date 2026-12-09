@@ -1,0 +1,8 @@
+﻿category,command,file,line
+圧縮・退避,gzip,archive_recv.sh,40
+DB,sqlplus,batch.env,82
+DB,sqlldr,load_acc.sh,63
+DB,sqlldr,load_cif.sh,61
+DB,sqlldr,load_loan.sh,63
+環境判定,hostname,notify.sh,39
+DB,sqlplus,run_plsql.sh,63

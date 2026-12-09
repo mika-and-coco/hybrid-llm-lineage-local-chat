@@ -1,0 +1,315 @@
+unit=CDWH_MONTH_RPT,,cdwhadm,;
+{
+	ty=n;
+	cm="月次 当局向け報告・経営月報";
+	el=JN_M02_RATING,n,+80 +48;
+	el=JN_M04_RPT_REG,n,+80 +144;
+	el=JN_M05_RPT_MGMT,n,+240 +48;
+	el=R_JN_M02_RATING,rj,+80 +432;
+	el=R_JN_M04_RPT_REG,rj,+80 +528;
+	el=R_JN_M05_RPT_MGMT,rj,+240 +432;
+	sd=1,*3;
+	st=1,18:00;
+	cy=1,(1,m);
+	rg=3;
+	ex="cdwh-bat01";
+	ar=(f=JN_M04_RPT_REG,t=JN_M05_RPT_MGMT);
+	ar=(f=JN_M02_RATING,t=R_JN_M02_RATING);
+	ar=(f=JN_M04_RPT_REG,t=R_JN_M04_RPT_REG);
+	ar=(f=JN_M05_RPT_MGMT,t=R_JN_M05_RPT_MGMT);
+	unit=JN_M02_RATING,,cdwhadm,;
+	{
+		ty=n;
+		cm="債務者区分・引当基礎";
+		el=M02_010,j,+80 +48;
+		el=M02_020,j,+240 +48;
+		el=M02_030,j,+400 +48;
+		el=M02_040,j,+560 +48;
+		el=M02_050,j,+720 +48;
+		el=M02_060,j,+720 +144;
+		ar=(f=M02_010,t=M02_020);
+		ar=(f=M02_020,t=M02_030);
+		ar=(f=M02_030,t=M02_040);
+		ar=(f=M02_040,t=M02_050);
+		ar=(f=M02_040,t=M02_060);
+		unit=M02_010,,cdwhadm,;
+		{
+			ty=j;
+			cm="受信待ち";
+			sc="/cdwh/bin/recv_wait.sh";
+			prm="SIN";
+			env="JOB_ID=M02_010";
+			etm=200;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M02_020,,cdwhadm,;
+		{
+			ty=j;
+			cm="自己査定取込";
+			sc="/cdwh/bin/load_sin.sh";
+			env="JOB_ID=M02_020";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M02_030,,cdwhadm,;
+		{
+			ty=j;
+			cm="件数照合";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_FILE_RECV_CHECK SIN";
+			env="JOB_ID=M02_030";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M02_040,,cdwhadm,;
+		{
+			ty=j;
+			cm="債務者区分";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_OBLIGOR_RATING";
+			env="JOB_ID=M02_040";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M02_050,,cdwhadm,;
+		{
+			ty=j;
+			cm="引当基礎";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_MRT_PROVISION_BASE";
+			env="JOB_ID=M02_050";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M02_060,,cdwhadm,;
+		{
+			ty=j;
+			cm="区分遷移";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_MRT_OBLIGOR_MIGRATION";
+			env="JOB_ID=M02_060";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+	}
+	unit=JN_M04_RPT_REG,,cdwhadm,;
+	{
+		ty=n;
+		cm="当局向け報告作成・送信";
+		el=M04_010,j,+80 +48;
+		el=M04_020,j,+80 +144;
+		el=M04_030,j,+80 +240;
+		el=M04_040,j,+80 +336;
+		el=M04_050,j,+80 +432;
+		el=M04_060,j,+240 +48;
+		el=M04_070,j,+400 +48;
+		el=M04_080,j,+560 +48;
+		sd=1,*3;
+		st=1,21:00;
+		ln=1,1;
+		cy=1,(1,m);
+		de=n;
+		ar=(f=M04_010,t=M04_060);
+		ar=(f=M04_020,t=M04_060);
+		ar=(f=M04_030,t=M04_060);
+		ar=(f=M04_040,t=M04_060);
+		ar=(f=M04_050,t=M04_060);
+		ar=(f=M04_060,t=M04_070);
+		ar=(f=M04_070,t=M04_080);
+		unit=M04_010,,cdwhadm,;
+		{
+			ty=j;
+			cm="リスク管理債権";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_RPT_RISK_LOAN";
+			env="JOB_ID=M04_010";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_020,,cdwhadm,;
+		{
+			ty=j;
+			cm="自己査定集計";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_RPT_SELF_ASSESS";
+			env="JOB_ID=M04_020";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_030,,cdwhadm,;
+		{
+			ty=j;
+			cm="大口信用供与等";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_RPT_LARGE_EXPOSURE";
+			env="JOB_ID=M04_030";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_040,,cdwhadm,;
+		{
+			ty=j;
+			cm="業種別貸出金";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_RPT_INDUSTRY_LOAN";
+			env="JOB_ID=M04_040";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_050,,cdwhadm,;
+		{
+			ty=j;
+			cm="引当金算定基礎";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_RPT_PROVISION";
+			env="JOB_ID=M04_050";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_060,,cdwhadm,;
+		{
+			ty=j;
+			cm="書き出し";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_FILE_EXPORT MONTHLY_REG";
+			env="JOB_ID=M04_060";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_070,,cdwhadm,;
+		{
+			ty=j;
+			cm="件数確認";
+			sc="/cdwh/bin/send_verify.sh";
+			prm="MONTHLY_REG";
+			env="JOB_ID=M04_070";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M04_080,,cdwhadm,;
+		{
+			ty=j;
+			cm="送信";
+			sc="/cdwh/bin/send_file.sh";
+			prm="MONTHLY_REG";
+			env="JOB_ID=M04_080";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+	}
+	unit=JN_M05_RPT_MGMT,,cdwhadm,;
+	{
+		ty=n;
+		cm="経営月報作成・送信";
+		el=M05_010,j,+80 +48;
+		el=M05_020,j,+240 +48;
+		el=M05_030,j,+400 +48;
+		ar=(f=M05_010,t=M05_020);
+		ar=(f=M05_020,t=M05_030);
+		unit=M05_010,,cdwhadm,;
+		{
+			ty=j;
+			cm="経営会議月報";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PRC_RPT_MGMT_MONTHLY";
+			env="JOB_ID=M05_010";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M05_020,,cdwhadm,;
+		{
+			ty=j;
+			cm="書き出し";
+			sc="/cdwh/bin/run_plsql.sh";
+			prm="PKG_FILE_EXPORT MONTHLY_MGMT";
+			env="JOB_ID=M05_020";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+		unit=M05_030,,cdwhadm,;
+		{
+			ty=j;
+			cm="送信";
+			sc="/cdwh/bin/send_file.sh";
+			prm="MONTHLY_MGMT";
+			env="JOB_ID=M05_030";
+			etm=120;
+			un="cdwhbat";
+			jd=cod;
+			wth=0;
+			tho=4;
+		}
+	}
+	unit=R_JN_M02_RATING,,cdwhadm,;
+	{
+		ty=rj;
+		cm="異常通知";
+		sc="/cdwh/bin/notify.sh";
+		prm="JN_M02_RATING";
+		un="cdwhbat";
+	}
+	unit=R_JN_M04_RPT_REG,,cdwhadm,;
+	{
+		ty=rj;
+		cm="異常通知";
+		sc="/cdwh/bin/notify.sh";
+		prm="JN_M04_RPT_REG";
+		un="cdwhbat";
+	}
+	unit=R_JN_M05_RPT_MGMT,,cdwhadm,;
+	{
+		ty=rj;
+		cm="異常通知";
+		sc="/cdwh/bin/notify.sh";
+		prm="JN_M05_RPT_MGMT";
+		un="cdwhbat";
+	}
+}

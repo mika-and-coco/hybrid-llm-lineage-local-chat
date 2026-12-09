@@ -1,0 +1,5 @@
+﻿サブシステム,ファイル,ユニット,サブシステムの決め方,定義ファイル,行
+CDWH,CDWH_DAILY.txt,/CDWH_DAILY,割り当て表,01_cdwh_daily.ajs,3
+CDWH,CDWH_MONTH_END.txt,/CDWH_MONTH_END,割り当て表,02_cdwh_month_end.ajs,3
+CDWH,CDWH_MONTH_RPT.txt,/CDWH_MONTH_RPT,割り当て表,03_cdwh_month_rpt.ajs,3
+CDWH,CDWH_MONTH_PURGE.txt,/CDWH_MONTH_PURGE,割り当て表,04_cdwh_month_purge.ajs,3
