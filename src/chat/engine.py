@@ -344,6 +344,8 @@ class Engine:
         try:
             # スキルの答えは見出し 4〜6 行ぶんあるので、長さの上限を広げる（途中で切れないように）
             n_pred = max(self.num_predict, 600) if skill else self.num_predict
+            # 日本語 1 文字あたりのトークンが多いモデル用（既定は 1 倍。環境変数 ANSWER_PREDICT_SCALE）
+            n_pred = int(n_pred * float(os.environ.get("ANSWER_PREDICT_SCALE", "1")))
             ans, st = self.llm.chat(msgs, purpose="answer", num_predict=n_pred)
             rec["llm"]["answer"] = st
             rec["answer_llm"] = ans.strip()

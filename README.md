@@ -1,6 +1,6 @@
 # hybrid-llm-lineage-local-chat
 
-Zenn の記事「解析はクラウドの AI、問い合わせは手元の gemma4：スキルで答えを直した記録（金融の情報系 DWH）」の、見本・道具・実行記録です。
+Zenn の記事「金融の情報系 DWH で考えるハイブリッド LLM：解析はクラウド、問い合わせはローカルの gemma4 12B」の、見本・道具・実行記録です。
 
 - クラウドの AI（Claude Code、モデルは Claude Opus 5.5）が、見本のプログラムを解析して設計書とリネージを作る
 - ローカルの LLM（Ollama の `gemma4:12b-it-qat`）が、その結果を引くチャット画面で問い合わせに答える
@@ -57,6 +57,12 @@ python -X utf8 src/eval/run_eval.py . --questions questions_round4.csv --tag bas
 python -X utf8 src/eval/run_eval.py . --skills --questions questions_round4.csv --tag skill4N
 ```
 
+モデルを替えるときは `OLLAMA_MODEL` を指定します。Granite 4.2 での追試は、答えの長さの上限を 2 倍にして流しました（日本語 1 文字あたりのトークンが多いため）。
+
+```bash
+OLLAMA_MODEL=granite4.2:8b ANSWER_PREDICT_SCALE=2 python -X utf8 src/eval/run_eval.py . --skills --questions questions_round4.csv --tag skill4Ngr
+```
+
 画面と道具の詳しい使い方は `src/chat/readme.md` にあります。
 
 ## 再現できる範囲
@@ -75,6 +81,7 @@ python -X utf8 src/eval/run_eval.py . --skills --questions questions_round4.csv 
 | 最初の 48 問（スキルなし・1 回目・2 回目、Opus） | `runs/score/chat_blind/summary.csv`、実行記録は `runs/eval/{base36,basefresh,skill36,skillfresh,skill2x36,skill2xfresh}_*` |
 | 初見 A の 24 問（3 回目） | `runs/score/chat_blind_H/summary.csv`、`runs/eval/{baseH,skill3H}_*`、質問は `data/questions_holdout.csv` |
 | 初見 B の 24 問（4 回目） | `runs/score/chat_blind_N/summary.csv`、`runs/eval/{baseN,skill3N,skill4N}_*`、質問は `data/questions_round4.csv` |
+| Granite 4.2 8B での追試（初見 B の 24 問） | `runs/score/chat_blind_G/summary.csv`、`runs/eval/{baseNgr,skill4Ngr}_*`。gemma4 の答えも混ぜて採点し直している |
 | 利用方法 6 例の答え | `runs/eval/skill4ex6_20261209.jsonl`（3 回目の版は `skill3ex6_20261209.jsonl`） |
 | リネージの正しさ、仕込み 18 件 | `runs/score/lineage_*.csv`、`runs/score/defects_score.csv` |
 | 解析のトークンと金額（計算値） | `runs/analysis/ai_usage_by_stage.csv`、`runs/analysis/ai_cost.csv`、単価は `data/prices.csv` |
