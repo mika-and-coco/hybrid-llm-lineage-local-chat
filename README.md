@@ -1,6 +1,6 @@
 # hybrid-llm-lineage-local-chat
 
-Zenn の記事「金融の情報系 DWH で考えるハイブリッド LLM：解析はクラウド、問い合わせはローカルの gemma4 12B」の、見本・道具・実行記録です。
+Zenn の記事「金融の情報系 DWH で考える準ハイブリッド LLM：解析はクラウド、問い合わせはローカルの gemma4 12B」の、見本・道具・実行記録です。
 
 - クラウドの AI（Claude Code、モデルは Claude Opus 5.5）が、見本のプログラムを解析して設計書とリネージを作る
 - ローカルの LLM（Ollama の `gemma4:12b-it-qat`）が、その結果を引くチャット画面で問い合わせに答える
